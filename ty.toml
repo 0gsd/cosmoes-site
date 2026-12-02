@@ -1,0 +1,34 @@
+# ty, Astral's type checker, as a narrow gate on the site's own Python. Run it from this folder, pinned:
+#
+#     uvx ty@1.0.0 check
+#
+# It must say "All checks passed!". Every rule is off, then fifteen that find real faults (a name used before it
+# is set, a call with the wrong arguments, a raise of something that is not an exception) are turned on. ty's
+# minor releases may add errors, so the version moves up only on purpose.
+
+[environment]
+python-version = "3.11"
+# scripts/ and tests/ import client/ and scripts/ through sys.path.
+extra-paths = ["client", "scripts"]
+
+# The site's own code only: never specs/, site/ or the language library (library/).
+[src]
+include = ["cosmoes", "client", "scripts", "tests"]
+
+[rules]
+all = "ignore"
+unresolved-reference = "error"
+possibly-unresolved-reference = "error"
+not-callable = "error"
+missing-argument = "error"
+too-many-positional-arguments = "error"
+unknown-argument = "error"
+parameter-already-assigned = "error"
+index-out-of-bounds = "error"
+invalid-raise = "error"
+invalid-type-form = "error"
+unresolved-global = "error"
+abstract-method-call = "error"
+invalid-exception-caught = "error"
+missing-typed-dict-key = "error"
+unused-ignore-comment = "error"

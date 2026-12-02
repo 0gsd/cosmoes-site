@@ -13,6 +13,10 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements-dev.txt
       - run: pytest -q
+      - uses: astral-sh/setup-uv@v6
+      # ty, Astral's type checker, pinned: ty.toml holds its narrow set of rules. A minor release of ty may add errors.
+      - name: ty
+        run: uvx ty@1.0.0 check --python "$(command -v python)"
 
   # tests/test_build.py's in-step test needs an enough checkout and is skipped above. This job clones enough's public
   # main (https://github.com/0gsd/enough) and rebuilds site/specs/ from specs/ with it, as scripts/build_specs.py does.
