@@ -99,7 +99,12 @@ a time are easy to look at locally; the density switch and the in-page links wor
 
 ```sh
 .venv/bin/python -m pytest -q
+uvx ty@1.0.0 check
 ```
+
+The second line is ty, Astral's type checker, pinned to 1.0.0 and run through `uv`. Run it from this folder: it reads
+`ty.toml` (a narrow set of rules on `cosmoes/`, `client/`, `scripts/` and `tests/`, never the texts or the library) and
+finds `.venv` itself. It must say "All checks passed!". CI runs both.
 
 `tests/test_site.py`: the routing (each host at each density with one `<h1>` and every in-page anchor resolving, the
 apex text with its list of homes, the raw endpoints and their headers, names and hosts taken from the manifest, the
