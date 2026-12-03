@@ -1819,7 +1819,7 @@ things, no gap in an order that reveals them.</li>
 </tr>
 <tr>
 <td><code>apart</code></td>
-<td>of a cshort entailed apart: no request of the entailment carried a span, a source path or the source's text; of a pshort: no request carried a span's text, the source's path or the source's text</td>
+<td>of a cshort entailed apart: no request of the entailment carried a span, a source path or the source's text; of a pshort: no request carried a span's text, the source's path or the source's text. The source is the Lean files alone: a licence or a notice that the folder carries is not the source. A folder that sits beside its fabulam and gives it its name is no path in a request</td>
 <td>MacroCOSM OES, its sections 18.4.9 and 18.4.10</td>
 </tr>
 <tr>
@@ -4600,10 +4600,15 @@ end
 neighbours. A file too long for one request is read in chunks, each cut at a declaration's first line. A declaration
 too long for one is read in windows, each given its statement again, and a last request, with the windows' notes and no
 Lean, writes its <code>method</code>. The neighbours' statements go one line each, the nearest first, and past a bound by name
-alone. A head's fold carries its parts' summaries and the head's items, the spine first and then the crossing items
-that carry most, in rounds when one request cannot hold them. Where a request shows less of a field than the
+alone. A head's fold carries its parts' summaries, in rounds when one request cannot hold them, and the head's
+items: the spine first, and then every other crossing item that fits in the request, those that carry most first,
+in the order MacroCOSM OES gives (its section 18.4.10). No count bounds them: what does not fit is left out from
+the last shown, as few as it takes. Where a request shows less of a field than the
 fabulam holds, it shows whole sentences, cut by the rule of <a class="ref-xref" href="#docs-sec-12-6">section 12.6</a>, or leaves the field out: nothing is cut
-inside a sentence. A hinge and the items it grounds on are never left out. No field that a model answers with
+inside a sentence. A hinge and the items it grounds on are never left out. A head's fold is also shown each part's
+hinges that the head does not hold, one row each, as places to look; and when its request still does not fit, the
+last thing left out is what the spine names, every statement and spine lemma kept (MacroCOSM OES, its section
+18.4.10). No field that a model answers with
 may end in an ellipsis: such an answer is refused, and the model is asked again. An implementation sets these bounds, and the size of a whole request, says what they are, and refuses
 a request over them before it is sent.</p>
 <p><strong>Entailing the pshorts.</strong> <code>entail f as expert</code>, <code>as student</code> and <code>as everyone</code> each give a short, the pshort for that
