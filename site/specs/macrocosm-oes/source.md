@@ -5575,7 +5575,8 @@ disagreed and one was corrected, the entry says which.
 3. **What was read** (sections 18.4.1, 18.4.2 and 18.4.10). The catalog gains `counts`, ten whole numbers written by
    rule each time a stage lands, and a head's component carries eight of them. A pshort gains a third line under its
    heading, written by rule from the counts. A head's `source.files` counts every file the survey read, and
-   `counts.files` the Lean files alone.
+   `counts.files` the Lean files alone. The worked example is the conformance corpus's fabulam as the corpus holds
+   it, cut down, with its counts and its line on what was read, and the hinge example's `lines` are its file's.
 4. **A stage's `job`, and what a pshort for everyone may tell together** (section 18.4.10). A stage may carry `job`,
    one plain sentence on what it is for. At `everyone`, `tool`, `side` and `close` stages that carry one may be told
    together.
@@ -5592,8 +5593,6 @@ disagreed and one was corrected, the entry says which.
 7. **Three new checks** (section 18.4.8): `hinge-whole`, `fields-whole`, which refuses a field that ends in an
    ellipsis, and `counts-agree`. `grounds-given`, `audit-whole`, `no-up-to`, `regime-named` and `plain-words` read
    the new kind and the new fields. The three new checks ask nothing of a fabulam an earlier edition built.
-8. **The examples** (section 18.4.10). The worked example is the conformance corpus's fabulam as the corpus holds it,
-   cut down, with its counts and its line on what was read, and the hinge example's `lines` are its file's.
 
 **Edition 0.9.0 · 2026-11-22.** A formal proof can be taken apart into a fabulam, and told again as a pshort.
 
