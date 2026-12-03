@@ -4600,8 +4600,10 @@ end
 neighbours. A file too long for one request is read in chunks, each cut at a declaration's first line. A declaration
 too long for one is read in windows, each given its statement again, and a last request, with the windows' notes and no
 Lean, writes its <code>method</code>. The neighbours' statements go one line each, the nearest first, and past a bound by name
-alone. A head's fold carries its parts' summaries and the head's items, the spine first and then the crossing items
-that carry most, in rounds when one request cannot hold them. Where a request shows less of a field than the
+alone. A head's fold carries its parts' summaries, in rounds when one request cannot hold them, and the head's
+items: the spine first, and then every other crossing item that fits in the request, those that carry most first,
+in the order MacroCOSM OES gives (its section 18.4.10). No count bounds them: what does not fit is left out from
+the last shown, as few as it takes. Where a request shows less of a field than the
 fabulam holds, it shows whole sentences, cut by the rule of <a class="ref-xref" href="#docs-sec-12-6">section 12.6</a>, or leaves the field out: nothing is cut
 inside a sentence. A hinge and the items it grounds on are never left out. No field that a model answers with
 may end in an ellipsis: such an answer is refused, and the model is asked again. An implementation sets these bounds, and the size of a whole request, says what they are, and refuses
