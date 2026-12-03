@@ -3,8 +3,8 @@
 <div class="docoes-body">
 <section class="docs-sec" data-key="S:section/root" data-scope="">
 <h1 id="docs-macrocosm-oes">MacroCOSM OES</h1>
-<p><em>Edition 0.9.0 · revised 2026-11-22 · cosmoes.org home: https://macro.cosmoes.org/</em></p>
-<p><em>This edition describes grammar version 0.9.0; files written under 0.8.0, 0.7.0, 0.6.0, 0.5.4, 0.0.2 and 0.0.1 are read unchanged.</em></p>
+<p><em>Edition 0.9.2 · revised 2026-12-03 · cosmoes.org home: https://macro.cosmoes.org/</em></p>
+<p><em>This edition describes grammar version 0.9.2; files written under 0.9.0, 0.8.0, 0.7.0, 0.6.0, 0.5.4, 0.0.2 and 0.0.1 are read unchanged.</em></p>
 <p><a class="docs-term" href="#docs-item-t-term-macrocosm" data-term="T:term/macrocosm" title="an OES: the shared grammar, and the core built into it">MacroCOSM</a> <a class="docs-term" href="#docs-item-t-term-oes" data-term="T:term/oes" title="stands for organizational enumeration system">OES</a> is an OES: a shared grammar and the <a class="docs-term" href="#docs-item-t-term-core" data-term="T:term/core" title="The core is what MacroCOSM holds built in">core</a> built into it. The grammar says how a domain is enumerated as
 plain-text <code>.cosm</code> files that are at once a file system and a relational database, made to be rendered: how a file is
 read, how a <a class="docs-term" href="#docs-item-t-term-volume" data-term="T:term/volume" title="one database of a format">volume</a> names the <a class="docs-term" href="#docs-item-t-term-format" data-term="T:term/format" title="A format is what a declaration names: a built-in or a MiniCOSM (section 5)">format</a> it is written in, what an <a class="docs-term" href="#docs-item-t-term-item" data-term="T:term/item" title="a row: a mapping with a string id and a type">item</a> is and which columns every item carries, how one
@@ -189,6 +189,12 @@ one learned.</p>
 <td>2026-11-22</td>
 <td>the <a class="docs-term" href="#docs-item-t-term-fabulam" data-term="T:term/fabulam" title="A fabulam is the fabula of a formal proof">fabulam</a>, a fourth flavour of the fabula for a formal proof, read as text and never built or run, and the <a class="docs-term" href="#docs-item-t-term-pshort" data-term="T:term/pshort" title="A pshort is a fabulam's short">pshort</a> it entails for an expert, a student or everyone, a guide that is never called a proof (<a class="ref-xref" href="#docs-sec-18-1">sections 18.1</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-10">18.4.10</a>); in the grammar, the kinds <code>C:statement</code>, <code>C:definition</code>, <code>C:lemma</code>, <code>C:constant</code>, <code>C:step</code>, <code>P:yield</code> and <code>P:fit</code>, the catalog's <code>teaching</code> and <code>audit</code>, a fourth form of <code>source</code>, and a kind's <code>open</code>; files written under 0.8.0, 0.7.0, 0.6.0, 0.5.4, 0.0.2 and 0.0.1 read unchanged</td>
 <td><code>macrocosm: 0.9.0</code> (reserved), <code>C:statement</code>, <code>C:lemma</code>, <code>P:yield</code>, <code>P:fit</code></td>
+</tr>
+<tr>
+<td>MacroCOSM OES 0.9.2</td>
+<td>2026-12-03</td>
+<td>the fabulam revised: the hinge, a trade the proof makes on one quantity; a head that tells the proof of each target, and not only its archive; and what was read, counted by rule and said in a line under a pshort's heading (<a class="ref-xref" href="#docs-sec-18-4-2">sections 18.4.2</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-10">18.4.10</a>); in the grammar, the kind <code>P:hinge</code>, the catalog's <code>counts</code>, a stage's <code>job</code>, a component's <code>counts</code> and <code>hinges</code>, a reliance's <code>linked</code>, <code>followed</code>, <code>perhaps</code> among the values of <code>false-as-written</code>, <code>proof</code>, <code>sorry</code> and <code>automation</code> on a statement, and <code>scope</code> on a statement and a definition; files written under 0.9.0, 0.8.0, 0.7.0, 0.6.0, 0.5.4, 0.0.2 and 0.0.1 read unchanged</td>
+<td><code>macrocosm: 0.9.2</code> (reserved), <code>P:hinge</code>, <code>counts</code></td>
 </tr>
 </tbody>
 </table>
@@ -753,9 +759,10 @@ and a new twin is written in its place (<a class="ref-xref" href="#docs-sec-18-4
 </section>
 <section class="docs-sec" data-key="S:section/5.6" data-scope="">
 <h3 id="docs-sec-5-6" data-toc="3">5.6 The reserved key <code>macrocosm:</code></h3>
-<p>A <a class="docs-term" href="#docs-item-t-term-catalog" data-term="T:term/catalog" title="the file at the root of a volume that declares the format and says what…">catalog</a> or a <a class="docs-term" href="#docs-item-t-term-manifest" data-term="T:term/manifest" title="the machine-readable declaration of a format, a built-in or a MiniCOSM">manifest</a> may carry <code>macrocosm: 0.9.0</code> (or an earlier <code>0.8.0</code>, <code>0.7.0</code>, <code>0.6.0</code>, <code>0.5.4</code>, <code>0.0.2</code> or
-<code>0.0.1</code>), after its declaration. Readers keep the key and ignore it. It is reserved for the day the grammar itself
-needs a version test; until then no reader refuses a file for what it says, and no writer is required to write it.</p>
+<p>A <a class="docs-term" href="#docs-item-t-term-catalog" data-term="T:term/catalog" title="the file at the root of a volume that declares the format and says what…">catalog</a> or a <a class="docs-term" href="#docs-item-t-term-manifest" data-term="T:term/manifest" title="the machine-readable declaration of a format, a built-in or a MiniCOSM">manifest</a> may carry <code>macrocosm: 0.9.2</code> (or an earlier <code>0.9.0</code>, <code>0.8.0</code>, <code>0.7.0</code>, <code>0.6.0</code>, <code>0.5.4</code>,
+<code>0.0.2</code> or <code>0.0.1</code>), after its declaration. Readers keep the key and ignore it. It is reserved for the day the grammar
+itself needs a version test; until then no reader refuses a file for what it says, and no writer is required to write
+it.</p>
 <hr />
 </section>
 <section class="docs-sec" data-key="S:section/6" data-scope="">
@@ -2203,7 +2210,7 @@ holders of the roles that govern the volume.</li>
 <p>Saving and signing are Comprise's; the generic reader does neither, and treats a <a class="docs-term" href="#docs-item-t-term-holotype" data-term="T:term/holotype" title="the complete, private description of one subject, kept by the subject, on the subject's machine">Holotype</a>'s <code>snapshots/</code> folder as
 outside the model.</p>
 <p>Three other things carry versions, and none of them is a saved version: a <a class="docs-term" href="#docs-item-t-term-format" data-term="T:term/format" title="A format is what a declaration names: a built-in or a MiniCOSM (section 5)">format</a> carries its major in the
-declaration (<code>comprise/1</code>, <a class="ref-xref" href="#docs-sec-5">section 5</a>); the manifest format is <code>minicosm/0</code> (<a class="ref-xref" href="#docs-sec-13-2">section 13.2</a>); the grammar is 0.9.0, in the
+declaration (<code>comprise/1</code>, <a class="ref-xref" href="#docs-sec-5">section 5</a>); the manifest format is <code>minicosm/0</code> (<a class="ref-xref" href="#docs-sec-13-2">section 13.2</a>); the grammar is 0.9.2, in the
 reserved <code>macrocosm:</code> key (<a class="ref-xref" href="#docs-sec-5-6">section 5.6</a>). A path and a URI carry no version (<a class="ref-xref" href="#docs-sec-11-3">section 11.3</a>).</p>
 <hr />
 </section>
@@ -9190,15 +9197,18 @@ disagreement stands as a rule of its own.</p>
 <h2 id="docs-sec-21" data-toc="2">21. Changes</h2>
 <p>Each entry records what changed in the text or the grammar, newest first. Where an implementation and this text
 disagreed and one was corrected, the entry says which.</p>
-<p><strong>Edition 0.9.2.</strong> The <a class="docs-term" href="#docs-item-t-term-fabulam" data-term="T:term/fabulam" title="A fabulam is the fabula of a formal proof">fabulam</a> is revised: it can tell a trade, a head tells the proof, and what was read is counted.</p>
+<p><strong>Edition 0.9.2 · 2026-12-03.</strong> The <a class="docs-term" href="#docs-item-t-term-fabulam" data-term="T:term/fabulam" title="A fabulam is the fabula of a formal proof">fabulam</a> is revised: it can tell a trade, a head tells the proof, and what was read is counted.</p>
 <ol>
 <li><strong>The hinge</strong> (<a class="ref-xref" href="#docs-sec-18-4-2">sections 18.4.2</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-10">18.4.10</a>). A new <a class="docs-term" href="#docs-item-t-term-kind" data-term="T:term/kind" title="a table">kind</a>, <code>P:hinge</code>: a trade the proof makes on one quantity, with
 two or more sides that want more of it or less, what each side rests on, by <a class="docs-term" href="#docs-item-t-term-the-line" data-term="T:term/the-line" title="one sentence of 15 to 25 words that says what the whole says">lines</a>, and where they meet. No check
 asks for one, and a fabulam with none is whole.</li>
 <li><strong>A head tells the proof</strong> (<a class="ref-xref" href="#docs-sec-18-4-10">section 18.4.10</a>). From each <a class="docs-term" href="#docs-item-t-term-part" data-term="T:term/part" title="a top-level division of a volume (Comprise: concern, atom)">part</a> whose own file declares a target, rules copy into the
 head the spine lemmas, the steps inside them, the library results they lean on, the hinges and the claims the
-source contradicts. The head's fold is shown the spine first. A component's <code>uses</code> is said, and it gains
-<code>hinges</code>, its part's hinges as places for the fold to look. A hinge the fold writes again keeps its id.</li>
+source contradicts; a copied claim's <code>by</code> names the <a class="docs-term" href="#docs-item-t-term-item" data-term="T:term/item" title="a row: a mapping with a string id and a type">items</a> the head holds. The head's fold is shown the spine
+first, then every crossing item that fits one request, in a stated order among equals; when a request still does
+not fit, what the spine names is left out last, and every statement and spine lemma is shown. A component's
+<code>uses</code> is said, and it gains <code>hinges</code>, its part's hinges as places for the fold to look, which nothing cites. A
+hinge the fold writes again keeps its id.</li>
 <li><strong>What was read</strong> (<a class="ref-xref" href="#docs-sec-18-4-1">sections 18.4.1</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-2">18.4.2</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-10">18.4.10</a>). The <a class="docs-term" href="#docs-item-t-term-catalog" data-term="T:term/catalog" title="the file at the root of a volume that declares the format and says what…">catalog</a> gains <code>counts</code>, ten whole numbers written by
 rule each time a stage lands, and a head's component carries eight of them. A <a class="docs-term" href="#docs-item-t-term-pshort" data-term="T:term/pshort" title="A pshort is a fabulam's short">pshort</a> gains a third line under its
 heading, written by rule from the counts. A head's <code>source.files</code> counts every file the survey read, and
@@ -9209,20 +9219,24 @@ together.</li>
 <li><strong>The pshort's <a class="docs-term" href="#docs-item-t-term-checks" data-term="T:term/checks" title="the constraints of the database, run over the whole volume">checks</a>, by density</strong> (<a class="ref-xref" href="#docs-sec-18-4-10">section 18.4.10</a>; Thym, its section 7.3). A line that leads into a list is one
 paragraph with the list. At <code>expert</code> every spine lemma is cited, which <code>spine-cited</code> holds, and the table of
 densities says what the check holds. Every hinge is cited at every density. What an <a class="docs-term" href="#docs-item-t-term-entailment" data-term="T:term/entailment" title="An entailment is the step that expands meaning by reducing data">entailment</a> shortens it cuts
-at a sentence's end, and it never leaves out a hinge.</li>
+at a sentence's end, keeping a <a class="docs-term" href="#docs-item-t-term-field" data-term="T:term/field" title="a column">field</a>'s first sentence whole, and it never leaves out a hinge or an item the pshort
+must cite. A view sent to an entailer never holds a component's <code>hinges</code>.</li>
 <li><strong>How far a reading went</strong> (<a class="ref-xref" href="#docs-sec-18-4-2">sections 18.4.2</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-10">18.4.10</a>). <code>followed</code>, on a lemma or a final theorem that a search
 tactic closes: whether the reading followed the step by hand. <code>false-as-written</code> gains <code>perhaps</code>, for a comment
 the lines shown cannot settle, and a mismatch is still never softened. A reliance on another part says how its
-name was <code>linked</code>. <code>scope</code> stands on a statement and a definition as on a lemma.</li>
-<li><strong>Three new checks</strong> (<a class="ref-xref" href="#docs-sec-18-4-8">section 18.4.8</a>): <code>hinge-whole</code>, <code>fields-whole</code>, which refuses a <a class="docs-term" href="#docs-item-t-term-field" data-term="T:term/field" title="a column">field</a> that ends in an
+name was <code>linked</code>. <code>scope</code> stands on a statement and a definition as on a lemma, and <code>proof</code>, <code>sorry</code> and
+<code>automation</code> on a statement.</li>
+<li><strong>Three new checks</strong> (<a class="ref-xref" href="#docs-sec-18-4-8">section 18.4.8</a>): <code>hinge-whole</code>, <code>fields-whole</code>, which refuses a field that ends in an
 ellipsis, and <code>counts-agree</code>. <code>grounds-given</code>, <code>audit-whole</code>, <code>no-up-to</code>, <code>regime-named</code> and <code>plain-words</code> read
 the new kind and the new fields. The three new checks ask nothing of a fabulam an earlier edition built.</li>
+<li><strong>The examples</strong> (<a class="ref-xref" href="#docs-sec-18-4-10">section 18.4.10</a>). The worked example is the conformance corpus's fabulam as the corpus holds it,
+cut down, with its counts and its line on what was read, and the hinge example's <code>lines</code> are its file's.</li>
 </ol>
 <p><strong>Edition 0.9.0 · 2026-11-22.</strong> A formal proof can be taken apart into a fabulam, and told again as a pshort.</p>
 <ol>
 <li><strong>The fabulam</strong> (<a class="ref-xref" href="#docs-sec-18-1">sections 18.1</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-18-4">18.4</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-1">18.4.1</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-2">18.4.2</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-10">18.4.10</a>, a new term). A fourth <a class="docs-term" href="#docs-item-t-term-flavour" data-term="T:term/flavour" title="A fabula's flavour is the kind of input it is the fabula of">flavour</a> of the <a class="docs-term" href="#docs-item-t-term-fabula" data-term="T:term/fabula" title="A fabula enumerates all the inspiration, meaning, intent, construction">fabula</a>, for
 a formal proof: one file of the proof's source, Lean 4 in this edition, read as text and enumerated as the argument
-it holds, every declaration an <a class="docs-term" href="#docs-item-t-term-item" data-term="T:term/item" title="a row: a mapping with a string id and a type">item</a> with its name and its lines. The catalog gains <code>teaching</code> and <code>audit</code>, <code>source</code> a
+it holds, every declaration an item with its name and its lines. The catalog gains <code>teaching</code> and <code>audit</code>, <code>source</code> a
 fourth form, and a fabulam's <code>atem</code> an <code>of</code>. New kinds <code>C:statement</code>, <code>C:definition</code>, <code>C:lemma</code>, <code>C:constant</code>,
 <code>C:step</code>, <code>P:yield</code> and <code>P:fit</code>; <code>C:part</code>, <code>C:file</code>, <code>C:component</code>, <code>C:dependency</code>, <code>C:reliance</code>, <code>P:claim</code>,
 <code>P:reading</code>, <code>P:case</code> and <code>P:assumption</code> take a fabulam's fields, and the closed lists of <code>division</code>, <code>on</code> and <code>from</code>

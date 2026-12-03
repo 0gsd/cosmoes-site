@@ -3,7 +3,7 @@
 <div class="docoes-body">
 <section class="docs-sec" data-key="S:section/root" data-scope="">
 <h1 id="docs-thym">Thym</h1>
-<p><em>Edition 0.9.0 · revised 2026-11-22 · cosmoes.org home: https://<a class="docs-term" href="#docs-item-t-term-thym" data-term="T:term/thym" title="said THIGH-m: thigh with an m on the end, after Fukuyama's thymos">thym</a>.cosmoes.org/</em></p>
+<p><em>Edition 0.9.2 · revised 2026-12-03 · cosmoes.org home: https://<a class="docs-term" href="#docs-item-t-term-thym" data-term="T:term/thym" title="said THIGH-m: thigh with an m on the end, after Fukuyama's thymos">thym</a>.cosmoes.org/</em></p>
 <p><em>This edition describes the <code>thym/1</code> built-in and defines the language in two grammars; a program's version <a class="docs-term" href="#docs-item-t-term-line" data-term="T:term/line" title="one line of a text or a short">line</a>, <code>thym 0</code> or <code>thym 1</code>, names the grammar it is written in.</em></p>
 <p>Thym is the transcognition language that connects OESes, with its compiler and its runtime: programs compose named
 moves over values typed by density, carrying meaning from one volume to another, whether the volume is a text's fabula,
@@ -5047,7 +5047,7 @@ section it touched.</p>
 </section>
 <section class="docs-sec" data-key="S:section/25" data-scope="">
 <h2 id="docs-sec-25" data-toc="2">25. Changes</h2>
-<p><strong>Edition 0.9.2.</strong> The one sentence rule is improved, and the fabulam's revision is read and held.</p>
+<p><strong>Edition 0.9.2 · 2026-12-03.</strong> The one sentence rule is improved, and the fabulam's revision is read and held.</p>
 <ol>
 <li><strong>The sentence rule</strong> (<a class="ref-xref" href="#docs-sec-12-6">section 12.6</a>), the owner's ruling of 2026-12-02. A stop followed by white space ends a
 sentence whatever the next word starts with: a lowercase word and an opening mark such as <code>¿</code>, <code>¡</code>, <code>«</code> or <code>&lt;</code>
@@ -5057,16 +5057,20 @@ A text whose sentences were read by the older rule may read otherwise now, and i
 <li><strong>The checks of a pshort</strong> (<a class="ref-xref" href="#docs-sec-6-3">sections 6.3</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-7-3">7.3</a>). New: <code>spine-cited</code>, an error at <code>expert</code> and a note at the other
 two densities. <code>yield-cited</code> asks for every hinge. <code>every-sentence-cited</code> reads a <a class="docs-term" href="#docs-item-t-term-line" data-term="T:term/line" title="one line of a text or a short">line</a> that leads into a list as
 one paragraph with the list. <code>checking-told</code> holds three lines under the heading, and reads headings.
-<code>lines-resolve</code> and <code>fold-grounded</code> read a hinge.</li>
+<code>lines-resolve</code> and <code>fold-grounded</code> read a hinge. <code>apart</code> counts the Lean files alone as a proof's source: a
+licence or a notice the <a class="docs-term" href="#docs-item-t-term-folder" data-term="T:term/folder" title="a directory tree read under one fixed rule, with a digest">folder</a> carries is not the source, and a folder beside its fabulam that gives it its name
+is no path in a request.</li>
 <li><strong>Decompiling a proof</strong> (<a class="ref-xref" href="#docs-sec-20-13">section 20.13</a>). The fold gives hinges and a stage's <code>job</code>; the <a class="docs-term" href="#docs-item-t-term-reading" data-term="T:term/reading" title="read f with m in c: an entailment of a fabula in the reader's morph">reading</a> may say
 <code>followed</code>; the survey says how a reliance on another part was <code>linked</code>. The host writes the catalog's <code>counts</code>
 each time a program lands, and copies the proof of each target up into its head. A request shows whole sentences
-or none, and never leaves out a hinge. No program <a class="docs-term" href="#docs-item-t-term-change" data-term="T:term/change" title="one edit: {at: &lt;line number&gt;, was: &lt;sha256 of that line&gt;, of: &lt;sha256 of the source&gt;…">changes</a>.</li>
+or none, and never leaves out a hinge. A head's fold is shown every crossing item that fits, in the order
+MacroCOSM OES gives, and each part's hinges the head does not hold, as places to look; what the spine names is
+left out last. No program <a class="docs-term" href="#docs-item-t-term-change" data-term="T:term/change" title="one edit: {at: &lt;line number&gt;, was: &lt;sha256 of that line&gt;, of: &lt;sha256 of the source&gt;…">changes</a>.</li>
 </ol>
 <p><strong>Edition 0.9.0 · 2026-11-22.</strong> A formal proof is decompiled into a fabulam and entailed as its pshorts, by the moves there were.</p>
 <ol>
 <li><strong>Decompiling a proof</strong> (<a class="ref-xref" href="#docs-sec-20-13">section 20.13</a>, new; <a class="ref-xref" href="#docs-sec-6-3">sections 6.3</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-20-5">20.5</a>; How to read this). No move is new. <code>survey</code>
-takes a Lean text, <code>with</code> its head, and a <a class="docs-term" href="#docs-item-t-term-folder" data-term="T:term/folder" title="a directory tree read under one fixed rule, with a digest">folder</a> of Lean; <code>derive</code> takes <code>as proof</code>; <code>construe</code> takes a proof's four
+takes a Lean text, <code>with</code> its head, and a folder of Lean; <code>derive</code> takes <code>as proof</code>; <code>construe</code> takes a proof's four
 axes, <code>comments</code>, <code>fit</code>, <code>yield</code> and <code>stages</code>. Six programs build one file's fabulam and two a head's; under
 <code>--rules</code> the survey alone <a class="docs-term" href="#docs-item-t-term-run" data-term="T:term/run" title="a model-backed output that still fails its contract after narrow repair and its budget…">runs</a>, and gives the outline, which is a valid fabulam. No request to a model holds more
 than one file and the statements of its neighbours.</li>
