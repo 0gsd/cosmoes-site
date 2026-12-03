@@ -3658,7 +3658,7 @@ is an item of the fabula, and a literal otherwise.</p>
 <td>a package, module or group of files with one responsibility; in a head fabulam, one <a class="docs-term" href="#docs-item-t-term-part" data-term="T:term/part" title="a top-level division of a volume (Comprise: concern, atom)">part</a></td>
 <td>c m</td>
 <td><code>files</code>, <code>of</code>, <code>exposes</code>, <code>uses</code>, <code>offers</code></td>
-<td><code>stance</code>, <code>does</code>, <code>told-in</code>, <code>stages</code>, <code>counts</code>, <code>completeness</code></td>
+<td><code>stance</code>, <code>does</code>, <code>told-in</code>, <code>stages</code>, <code>counts</code>, <code>hinges</code>, <code>completeness</code></td>
 </tr>
 <tr>
 <td><code>C:interface</code></td>
@@ -4055,7 +4055,7 @@ literal; <em>integer</em>, <em>bool</em>, <em>date</em>; a list in square bracke
 </tr>
 <tr>
 <td><code>C:component</code>, in a head fabulam</td>
-<td><code>told-in</code>, the part's URI; <code>does</code>, the part's atem line; <code>offers</code> <em>refs</em>, the head's items told in the part; <code>uses</code> <em>refs</em>, the head's crossing items of other parts that this part's declarations name, by rule; <code>stages</code>, the names of the part's stages, in its teaching order; <code>counts</code> <code>{declarations, reached, spine, comments, agrees, claim, nothing, contradicted}</code> (below); <code>completeness</code>, the part's own (<a class="ref-xref" href="#docs-sec-18-4-10">section 18.4.10</a>)</td>
+<td><code>told-in</code>, the part's URI; <code>does</code>, the part's atem line; <code>offers</code> <em>refs</em>, the head's items told in the part; <code>uses</code> <em>refs</em>, the head's crossing items of other parts that this part's declarations name, by rule; <code>stages</code>, the names of the part's stages, in its teaching order; <code>counts</code> <code>{declarations, reached, spine, comments, agrees, claim, nothing, contradicted}</code> (below); <code>hinges</code>, by rule, the part's hinges, one row each, <code>{id, quantity, says}</code>, <code>says</code> the hinge's first sentence; <code>completeness</code>, the part's own (<a class="ref-xref" href="#docs-sec-18-4-10">section 18.4.10</a>)</td>
 </tr>
 <tr>
 <td><code>C:dependency</code>, in a fabulam</td>
@@ -7321,7 +7321,11 @@ hyphen for each dot and its capitals kept.</p>
 </tr>
 <tr>
 <td>what each part is, and what was read of it</td>
-<td>one <code>C:component</code> for each part: <code>told-in</code>, <code>does</code>, <code>offers</code>, <code>uses</code>, <code>stages</code>, <code>counts</code> and <code>completeness</code> (<a class="ref-xref" href="#docs-sec-18-4-2">section 18.4.2</a>)</td>
+<td>one <code>C:component</code> for each part: <code>told-in</code>, <code>does</code>, <code>offers</code>, <code>uses</code>, <code>stages</code>, <code>counts</code>, <code>hinges</code> and <code>completeness</code> (<a class="ref-xref" href="#docs-sec-18-4-2">section 18.4.2</a>)</td>
+</tr>
+<tr>
+<td>every hinge of each part, as a place to look</td>
+<td>a row of the component's <code>hinges</code>, <code>{id, quantity, says}</code>, by rule. It is no item of the head and is never cited: a hinge is copied whole only by the rule of the next row</td>
 </tr>
 <tr>
 <td>the proof of each target: from each part whose own file declares a target</td>
@@ -7351,8 +7355,8 @@ file, and the head's crossing items hold the archive's <code>carries</code>.</p>
 neighbour's statement is already in the head. A file that no target reaches is surveyed by rule and left as an
 outline: no model reads it, and its component in the head says <code>completeness: outline</code>. Summaries go upward:</p>
 <ol>
-<li>When a part lands, rules copy into the head the part's crossing items, its component's <code>does</code>, <code>stages</code> and
-<code>counts</code>, and a target's yield. From a part whose own file declares a target they also copy the proof: its
+<li>When a part lands, rules copy into the head the part's crossing items, its component's <code>does</code>, <code>stages</code>,
+<code>counts</code> and <code>hinges</code>, and a target's yield. From a part whose own file declares a target they also copy the proof: its
 spine lemmas, the steps inside them, the library results they lean on, its hinges, and the claims the source
 contradicts, as the table says. An id the head already holds from another part takes <code>-2</code>, and a part that is
 built again replaces its own copies.</li>
@@ -7363,11 +7367,17 @@ then the copied steps, reliances and hinges, and the yields. Among crossing item
 one that is fewer steps of <code>uses</code> from the nearest statement or spine lemma comes first, and one that none of
 them reaches comes last; then the one of lesser <code>depth</code>; then the head's own order. No count bounds these
 items: the fold is shown every one that fits in one request, and when they do not all fit it leaves out
-from the last shown, as few as it takes. It writes the head's own stages, whose <code>steps</code> are
+from the last shown, as few as it takes. When even that does not fit, it leaves out, in turn, the
+reliances, the steps, the later sentences of a long field, and last the definitions and lemmas the spine
+names: every statement and every spine lemma is always shown. It is also shown the rows of the components'
+<code>hinges</code> for the hinges the head does not hold, each as a part's hinge, seen from one file: a place to
+look, which nothing cites. It writes the head's own stages, whose <code>steps</code> are
 the head's items, a copied step among them where the argument needs it, with their <code>plain</code> and <code>plain-if</code>, its
 teaching order, its hinges, its readings and its atem. Every spine lemma the head holds stands in a stage's
 <code>steps</code> (<code>spine-told</code>), so a head tells the proof, and not only its archive. A hinge and the items it grounds
-on are never left out of what the fold is shown.</li>
+on are never left out of what the fold is shown. One hinge has one id: a hinge the fold writes with the same
+<code>of</code> and <code>quantity</code> as one the head holds, or under that one's slug, is its revision. It takes the held id and
+its <code>told-in</code>, the held item gives way to it, and the run records which ids were revised.</li>
 <li>A head that is itself a part hands the same summary to the head above it.</li>
 </ol>
 <p>A pshort entailed from a head tells the proof across the archive, at the head's grain: the spine, the hinges and the
@@ -7448,7 +7458,8 @@ every <code>span</code>, every <code>lines</code> and the source's path are take
 implementation may bound the size of the fabulam one entailment carries. Past its bound it leaves out the bookkeeping
 lemmas, by rule, then the <code>method</code> of the support lemmas, and the pshort says so in its last line. What it
 shortens after that it cuts at a sentence's end (Thym, its section 12.6), never inside a sentence, and it never
-leaves out a <code>P:hinge</code> or an item a hinge grounds on. <code>&lt;day&gt;</code> in that
+leaves out a <code>P:hinge</code>, an item a hinge grounds on, or an item the pshort must cite. Where no whole sentence of a
+field fits, the field's first sentence stays whole. A view sent to an entailer never holds a component's <code>hinges</code>. <code>&lt;day&gt;</code> in that
 line is the day of the run, in UTC, as in a <a class="docs-term" href="#docs-item-t-term-cshort" data-term="T:term/cshort" title="A cshort is a fabulac's short">cshort</a>'s footer.</p>
 <p>The checks that hold a pshort to its fabulam are Thym's (its section 7.3): <code>cites-resolve</code>, <code>every-sentence-cited</code>,
 <code>yield-cited</code>, <code>teaching-followed</code>, <code>spine-cited</code>, <code>no-up-to</code>, <code>example-worked</code>, <code>nothing-added</code>, <code>checking-told</code>,
@@ -9186,7 +9197,8 @@ two or more sides that want more of it or less, what each side rests on, by <a c
 asks for one, and a fabulam with none is whole.</li>
 <li><strong>A head tells the proof</strong> (<a class="ref-xref" href="#docs-sec-18-4-10">section 18.4.10</a>). From each <a class="docs-term" href="#docs-item-t-term-part" data-term="T:term/part" title="a top-level division of a volume (Comprise: concern, atom)">part</a> whose own file declares a target, rules copy into the
 head the spine lemmas, the steps inside them, the library results they lean on, the hinges and the claims the
-source contradicts. The head's fold is shown the spine first. A component's <code>uses</code> is said.</li>
+source contradicts. The head's fold is shown the spine first. A component's <code>uses</code> is said, and it gains
+<code>hinges</code>, its part's hinges as places for the fold to look. A hinge the fold writes again keeps its id.</li>
 <li><strong>What was read</strong> (<a class="ref-xref" href="#docs-sec-18-4-1">sections 18.4.1</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-2">18.4.2</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-10">18.4.10</a>). The <a class="docs-term" href="#docs-item-t-term-catalog" data-term="T:term/catalog" title="the file at the root of a volume that declares the format and says what…">catalog</a> gains <code>counts</code>, ten whole numbers written by
 rule each time a stage lands, and a head's component carries eight of them. A <a class="docs-term" href="#docs-item-t-term-pshort" data-term="T:term/pshort" title="A pshort is a fabulam's short">pshort</a> gains a third line under its
 heading, written by rule from the counts. A head's <code>source.files</code> counts every file the survey read, and
