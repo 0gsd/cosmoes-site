@@ -2017,7 +2017,7 @@ is an item of the fabula, and a literal otherwise.
 | `C:rhyme` | one rhyme sound shared by lines | p | `lines` | `stance`, `scheme`, `sound`, `quality`, `placement` |
 | `C:form` | the form a poem keeps: a sonnet, a villanelle, a ballad stanza, free verse | p | `parts`, `metre`, `departures.at` | `stance`, `form`, `scheme`, `rules`, `intended` |
 | `C:file` | one file of the tree; in a fabulam, the proof's file | c m | `component` | `stance`, `path`, `language`, `holds`, `length`, `sha256`, `entry`, `opens`, `limits` |
-| `C:component` | a package, module or group of files with one responsibility; in a head fabulam, one part | c m | `files`, `of`, `exposes`, `uses`, `offers` | `stance`, `does`, `told-in`, `stages`, `counts`, `completeness` |
+| `C:component` | a package, module or group of files with one responsibility; in a head fabulam, one part | c m | `files`, `of`, `exposes`, `uses`, `offers` | `stance`, `does`, `told-in`, `stages`, `counts`, `hinges`, `completeness` |
 | `C:interface` | something another program or a person calls, types, reads or writes | c | `defined-in` | `stance`, `surface`, `signature`, `takes`, `gives`, `raises`, `exported`, `plain`, `stated-in`, `ruling` |
 | `C:structure` | a shape of data: a class of records, a file format's record, a table | c | `defined-in` | `stance`, `shape`, `fields`, `invariants`, `ruling` |
 | `C:behaviour` | what happens, for which input | c | `of` | `stance`, `when`, `does`, `edges`, `errors`, `intended`, `ruling` |
@@ -2110,7 +2110,7 @@ literal; *integer*, *bool*, *date*; a list in square brackets is closed. A bold 
 | `P:hinge` | **`of`** *refs*, the statement it bears on, or the stages it joins; **`quantity`** *text*, the one quantity traded; **`where`** *refs*, at least one, the items that fix it; **`says`** *text*; **`plain`** *text*; **`sides`**, a list of two or more `{what, wants, gives, grounds}`, `wants` from [`more` `less`], `grounds` a list of `{of, lines}`, at least one; **`meets`** *text*; **`grounds`**, a list of `{of, lines}`, at least one; `regime`; **`confidence`** [`high` `medium` `low`]. Section 18.4.10 says what each holds |
 | `C:part`, in a fabulam | `division: stage`; `number`, its place in the logic, from 1 with no gap; `stage` [`reduction` `main` `tool` `side` `close`]; `says`, `plain`, `plain-if` and `obvious` *text*; `job` *text*, one plain sentence on what the stage is for in the argument as a whole, where the stage has one; `steps` *refs*, the lemmas, steps and statements that make it up, in the argument's order; `regime` (section 18.4.10) |
 | `C:file`, in a fabulam | `opens`, the namespaces the file opens; `limits`, a list of *text*, what the reader could not read |
-| `C:component`, in a head fabulam | `told-in`, the part's URI; `does`, the part's atem line; `offers` *refs*, the head's items told in the part; `uses` *refs*, the head's crossing items of other parts that this part's declarations name, by rule; `stages`, the names of the part's stages, in its teaching order; `counts` `{declarations, reached, spine, comments, agrees, claim, nothing, contradicted}` (below); `completeness`, the part's own (section 18.4.10) |
+| `C:component`, in a head fabulam | `told-in`, the part's URI; `does`, the part's atem line; `offers` *refs*, the head's items told in the part; `uses` *refs*, the head's crossing items of other parts that this part's declarations name, by rule; `stages`, the names of the part's stages, in its teaching order; `counts` `{declarations, reached, spine, comments, agrees, claim, nothing, contradicted}` (below); `hinges`, by rule, the part's hinges, one row each, `{id, quantity, says}`, `says` the hinge's first sentence; `completeness`, the part's own (section 18.4.10) |
 | `C:dependency`, in a fabulam | one for each library the file imports from, Lean's own modules counting as one; `version`, the library's commit or the Lean version the source names; `scope: standard` |
 | `C:reliance`, in a fabulam | **`lean`**, a name or a list of names, as the file writes them, asked of a fabulam's reliance alone (`declared-once`); `on: dependency` with `of` *ref* `C:dependency` for a library's result, or `on: part` for a result of another part, with `stated-in` *text*, the URI of the head's item, and `digest`, that item's; `gives`, what the result says, in words; `known-as` *text*, the name the result is known by; `field` *text*, the part of mathematics it belongs to; `case` *text*, which case or form of a known theorem is used; `linked` [`full` `last` `several`], by rule, on a reliance with `on: part` alone: how the name the file writes was matched to the declaration (section 18.4.10) |
 | `P:claim`, in a fabulam | `about`, *ref* the item the claim is about, or a few words when no item holds it; `checked` [`yes` `partial` `contradicted` `not-checkable`]; `by`, the item or items whose statements bear it out; `short-of` *text*; `mismatch` [`formula` `hypothesis` `name` `numbering` `inference`]; `false-as-written` [`yes` `no` `perhaps`] (section 18.4.10) |
@@ -4231,7 +4231,8 @@ The head states once whatever a part needs of another, so that each part reads a
 | the targets, the Lean version, the licence, the wording, and what is said about checking | its `source`, `E:work/wording`, `P:claim/checking` and `R:licence`; each part repeats `toolchain`, `target` and `checking`, by rule |
 | every declaration that crosses: one that a reached declaration of another part names | an item of its own of the same id, a `C:statement`, `C:lemma` or `C:definition`, with `lean`, `says` and `digest` copied from the part by rule, `told-in`, the URI of the part's item, its `depth` and its `carries` over the whole archive, `uses`, by rule, among the head's own items, and `role-there`, its role in its own part |
 | the members of a structure or a class that crosses | `fields` on the head's `C:definition`, copied from the part |
-| what each part is, and what was read of it | one `C:component` for each part: `told-in`, `does`, `offers`, `uses`, `stages`, `counts` and `completeness` (section 18.4.2) |
+| what each part is, and what was read of it | one `C:component` for each part: `told-in`, `does`, `offers`, `uses`, `stages`, `counts`, `hinges` and `completeness` (section 18.4.2) |
+| every hinge of each part, as a place to look | a row of the component's `hinges`, `{id, quantity, says}`, by rule. It is no item of the head and is never cited: a hinge is copied whole only by the rule of the next row |
 | the proof of each target: from each part whose own file declares a target | by rule, items of the same ids, each with `told-in`: every reached spine lemma that does not cross already, in the shape a crossing item has; every `C:step` inside an item the head now holds; every `C:reliance` with `on: dependency` that an item the head now holds leans on; every `P:hinge` all of whose grounds name items the head now holds, its `of` naming the head's statement |
 | the claims the source contradicts, from the same parts | each `P:claim` whose `checked` is `contradicted`, or `partial` with `false-as-written: yes`, copied by rule, with `told-in`. Its `by` names the items the head holds among those the part's claim named; where the head holds none of them, it names the part's component |
 | the yield of each target | the `P:yield` of the part that holds the target, copied by rule, with `told-in` |
@@ -4251,8 +4252,8 @@ The files are read in an order that puts each file after every file it imports, 
 neighbour's statement is already in the head. A file that no target reaches is surveyed by rule and left as an
 outline: no model reads it, and its component in the head says `completeness: outline`. Summaries go upward:
 
-1. When a part lands, rules copy into the head the part's crossing items, its component's `does`, `stages` and
-   `counts`, and a target's yield. From a part whose own file declares a target they also copy the proof: its
+1. When a part lands, rules copy into the head the part's crossing items, its component's `does`, `stages`,
+   `counts` and `hinges`, and a target's yield. From a part whose own file declares a target they also copy the proof: its
    spine lemmas, the steps inside them, the library results they lean on, its hinges, and the claims the source
    contradicts, as the table says. An id the head already holds from another part takes `-2`, and a part that is
    built again replaces its own copies.
@@ -4263,11 +4264,17 @@ outline: no model reads it, and its component in the head says `completeness: ou
    one that is fewer steps of `uses` from the nearest statement or spine lemma comes first, and one that none of
    them reaches comes last; then the one of lesser `depth`; then the head's own order. No count bounds these
    items: the fold is shown every one that fits in one request, and when they do not all fit it leaves out
-   from the last shown, as few as it takes. It writes the head's own stages, whose `steps` are
+   from the last shown, as few as it takes. When even that does not fit, it leaves out, in turn, the
+   reliances, the steps, the later sentences of a long field, and last the definitions and lemmas the spine
+   names: every statement and every spine lemma is always shown. It is also shown the rows of the components'
+   `hinges` for the hinges the head does not hold, each as a part's hinge, seen from one file: a place to
+   look, which nothing cites. It writes the head's own stages, whose `steps` are
    the head's items, a copied step among them where the argument needs it, with their `plain` and `plain-if`, its
    teaching order, its hinges, its readings and its atem. Every spine lemma the head holds stands in a stage's
    `steps` (`spine-told`), so a head tells the proof, and not only its archive. A hinge and the items it grounds
-   on are never left out of what the fold is shown.
+   on are never left out of what the fold is shown. One hinge has one id: a hinge the fold writes with the same
+   `of` and `quantity` as one the head holds, or under that one's slug, is its revision. It takes the held id and
+   its `told-in`, the held item gives way to it, and the run records which ids were revised.
 3. A head that is itself a part hands the same summary to the head above it.
 
 A pshort entailed from a head tells the proof across the archive, at the head's grain: the spine, the hinges and the
@@ -4324,7 +4331,8 @@ every `span`, every `lines` and the source's path are taken out of what it is se
 implementation may bound the size of the fabulam one entailment carries. Past its bound it leaves out the bookkeeping
 lemmas, by rule, then the `method` of the support lemmas, and the pshort says so in its last line. What it
 shortens after that it cuts at a sentence's end (Thym, its section 12.6), never inside a sentence, and it never
-leaves out a `P:hinge` or an item a hinge grounds on. `<day>` in that
+leaves out a `P:hinge`, an item a hinge grounds on, or an item the pshort must cite. Where no whole sentence of a
+field fits, the field's first sentence stays whole. A view sent to an entailer never holds a component's `hinges`. `<day>` in that
 line is the day of the run, in UTC, as in a cshort's footer.
 
 The checks that hold a pshort to its fabulam are Thym's (its section 7.3): `cites-resolve`, `every-sentence-cited`,
@@ -5557,7 +5565,8 @@ disagreed and one was corrected, the entry says which.
    asks for one, and a fabulam with none is whole.
 2. **A head tells the proof** (section 18.4.10). From each part whose own file declares a target, rules copy into the
    head the spine lemmas, the steps inside them, the library results they lean on, the hinges and the claims the
-   source contradicts. The head's fold is shown the spine first. A component's `uses` is said.
+   source contradicts. The head's fold is shown the spine first. A component's `uses` is said, and it gains
+   `hinges`, its part's hinges as places for the fold to look. A hinge the fold writes again keeps its id.
 3. **What was read** (sections 18.4.1, 18.4.2 and 18.4.10). The catalog gains `counts`, ten whole numbers written by
    rule each time a stage lands, and a head's component carries eight of them. A pshort gains a third line under its
    heading, written by rule from the counts. A head's `source.files` counts every file the survey read, and
