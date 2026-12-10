@@ -1,9 +1,9 @@
 {
   "format": "docoes-export/1",
-  "exported": "2026-12-03T12:46:48Z",
+  "exported": "2026-12-10T20:48:33Z",
   "by": "enough/0.9.2",
   "source": {
-    "commit": "c7e89bc",
+    "commit": "2d75eeb",
     "dirty": false
   },
   "css": "docs.css",
@@ -242,36 +242,36 @@
       "lead": "Comprise OES is the MiniCOSM for companies",
       "source": {
         "path": "specs/comprise-oes.md",
-        "sha256": "2a9269fb1997eadab168c922dc2c16276549108857e72519a9fe4d3f49932d0c"
+        "sha256": "8397340529beb8d9659ad9a5c2e79cda0ec558e1f8b8982db1d666dda8c84691"
       },
       "chapters": [],
       "counts": {
-        "sections": 99,
-        "terms": 15,
+        "sections": 106,
+        "terms": 25,
         "examples": 0,
-        "decisions": 36,
+        "decisions": 50,
         "reference": 0
       },
       "files": {
         "short": {
           "path": "comprise-oes/short.html",
-          "sha256": "498f28c64fa90b7ce26c74b00d3d532a6b4b4ba204d3ad82e2e70aa9accb5b55",
-          "bytes": 214187
+          "sha256": "766d5af67f6affd122b06c18aff8ba3aa89f57a440d2b3627968012ee610c7f7",
+          "bytes": 278953
         },
         "atem": {
           "path": "comprise-oes/atem.html",
-          "sha256": "a37e488a34f95d36c2413c6fc5af7db4fd43f88082fb636b82f785faf2c2e963",
-          "bytes": 28913
+          "sha256": "c46174594f53c58a6c24c0696069bc54fa1093a2f6f293b8a695135611aa5d33",
+          "bytes": 32607
         },
         "fabula": {
           "path": "comprise-oes/fabula.html",
-          "sha256": "54b409ebbef45dbdac8a4e496a3d2a809ab90240a7c19936575b85545c7988df",
-          "bytes": 184978
+          "sha256": "7c28e2f30e87efb196cb5393418ccb22741e68a1ed01ae3807f256e03d13b043",
+          "bytes": 222897
         },
         "source": {
           "path": "comprise-oes/source.md",
-          "sha256": "2a9269fb1997eadab168c922dc2c16276549108857e72519a9fe4d3f49932d0c",
-          "bytes": 119369
+          "sha256": "8397340529beb8d9659ad9a5c2e79cda0ec558e1f8b8982db1d666dda8c84691",
+          "bytes": 156965
         }
       },
       "edition": "0.9.2",
