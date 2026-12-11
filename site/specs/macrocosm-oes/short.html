@@ -5354,9 +5354,9 @@ fabulac the program before it landed, and a job that stops takes up again after 
 joins <code>derived.runs</code>, naming its program in <code>program</code> (<code>survey-the-repo</code>) and its own trace in <code>run</code>.</p>
 <p><strong>A web app.</strong> A page, a script and a style sheet are each a <code>C:file</code> and a <code>C:component</code>; a page <code>uses</code> the scripts
 and sheets it loads, and a script the <a class="docs-term" href="#docs-item-t-term-module" data-term="T:term/module" title="a group of kinds: a group of tables">modules</a> it imports. A page is a <code>C:interface</code> of surface <code>format</code>: its
-<code>signature</code> is one line naming its title, its forms and what a person works on it, and its <code>takes</code> lists each thing a
-person works there (a field, a button, a box to tick), by the name a script or a form knows it by. A function, class
-or method that another file reaches, or that an event calls, is a <code>C:interface</code>. Each event a script listens for,
+<code>signature</code> is one line naming its title, its forms and its controls, and its <code>takes</code> lists the controls a person
+works (a field, a button, a box to tick), each by the name a script or a form knows it by. A function, class or
+method that another file reaches, or that an event is wired to, is a <code>C:interface</code>. Each event a script listens for,
 each handler written in a tag, and what a form's tag says the browser does with it is a <code>C:behaviour</code> whose <code>does</code> a
 rule writes. The browser is a <code>C:dependency</code> of scope <code>standard</code>; an address a script or a form asks, and a file
 loaded from outside the folder, is a <code>C:dependency</code> of scope <code>run-time</code> with its <code>address</code>. A property a sheet names
@@ -5409,7 +5409,7 @@ language than its source's; the entry's <code>language</code> names the cshort's
 </tr>
 <tr>
 <td><code>interfaces-present</code></td>
-<td>every <code>C:interface</code> of the fabulac is defined in the cshort's file it is <code>defined-in</code>, with the same name, the same surface and the same parameter names in the same order. A page is present when everything its <code>takes</code> names is on the rebuilt page, by that name</td>
+<td>every <code>C:interface</code> of the fabulac is defined in the cshort's file it is <code>defined-in</code>, with the same name, the same surface and the same parameter names in the same order. A page is present when every control its <code>takes</code> names is on the rebuilt page, by that name</td>
 </tr>
 <tr>
 <td><code>files-present</code></td>
@@ -9235,8 +9235,8 @@ disagreed and one was corrected, the entry says which.</p>
 HTML, JavaScript and CSS: a page, a script and a style sheet are files and components, a page is an interface of
 surface <code>format</code>, and what a reader could not read by rule is said and never guessed. A folder's <code>language</code> may be
 <code>html</code>, <code>javascript</code> or <code>css</code>. A web app's <a class="docs-term" href="#docs-item-t-term-cshort" data-term="T:term/cshort" title="A cshort is a fabulac's short">cshort</a> carries no packaging file. <code>parses</code> may be held by a reader
-where an implementation carries no parser, and says so; <code>interfaces-present</code> holds a page to what its <code>takes</code>
-names. An <a class="docs-term" href="#docs-item-t-term-authored-fabulac" data-term="T:term/authored-fabulac" title="An authored fabulac is a fabulac a person wrote before the program">authored fabulac</a> is still entailed in Python only.</li>
+where an implementation carries no parser, and says so; <code>interfaces-present</code> holds a page to the controls its
+<code>takes</code> names. An <a class="docs-term" href="#docs-item-t-term-authored-fabulac" data-term="T:term/authored-fabulac" title="An authored fabulac is a fabulac a person wrote before the program">authored fabulac</a> is still entailed in Python only.</li>
 <li><strong>A service is served</strong> (<a class="ref-xref" href="#docs-sec-18-4-7">section 18.4.7</a>). On its person's yes, an authored service is served in the sandbox: on
 the loopback address alone, on a port the host chooses, with the network still denied, until it ends or is
 stopped. <code>serve.port</code> is a wish. A service whose <code>serve.reach</code> names anything is not served in this edition. The

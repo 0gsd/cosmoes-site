@@ -670,7 +670,7 @@ A `params` that is not one of these shapes is an error (`params`, 9.2). Rule 15 
 | `account` | wheel | a named revenue-side customer, sponsor or payer; should be restricted | `contract`, `channel`, `pricebook` | |
 | `competitor` | wheel | a competitor | | |
 | `positioning` | hub | how a unit places itself | `unit` | |
-| `pricebook` | wheel | a list or a rate card: `kind`, `set-by`, `currency`, `rates[]`. A rate may carry `since` and `until`, the dates it is in force. A rate whose `model` is `multiplier` is not a price: its `value` is a number, the share of the list price that its book charges, in the unit `share-of-list`, for the offering the rate names or, with none named, for everything in its book. A wholesale book at half of the list price says `{model: multiplier, value: 0.5, unit: share-of-list}`. A rate in the unit `share-of-list` is read as a share whatever its model says | `for`, `rates.sku`, `rates.offering` | rule 3: a rate in force must agree with the offering's price |
+| `pricebook` | wheel | a list or a rate card: `kind`, `set-by`, `currency`, `rates[]`. A rate may carry `since` and `until`, the dates it is in force; a rate that carries neither takes its book's, when the book carries both. A book dated so is a book for one promotion, and it covers what its `for` lists even where it prices nothing. A rate whose `model` is `multiplier` is not a price: its `value` is a number, the share of the list price that its book charges, in the unit `share-of-list`, for the offering the rate names or, with none named, for everything in its book. A wholesale book at half of the list price says `{model: multiplier, value: 0.5, unit: share-of-list}`. A rate in the unit `share-of-list` is read as a share whatever its model says | `for`, `rates.sku`, `rates.offering` | rule 3: a rate in force must agree with the offering's price |
 | `sizing` | wheel | a market size, with its measure and date | `market` | |
 
 ### Chapter P · Products: the product tree
@@ -1608,7 +1608,7 @@ export, MCP's `lint` `rules[].name`) are the manifest's, which keep the model's 
 |---|---|
 | 1 | **Flows keep up.** P's flow-continuity is `ok` (P.9). |
 | 2 | **Synced SKUs mapped.** Every SKU a feed brought in maps to a P unit or is excluded; unverifiable while one does not. |
-| 3 | **Offerings priced.** Every offering has a price or `none`, and every price-book rate in force agrees with it: the same model and unit, and the same value, or a value inside the price's band. A rate outside its `since` and `until` is not read. A rate in force only between two dates, beside a standing rate for the same offering, is a promotion and is not compared. A multiplier (chapter M) is not compared with the offering's price: each priced rate of its book must be that share of the rate a list gives the same thing. |
+| 3 | **Offerings priced.** Every offering has a price or `none`, and every price-book rate in force agrees with it: the same model and unit, and the same value, or a value inside the price's band. A rate outside its `since` and `until` is not read. A rate in force only between two dates, beside a standing rate for the same offering, is a promotion and is not compared. A rate that names an offering is compared with that offering's price. In a list, a rate that names a product or a service of the tree is compared with that item's price, and a rate keyed by a SKU alone with the price of the item its mapping row sends it to, where that price is in the rate's unit. A rate with nothing in P to compare is counted and said. A multiplier (chapter M) is not compared with the offering's price: each priced rate of its book must be that share of the rate a list gives the same thing. |
 | 6 | **Employed persons assigned.** Every active person of an employment kind holds at least one current assignment, to a position that exists. |
 | 7 | **Claims evidenced.** Partial, contested or unsupported evidence is a finding. |
 | 9 | **Nothing stale.** No wheel fact is stale (5.4): no item marked stale or past its `max-age`, no active feed never pulled or overdue, no scheduled grant overdue. Aging and undated facts are a finding. |
@@ -2143,7 +2143,10 @@ which was corrected.
 15. **A multiplier** (chapter M; rule 3, 9.3). A price-book rate whose `model` is `multiplier`, in the unit
     `share-of-list`, is the share of the list price its book charges. Rule 3 holds each priced rate of that book to
     that share of the list's rate.
-16. **What the reference implementation writes and this text had not stated**: `provenance.updated-at` (4.3);
+16. **What rule 3 compares** (chapter M; 9.3). A rate with no dates takes its book's, when the book carries both. In
+    a list, a rate that names a product or a service, and a rate keyed by a SKU alone, are compared with the price
+    the tree gives that item. The reference implementation did so, and this text had not said it.
+17. **What the reference implementation writes and this text had not stated**: `provenance.updated-at` (4.3);
     `peak` on a `C:event` (chapter C); a reference to an outsider by its kind, `ext:<kind>/<slug>`, and a version
     after `@` on any reference (3.3, 7.1, 7.3).
 

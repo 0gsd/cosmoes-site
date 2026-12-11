@@ -1436,7 +1436,7 @@ metric that is an <a class="docs-term" href="#docs-item-t-term-open-question" da
 <tr>
 <td><code>pricebook</code></td>
 <td>wheel</td>
-<td>a list or <a class="docs-term" href="#docs-item-t-term-a-rate" data-term="T:term/a-rate" title="a number, or {band: [low, high]} where an exact number would go stale or leak">a rate</a> card: <code>kind</code>, <code>set-by</code>, <code>currency</code>, <code>rates[]</code>. A rate may carry <code>since</code> and <code>until</code>, the dates it is in force. A rate whose <code>model</code> is <code>multiplier</code> is not a price: its <code>value</code> is a number, the share of the list price that its book charges, in the unit <code>share-of-list</code>, for the offering the rate names or, with none named, for everything in its book. A wholesale book at half of the list price says <code>{model: multiplier, value: 0.5, unit: share-of-list}</code>. A rate in the unit <code>share-of-list</code> is read as a share whatever its model says</td>
+<td>a list or <a class="docs-term" href="#docs-item-t-term-a-rate" data-term="T:term/a-rate" title="a number, or {band: [low, high]} where an exact number would go stale or leak">a rate</a> card: <code>kind</code>, <code>set-by</code>, <code>currency</code>, <code>rates[]</code>. A rate may carry <code>since</code> and <code>until</code>, the dates it is in force; a rate that carries neither takes its book's, when the book carries both. A book dated so is a book for one promotion, and it covers what its <code>for</code> lists even where it prices nothing. A rate whose <code>model</code> is <code>multiplier</code> is not a price: its <code>value</code> is a number, the share of the list price that its book charges, in the unit <code>share-of-list</code>, for the offering the rate names or, with none named, for everything in its book. A wholesale book at half of the list price says <code>{model: multiplier, value: 0.5, unit: share-of-list}</code>. A rate in the unit <code>share-of-list</code> is read as a share whatever its model says</td>
 <td><code>for</code>, <code>rates.sku</code>, <code>rates.offering</code></td>
 <td>rule 3: a rate in force must agree with the offering's price</td>
 </tr>
@@ -3571,7 +3571,7 @@ export, MCP's <code>lint</code> <code>rules[].name</code>) are the manifest's, w
 </tr>
 <tr>
 <td>3</td>
-<td><strong>Offerings priced.</strong> Every offering has a price or <code>none</code>, and every price-book <a class="docs-term" href="#docs-item-t-term-a-rate" data-term="T:term/a-rate" title="a number, or {band: [low, high]} where an exact number would go stale or leak">rate</a> in force agrees with it: the same model and unit, and the same value, or a value inside the price's band. A rate outside its <code>since</code> and <code>until</code> is not read. A rate in force only between two dates, beside a <a class="docs-term" href="#docs-item-t-term-standing" data-term="T:term/standing" title="whether the people keeping a Holotype speak for its subject, and to what proven level">standing</a> rate for the same offering, is a promotion and is not compared. A multiplier (chapter M) is not compared with the offering's price: each priced rate of its book must be that share of the rate a list gives the same thing.</td>
+<td><strong>Offerings priced.</strong> Every offering has a price or <code>none</code>, and every price-book <a class="docs-term" href="#docs-item-t-term-a-rate" data-term="T:term/a-rate" title="a number, or {band: [low, high]} where an exact number would go stale or leak">rate</a> in force agrees with it: the same model and unit, and the same value, or a value inside the price's band. A rate outside its <code>since</code> and <code>until</code> is not read. A rate in force only between two dates, beside a <a class="docs-term" href="#docs-item-t-term-standing" data-term="T:term/standing" title="whether the people keeping a Holotype speak for its subject, and to what proven level">standing</a> rate for the same offering, is a promotion and is not compared. A rate that names an offering is compared with that offering's price. In a list, a rate that names a product or a service of the tree is compared with that item's price, and a rate keyed by a SKU alone with the price of the item its mapping row sends it to, where that price is in the rate's unit. A rate with nothing in P to compare is counted and said. A multiplier (chapter M) is not compared with the offering's price: each priced rate of its book must be that share of the rate a list gives the same thing.</td>
 </tr>
 <tr>
 <td>6</td>
@@ -4419,6 +4419,9 @@ grant's <code>ttl</code> and <code>every</code> (2.2); the attestation's <code>m
 <li><strong>A multiplier</strong> (chapter M; rule 3, 9.3). A price-book rate whose <code>model</code> is <code>multiplier</code>, in the unit
 <code>share-of-list</code>, is the share of the list price its book charges. Rule 3 holds each priced rate of that book to
 that share of the list's rate.</li>
+<li><strong>What rule 3 compares</strong> (chapter M; 9.3). A rate with no dates takes its book's, when the book carries both. In
+a list, a rate that names a product or a service, and a rate keyed by a SKU alone, are compared with the price
+the tree gives that <a class="docs-term" href="#docs-item-t-term-item" data-term="T:term/item" title="item, called node in the files">item</a>. The reference implementation did so, and this text had not said it.</li>
 <li><strong>What the reference implementation writes and this text had not stated</strong>: <code>provenance.updated-at</code> (4.3);
 <code>peak</code> on a <code>C:event</code> (chapter C); a reference to an outsider by its kind, <code>ext:&lt;kind&gt;/&lt;slug&gt;</code>, and a version
 after <code>@</code> on any reference (3.3, 7.1, 7.3).</li>
@@ -4437,7 +4440,7 @@ taken.</li>
 <p><strong>Edition 0.7.0 · 2026-11-13.</strong></p>
 <ol>
 <li><strong>Entailment</strong> (11.3). A release is an entailment made by rule: the Holotype entails its isotype, and what is
-projected holds by construction. The line built by rule from an <a class="docs-term" href="#docs-item-t-term-item" data-term="T:term/item" title="item, called node in the files">item</a>'s summary and its public children is
+projected holds by construction. The line built by rule from an item's summary and its public children is
 <code>offers[].entailed</code>, <code>seeks[].entailed</code> and <code>open_to[].entailed</code>, and the move that writes it is <code>entailment</code>; <code>told</code>
 and <code>telling</code>, their earlier spellings, are read for good and never written (11.3, 13.1).</li>
 <li><strong>Beside the Index, the Allograph Registry</strong> (11.3). Comprise Connect also serves Ascribe's registry, with the

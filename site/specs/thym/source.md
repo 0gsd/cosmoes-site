@@ -2296,9 +2296,256 @@ end
 ```
 
 A web app's programs are Python's with other files: the same five programs, the same contract, the same checks. The
-host runs the one whose language leads the folder. They are `decompile-html`, `decompile-javascript` and
-`decompile-css`, and they take the files whose suffix is in `[html, htm, js, mjs, cjs, css]`, in `[js, mjs, cjs]` and
-in `[css]`; the words of their refusals name pages, scripts and style sheets.
+host runs the one whose language leads the folder.
+
+```thym
+thym 1
+
+-- The fabulac of a small web app, built in five runs. A host runs the programs of this file in the
+-- order they are written, as one job: each lands the fabulac so far beside the folder, and a job
+-- that stops takes up again after the last one that landed. A page's inline script and style are read with the page, by the readers of their own languages.
+
+contract its-own-file(r: fabula, t: text)
+  why: a file's reading speaks of that file and of no other.
+
+  assert count r > 0 else "the reading found nothing in the file"
+  for each i in r where i has span
+    assert i.span.file is t.path else "an item points into another file"
+  end
+end
+
+program survey-the-repo
+  why: a folder's files, parts and interfaces are found from its text alone, before any model reads
+       a line.
+  must: nothing in the folder is run, opened in a browser, loaded or fetched.
+  decided 2026-12-10: this build reads pages, scripts and sheets a person could read in an afternoon: sixty
+       files, six thousand lines.
+
+  takes repo: folder
+  gives f: fabula
+
+  let code = repo where suffix in [html, htm, js, mjs, cjs, css]
+  assert count code > 0 else "there is no page, script or style sheet here"
+  assert count code < 61 else "more than sixty pages, scripts and sheets: past what this build reads"
+  assert code.lines < 6001 else "more than six thousand lines of HTML, JavaScript and CSS: past what this build reads"
+  give survey repo                                 -- files, parts, interfaces, licence: rules only
+end
+
+program read-the-history
+  why: the clone's log and its tags say how the code came to be.
+  decided 2026-11-05: history is the clone; issues and pull requests are reserved.
+
+  takes repo: folder, f: fabula
+  gives g: fabula
+
+  give history repo with f                         -- changes in episodes, releases from tags: rules only
+end
+
+program read-every-file
+  why: each page, script and style sheet is read once by a model, against the outline, for what it does and how.
+
+  takes repo: folder, f: fabula
+  gives g: fabula
+
+  move read-file(t: text, so-far: fabula): fabula
+    keeps its-own-file against t
+    give derive t as code with so-far              -- behaviours, structures, cases, terms, claims, events
+  end
+
+  let readings = for each t in repo where suffix in [html, htm, js, mjs, cjs, css]
+    keep read-file t, f
+  end
+  give gather readings with f
+end
+
+program fold-the-whole
+  why: read as a whole, the code says what it is for, for whom, and what it will not do.
+
+  takes repo: folder, f: fabula
+  gives g: fabula
+
+  give derive repo with f                          -- aims, uses, requirements, decisions, exclusions, the atem
+end
+
+program raise-the-questions
+  why: where the build was unsure it asks the person who knows, and the questions land with the
+       fabulac.
+  decided 2026-11-05: the answers come back in a second run, settle; nothing waits inside a run.
+
+  takes f: fabula
+  gives g: fabula
+  keeps fabula-checks
+
+  let asked = question f
+  give gather asked with f
+end
+```
+
+```thym
+thym 1
+
+-- The fabulac of a small folder of JavaScript, built in five runs. A host runs the programs of this file in the
+-- order they are written, as one job: each lands the fabulac so far beside the folder, and a job
+-- that stops takes up again after the last one that landed. The scripts are read as text: what a reader could not read, it says.
+
+contract its-own-file(r: fabula, t: text)
+  why: a file's reading speaks of that file and of no other.
+
+  assert count r > 0 else "the reading found nothing in the file"
+  for each i in r where i has span
+    assert i.span.file is t.path else "an item points into another file"
+  end
+end
+
+program survey-the-repo
+  why: a folder's files, parts and interfaces are found from its text alone, before any model reads
+       a line.
+  must: nothing in the folder is run, opened in a browser, loaded or fetched.
+  decided 2026-12-10: this build reads scripts a person could read in an afternoon: sixty
+       files, six thousand lines.
+
+  takes repo: folder
+  gives f: fabula
+
+  let code = repo where suffix in [js, mjs, cjs]
+  assert count code > 0 else "there is no script here"
+  assert count code < 61 else "more than sixty scripts: past what this build reads"
+  assert code.lines < 6001 else "more than six thousand lines of JavaScript: past what this build reads"
+  give survey repo                                 -- files, parts, interfaces, licence: rules only
+end
+
+program read-the-history
+  why: the clone's log and its tags say how the code came to be.
+  decided 2026-11-05: history is the clone; issues and pull requests are reserved.
+
+  takes repo: folder, f: fabula
+  gives g: fabula
+
+  give history repo with f                         -- changes in episodes, releases from tags: rules only
+end
+
+program read-every-file
+  why: each script is read once by a model, against the outline, for what it does and how.
+
+  takes repo: folder, f: fabula
+  gives g: fabula
+
+  move read-file(t: text, so-far: fabula): fabula
+    keeps its-own-file against t
+    give derive t as code with so-far              -- behaviours, structures, cases, terms, claims, events
+  end
+
+  let readings = for each t in repo where suffix in [js, mjs, cjs]
+    keep read-file t, f
+  end
+  give gather readings with f
+end
+
+program fold-the-whole
+  why: read as a whole, the code says what it is for, for whom, and what it will not do.
+
+  takes repo: folder, f: fabula
+  gives g: fabula
+
+  give derive repo with f                          -- aims, uses, requirements, decisions, exclusions, the atem
+end
+
+program raise-the-questions
+  why: where the build was unsure it asks the person who knows, and the questions land with the
+       fabulac.
+  decided 2026-11-05: the answers come back in a second run, settle; nothing waits inside a run.
+
+  takes f: fabula
+  gives g: fabula
+  keeps fabula-checks
+
+  let asked = question f
+  give gather asked with f
+end
+```
+
+```thym
+thym 1
+
+-- The fabulac of a small folder of style sheets, built in five runs. A host runs the programs of this file in the
+-- order they are written, as one job: each lands the fabulac so far beside the folder, and a job
+-- that stops takes up again after the last one that landed. The sheets are read as text: no rule is applied to any page.
+
+contract its-own-file(r: fabula, t: text)
+  why: a file's reading speaks of that file and of no other.
+
+  assert count r > 0 else "the reading found nothing in the file"
+  for each i in r where i has span
+    assert i.span.file is t.path else "an item points into another file"
+  end
+end
+
+program survey-the-repo
+  why: a folder's files, parts and interfaces are found from its text alone, before any model reads
+       a line.
+  must: nothing in the folder is run, opened in a browser, loaded or fetched.
+  decided 2026-12-10: this build reads style sheets a person could read in an afternoon: sixty
+       files, six thousand lines.
+
+  takes repo: folder
+  gives f: fabula
+
+  let code = repo where suffix in [css]
+  assert count code > 0 else "there is no style sheet here"
+  assert count code < 61 else "more than sixty style sheets: past what this build reads"
+  assert code.lines < 6001 else "more than six thousand lines of CSS: past what this build reads"
+  give survey repo                                 -- files, parts, interfaces, licence: rules only
+end
+
+program read-the-history
+  why: the clone's log and its tags say how the code came to be.
+  decided 2026-11-05: history is the clone; issues and pull requests are reserved.
+
+  takes repo: folder, f: fabula
+  gives g: fabula
+
+  give history repo with f                         -- changes in episodes, releases from tags: rules only
+end
+
+program read-every-file
+  why: each style sheet is read once by a model, against the outline, for what it does and how.
+
+  takes repo: folder, f: fabula
+  gives g: fabula
+
+  move read-file(t: text, so-far: fabula): fabula
+    keeps its-own-file against t
+    give derive t as code with so-far              -- behaviours, structures, cases, terms, claims, events
+  end
+
+  let readings = for each t in repo where suffix in [css]
+    keep read-file t, f
+  end
+  give gather readings with f
+end
+
+program fold-the-whole
+  why: read as a whole, the code says what it is for, for whom, and what it will not do.
+
+  takes repo: folder, f: fabula
+  gives g: fabula
+
+  give derive repo with f                          -- aims, uses, requirements, decisions, exclusions, the atem
+end
+
+program raise-the-questions
+  why: where the build was unsure it asks the person who knows, and the questions land with the
+       fabulac.
+  decided 2026-11-05: the answers come back in a second run, settle; nothing waits inside a run.
+
+  takes f: fabula
+  gives g: fabula
+  keeps fabula-checks
+
+  let asked = question f
+  give gather asked with f
+end
+```
 
 **A file of several programs.** Thym's grammar describes each program of such a file and what it takes and gives; it
 does not run them in sequence. Running a file whose programs each give one fabula as one build, in order, filling each
@@ -3580,8 +3827,9 @@ section it touched.
 **Edition 0.9.3.**
 
 1. **A web app's programs** (sections 20.6 and 20.7). A folder of pages, scripts and style sheets is decompiled by
-   Python's five programs with other files, and compiled by `compile-html`, `compile-javascript` and `compile-css`,
-   whose blocks section 20.7 carries. A reading of such a file is shown what the language's reader found and what it
+   Python's five programs with other files, and compiled by `compile-html`, `compile-javascript` and `compile-css`.
+   The text carries the six files as shipped: `decompile-html`, `decompile-javascript` and `decompile-css` in
+   section 20.6, and the three that compile in section 20.7. A reading of such a file is shown what the language's reader found and what it
    could not read.
 2. **Serving** (sections 20.7 and 20.12). `run code as service`, and `run code as tool` of a service, is refused
    from a program, with the reason: a run ends, and a service does not. The host serves a service from its own
