@@ -3091,9 +3091,9 @@ joins `derived.runs`, naming its program in `program` (`survey-the-repo`) and it
 
 **A web app.** A page, a script and a style sheet are each a `C:file` and a `C:component`; a page `uses` the scripts
 and sheets it loads, and a script the modules it imports. A page is a `C:interface` of surface `format`: its
-`signature` is one line naming its title, its forms and what a person works on it, and its `takes` lists each thing a
-person works there (a field, a button, a box to tick), by the name a script or a form knows it by. A function, class
-or method that another file reaches, or that an event calls, is a `C:interface`. Each event a script listens for,
+`signature` is one line naming its title, its forms and its controls, and its `takes` lists the controls a person
+works (a field, a button, a box to tick), each by the name a script or a form knows it by. A function, class or
+method that another file reaches, or that an event is wired to, is a `C:interface`. Each event a script listens for,
 each handler written in a tag, and what a form's tag says the browser does with it is a `C:behaviour` whose `does` a
 rule writes. The browser is a `C:dependency` of scope `standard`; an address a script or a form asks, and a file
 loaded from outside the folder, is a `C:dependency` of scope `run-time` with its `address`. A property a sheet names
@@ -3140,7 +3140,7 @@ A compile passes these checks, all without executing anything:
 | Check | Holds |
 |---|---|
 | `parses` | every rebuilt file in a programming language is read by that language's parser with no syntax error; where an implementation carries no parser for a language (enough carries none for HTML, JavaScript or CSS), by its reader, which holds that every comment, string and bracket closes, and every element whose content is kept as text, and says in the check's own words that this is a reading of the text's structure and not a browser's parse. Parsing is not running: nothing is imported, compiled to disk or executed |
-| `interfaces-present` | every `C:interface` of the fabulac is defined in the cshort's file it is `defined-in`, with the same name, the same surface and the same parameter names in the same order. A page is present when everything its `takes` names is on the rebuilt page, by that name |
+| `interfaces-present` | every `C:interface` of the fabulac is defined in the cshort's file it is `defined-in`, with the same name, the same surface and the same parameter names in the same order. A page is present when every control its `takes` names is on the rebuilt page, by that name |
 | `files-present` | the cshort holds every file it is required to rebuild, at its path, and the packaging file rules write whenever the fabulac records enough for one, exactly as they write it; and the digests `CSHORT.md` lists are the files' |
 | `footer` | `CSHORT.md`'s first line is the footer, naming the fabulac's file, the language, the day of the run (in UTC) and the model; its last line is the licence line, agreeing with `source.licence` |
 | `provenance` | the compile is recorded in `shorts:` with `path`, `at`, `by`, `mode`, `order: code`, `route`, `language` and `files`, and the footer names the run |
@@ -5603,8 +5603,8 @@ disagreed and one was corrected, the entry says which.
    HTML, JavaScript and CSS: a page, a script and a style sheet are files and components, a page is an interface of
    surface `format`, and what a reader could not read by rule is said and never guessed. A folder's `language` may be
    `html`, `javascript` or `css`. A web app's cshort carries no packaging file. `parses` may be held by a reader
-   where an implementation carries no parser, and says so; `interfaces-present` holds a page to what its `takes`
-   names. An authored fabulac is still entailed in Python only.
+   where an implementation carries no parser, and says so; `interfaces-present` holds a page to the controls its
+   `takes` names. An authored fabulac is still entailed in Python only.
 2. **A service is served** (section 18.4.7). On its person's yes, an authored service is served in the sandbox: on
    the loopback address alone, on a port the host chooses, with the network still denied, until it ends or is
    stopped. `serve.port` is a wish. A service whose `serve.reach` names anything is not served in this edition. The
