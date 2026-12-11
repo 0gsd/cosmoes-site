@@ -1600,7 +1600,7 @@ and an implementation may offer them as a command (enough's is <code>lint</code>
 stop at the first problem. Each problem names its
 check, its <a class="docs-term" href="#docs-item-t-term-item" data-term="T:term/item" title="a row: a mapping with a string id and a type">item</a> (or its file), the <a class="docs-term" href="#docs-item-t-term-field" data-term="T:term/field" title="a column">field</a> path where it applies, and a plain message.</p>
 <p><a class="docs-term" href="#docs-item-t-term-macrocosm" data-term="T:term/macrocosm" title="an OES: the shared grammar, and the core built into it">MacroCOSM</a> defines a fixed vocabulary of <strong>generic checks</strong> that any reader can run on any volume from its <a class="docs-term" href="#docs-item-t-term-manifest" data-term="T:term/manifest" title="the machine-readable declaration of a format, a built-in or a MiniCOSM">manifest</a>
-alone. A <a class="docs-term" href="#docs-item-t-term-format" data-term="T:term/format" title="A format is what a declaration names: a built-in or a MiniCOSM (section 5)">format</a> may have checks of its own, written in its own code (Comprise's product-tree checks and its fourteen
+alone. A <a class="docs-term" href="#docs-item-t-term-format" data-term="T:term/format" title="A format is what a declaration names: a built-in or a MiniCOSM (section 5)">format</a> may have checks of its own, written in its own code (Comprise's product-tree checks and its fifteen
 rules). The generic reader does not run those, and says so (<a class="ref-xref" href="#docs-sec-12-3">section 12.3</a>).</p>
 </section>
 <section class="docs-sec" data-key="S:section/12.2" data-scope="">
@@ -1754,7 +1754,7 @@ generic checks when a <code>.cosm</code> file is saved and never refuses the sav
 <h3 id="docs-sec-12-6" data-toc="3">12.6 What the generic checks do not verify</h3>
 <p>What a domain means. The generic <a class="docs-term" href="#docs-item-t-term-checks" data-term="T:term/checks" title="the constraints of the database, run over the whole volume">checks</a> say a <a class="docs-term" href="#docs-item-t-term-volume" data-term="T:term/volume" title="one database of a format">volume</a> is well formed and closed: every <a class="docs-term" href="#docs-item-t-term-item" data-term="T:term/item" title="a row: a mapping with a string id and a type">item</a> is in a declared table,
 every required column is filled, every closed value is in its list, every <a class="docs-term" href="#docs-item-t-term-reference" data-term="T:term/reference" title="an id written in a reference field: a foreign key">reference</a> has two ends. They do not say that
-a product tree balances, that a claim is true, or that a role is lawfully held. Those are a <a class="docs-term" href="#docs-item-t-term-format" data-term="T:term/format" title="A format is what a declaration names: a built-in or a MiniCOSM (section 5)">format</a>'s own checks, or a
+a product tree holds together, that a claim is true, or that a role is lawfully held. Those are a <a class="docs-term" href="#docs-item-t-term-format" data-term="T:term/format" title="A format is what a declaration names: a built-in or a MiniCOSM (section 5)">format</a>'s own checks, or a
 person's judgement. Ids that differ only in case, and slugs outside the path set, are not checked in this edition.</p>
 <hr />
 </section>
@@ -1872,7 +1872,7 @@ manifests add. A reader keeps every key, including the ones it does not use.</p>
 </tr>
 <tr>
 <td><code>checks</code></td>
-<td><code>envelope</code> (the generic check ids that apply), <code>load</code>, <code>severity</code> (0.0.1), <code>own</code> (the format's own checks: a list of ids, or prose), and other keys of the format's own (<code>products</code>, <code>rules</code>, <code>equilibrium</code> …)</td>
+<td><code>envelope</code> (the generic check ids that apply), <code>load</code>, <code>severity</code> (0.0.1), <code>own</code> (the format's own checks: a list of ids, or prose), and other keys of the format's own (<code>products</code>, <code>rules</code>, <code>hub-conditions</code> …)</td>
 <td>selecting checks; listing the own checks as not run (<a class="ref-xref" href="#docs-sec-12-3">section 12.3</a>)</td>
 </tr>
 <tr>
@@ -2493,8 +2493,8 @@ at its top level. Its sources should be declared in <code>sources:</code>.</li>
 <li><strong>The reference <a class="docs-term" href="#docs-item-t-term-field" data-term="T:term/field" title="a column">fields</a></strong> are the ones the tree's own grammar follows: <code>parts</code>, <code>owner</code>, <code>flow.inputs.from</code>,
 <code>flow.outputs.to</code> and <code>substrate.depends-on</code> (dotted fields, <a class="ref-xref" href="#docs-sec-7-4">section 7.4</a>), and a role's <code>governs</code> and <code>escalates-to</code>.</li>
 </ul>
-<p>The tree's own <a class="docs-term" href="#docs-item-t-term-checks" data-term="T:term/checks" title="the constraints of the database, run over the whole volume">checks</a> (its levels, its flows, the seven conditions of equilibrium) belong to the context-ontology skill
-and to Comprise; enough runs the generic checks only. A product-tree file taken out of a Holotype
+<p>The tree's own <a class="docs-term" href="#docs-item-t-term-checks" data-term="T:term/checks" title="the constraints of the database, run over the whole volume">checks</a> (its levels, whether it holds together, whether its flows keep up) belong to the context-ontology
+skill and to Comprise; enough runs the generic checks only. A product-tree file taken out of a Holotype
 (<code>atoms/&lt;concern&gt;/P/brand.cosm</code>) also says <code>cosm: 0.3</code>. Opened on its own it reads as a <code>cosm/0</code> tree whose references
 outside P do not resolve; open the Holotype instead.</p>
 <p><strong>A complete example.</strong> A small tree in one file:</p>
@@ -3106,7 +3106,7 @@ never offers <code>fabulam</code> for a text: a fabulam is made only from a file
 </tr>
 <tr>
 <td>a folder (fabulac only)</td>
-<td><code>path</code>, the folder relative to the fabula, ending <code>/</code>; <code>kind: folder</code>; <code>language</code> (<code>python</code> in this edition); <code>files</code>, <code>bytes</code> and <code>skipped</code>, the counts of the files read; <code>tree</code>, the tree digest (below); <code>commit</code>, the hash of the commit checked out, when the folder is a clean git clone, and absent otherwise; <code>origin</code>, the clone's remote address, when known; <code>licence</code>, the licence's standard short identifier (<code>MIT</code>), else the first line of the licence file, else <code>{pending: &quot;…&quot;}</code>; <code>obtained</code>, how the folder came to whoever decompiled it, one of <code>public</code> (published for anyone to read), <code>permitted</code> (given with its holder's leave) or <code>own</code> (their own code), absent until said</td>
+<td><code>path</code>, the folder relative to the fabula, ending <code>/</code>; <code>kind: folder</code>; <code>language</code>, the folder's leading language: <code>python</code>, or for a web app the first of <code>html</code>, <code>javascript</code> and <code>css</code> it holds; <code>files</code>, <code>bytes</code> and <code>skipped</code>, the counts of the files read; <code>tree</code>, the tree digest (below); <code>commit</code>, the hash of the commit checked out, when the folder is a clean git clone, and absent otherwise; <code>origin</code>, the clone's remote address, when known; <code>licence</code>, the licence's standard short identifier (<code>MIT</code>), else the first line of the licence file, else <code>{pending: &quot;…&quot;}</code>; <code>obtained</code>, how the folder came to whoever decompiled it, one of <code>public</code> (published for anyone to read), <code>permitted</code> (given with its holder's leave) or <code>own</code> (their own code), absent until said</td>
 <td><code>{path: days/, kind: folder, language: python, files: 3, bytes: 2988, skipped: 0, tree: c9c7…0900, licence: MIT}</code></td>
 </tr>
 <tr>
@@ -3239,7 +3239,7 @@ appends its runs. The single keys repeat the last entry that derived the fabula,
 <tr>
 <td><code>shorts</code>, a <a class="docs-term" href="#docs-item-t-term-pshort" data-term="T:term/pshort" title="A pshort is a fabulam's short">pshort</a></td>
 <td><code>{path, at, by, mode, route, density, entailed}</code></td>
-<td><code>density</code> is <code>expert</code>, <code>student</code> or <code>everyone</code>; <code>entailed</code> is <code>apart</code>, since a pshort is entailed from the fabulam alone; the path is <code>&lt;name&gt;.pshort-&lt;density&gt;-&lt;YYYY-MM-DD-HHMM&gt;.md</code>, beside the fabulam, taking <code>-2</code>, <code>-3</code> on a collision as shorts do (<a class="ref-xref" href="#docs-sec-18-4-10">section 18.4.10</a>)</td>
+<td><code>density</code> is <code>expert</code>, <code>student</code> or <code>everyone</code>; <code>entailed</code> is <code>apart</code>, since a pshort is entailed apart from the source; the path is <code>&lt;name&gt;.pshort-&lt;density&gt;-&lt;YYYY-MM-DD-HHMM&gt;.md</code>, beside the fabulam, taking <code>-2</code>, <code>-3</code> on a collision as shorts do (<a class="ref-xref" href="#docs-sec-18-4-10">section 18.4.10</a>)</td>
 </tr>
 <tr>
 <td><code>catems</code></td>
@@ -5352,6 +5352,17 @@ Thym program that builds a fabulac is one file of five programs (Thym (https://t
 host runs the file's programs as one job, in the order they are written, filling each program's <code>fabula</code> input with the
 fabulac the program before it landed, and a job that stops takes up again after the last program that landed. Each run
 joins <code>derived.runs</code>, naming its program in <code>program</code> (<code>survey-the-repo</code>) and its own trace in <code>run</code>.</p>
+<p><strong>A web app.</strong> A page, a script and a style sheet are each a <code>C:file</code> and a <code>C:component</code>; a page <code>uses</code> the scripts
+and sheets it loads, and a script the <a class="docs-term" href="#docs-item-t-term-module" data-term="T:term/module" title="a group of kinds: a group of tables">modules</a> it imports. A page is a <code>C:interface</code> of surface <code>format</code>: its
+<code>signature</code> is one line naming its title, its forms and its controls, and its <code>takes</code> lists the controls a person
+works (a field, a button, a box to tick), each by the name a script or a form knows it by. A function, class or
+method that another file reaches, or that an event is wired to, is a <code>C:interface</code>. Each event a script listens for,
+each handler written in a tag, and what a form's tag says the browser does with it is a <code>C:behaviour</code> whose <code>does</code> a
+rule writes. The browser is a <code>C:dependency</code> of scope <code>standard</code>; an address a script or a form asks, and a file
+loaded from outside the folder, is a <code>C:dependency</code> of scope <code>run-time</code> with its <code>address</code>. A property a sheet names
+for itself on the root, a constant and a query parameter that is read are <code>C:setting</code>s; a key kept in the browser's
+storage is a <code>C:structure</code>. What a reader could not read by rule (an address built when the program runs, code made
+from text, a library's own attributes) is said in the file's summary, and never guessed.</p>
 <p><strong>How a fabulac is authored.</strong> One program, with two ways in: a written brief answers what it can, and an interview asks
 the rest, one or two questions at a time (<a class="ref-xref" href="#docs-sec-18-6">section 18.6</a>). It goes stage by stage, each landing whole before the next
 begins: what the program is for and for whom; the ways in; what it needs and the settings it reads; what it leaves out
@@ -5360,20 +5371,23 @@ dialectic's own <code>settle</code>. An item written from an answer carries <cod
 <code>structured-intake</code> when the brief gave it, and <code>stance: axiom</code>: the program is to be so because its author says so. An
 item later taken back from code keeps <code>stance: observed</code>, so that the two are told apart item by item. An authored
 fabulac passes the same checks as a decompiled one; it holds no <code>span</code> until a part of it is taken back from code.</p>
-<p><strong>What this edition specifies.</strong> A conforming builder handles pure-Python source that a person could read in an
-afternoon: no C extensions and no generated code, up to about sixty files and six thousand lines. A larger program is
-told as parts under a head fabulac (below), each part within that bound. An authored fabulac is entailed in Python, as
-a command-line tool or a library. Other languages and a fabulac kept as a <a class="docs-term" href="#docs-item-t-term-volume" data-term="T:term/volume" title="one database of a format">volume</a> of several files are reserved for a
-later edition.</p>
+<p><strong>What this edition specifies.</strong> A conforming builder handles source that a person could read in an afternoon, up to
+about sixty files and six thousand lines: pure Python, with no C extensions and no generated code; or a web app
+written by hand in HTML, JavaScript and CSS, with no build step, where a library the folder carries (a minified or
+vendored file) is listed and not read. A folder that holds Python is read as Python, and its pages are files there. A
+larger program is told as parts under a head fabulac (below), each part within that bound. An authored fabulac is
+entailed in Python, as a command-line tool, a library or a service. Other languages, a web app authored first, and a
+fabulac kept as a <a class="docs-term" href="#docs-item-t-term-volume" data-term="T:term/volume" title="one database of a format">volume</a> of several files are reserved for a later edition.</p>
 <p><strong>The cshort.</strong> Compiling a fabulac writes a folder beside it, <code>&lt;name&gt;.cshort-&lt;YYYY-MM-DD-HHMM&gt;/</code>, holding the rebuilt
 tree and a <code>CSHORT.md</code>. The cshort rebuilds every <code>C:file</code> whose language is a programming language and that is not a
 test, nor a type stub (<code>.pyi</code>), nor the repository's own tooling (its documentation's build, its scripts, its examples
 and benchmarks), and the README; tests are rebuilt only when asked, since their content is held as <code>P:case</code> items. It
 also carries a packaging file written by rules, never by a model, from what the survey recorded (the project's name, its
-version where recorded, the Python floor, the dependencies and optional groups, and the <a class="docs-term" href="#docs-item-t-term-module" data-term="T:term/module" title="a group of kinds: a group of tables">modules</a> and packages with their
+version where recorded, the Python floor, the dependencies and optional groups, and the modules and packages with their
 layout), its first comment line saying that rules wrote it from the fabulac, so that the rebuilt program can be
 installed and its tests run from the folder; where the survey recorded too little to write one truthfully, it writes
-none and <code>CSHORT.md</code> says why. <code>CSHORT.md</code>'s first line is the footer, one italic line naming the fabulac, the language,
+none and <code>CSHORT.md</code> says why. A web app's cshort carries no packaging file: its files are served as they are, and
+<code>CSHORT.md</code> says so. <code>CSHORT.md</code>'s first line is the footer, one italic line naming the fabulac, the language,
 the day of the run (in UTC) and the model: &quot;<em>a cshort of days.fabulac.<a class="docs-term" href="#docs-item-t-term-cosm" data-term="T:term/cosm" title="the family's name">cosm</a>, in Python, compiled on 2026-11-05 by …</em>&quot;.
 Then come a table of the files written, each with the <code>C:file</code> it came from (<code>rules</code> for the packaging file) and its
 sha256, what was not rebuilt, why no packaging file was written when none was, and, last, the source's licence line,
@@ -5391,11 +5405,11 @@ language than its source's; the entry's <code>language</code> names the cshort's
 <tbody>
 <tr>
 <td><code>parses</code></td>
-<td>every rebuilt file in a programming language is parsed by that language's parser with no syntax error. Parsing is not running: nothing is imported, compiled to disk or executed</td>
+<td>every rebuilt file in a programming language is read by that language's parser with no syntax error; where an implementation carries no parser for a language (enough carries none for HTML, JavaScript or CSS), by its reader, which holds that every comment, string and bracket closes, and every element whose content is kept as text, and says in the check's own words that this is a reading of the text's structure and not a browser's parse. Parsing is not running: nothing is imported, compiled to disk or executed</td>
 </tr>
 <tr>
 <td><code>interfaces-present</code></td>
-<td>every <code>C:interface</code> of the fabulac is defined in the cshort's file it is <code>defined-in</code>, with the same name, the same surface and the same parameter names in the same order</td>
+<td>every <code>C:interface</code> of the fabulac is defined in the cshort's file it is <code>defined-in</code>, with the same name, the same surface and the same parameter names in the same order. A page is present when every control its <code>takes</code> names is on the rebuilt page, by that name</td>
 </tr>
 <tr>
 <td><code>files-present</code></td>
@@ -5471,9 +5485,8 @@ again writes into the same folder, and the fabulac's <code>entailed</code> key r
 <p>The fabulac's <strong><code>program</code></strong> key says what kind of program it specifies: <code>kind</code>, one of <code>tool</code> (started from a command
 line, then it ends), <code>library</code> (called by other programs) or <code>service</code> (it keeps running and answers on a port);
 <code>start</code>, the arguments that start it (<code>[&quot;-m&quot;, &quot;tally&quot;]</code>); and <code>serve</code>, for a service, <code>{port, reach}</code>, the port it
-listens on (0 for one the host chooses) and the addresses it may reach. A service may be authored and entailed in this
-edition; serving it is specified below and switched on in a later minor version of an implementation, with no change
-to this format.</p>
+wishes for (0 for none: the host chooses the port, and keeps the wish when it is free) and the addresses it may reach.
+A service may be authored, entailed and, on its person's yes, served (below).</p>
 <p>The entailment's checks are the cshort's <code>parses</code>, <code>interfaces-present</code>, <code>files-present</code> and <code>footer</code>, read against
 <code>ENTAILED.md</code>, and two more: <code>cases-entailed</code> and <code>requirement-cased</code> (<a class="ref-xref" href="#docs-sec-18-4-8">section 18.4.8</a>).</p>
 <p><strong>Cases as the judge.</strong> A decompiled fabulac is judged by the program it was read from. An authored one has no such
@@ -5538,7 +5551,7 @@ program itself, and only inside a sandbox that holds to all of this:</p>
 </tr>
 <tr>
 <td>no network</td>
-<td>nothing is fetched or sent, unless the fabulac's <code>program</code> declares what it must reach and the person agrees, for that run</td>
+<td>nothing is fetched or sent, unless the fabulac's <code>program</code> declares what it must reach and the person agrees, for that run. A service that is served is reached on the machine's own loopback address, and only there</td>
 </tr>
 <tr>
 <td>limits</td>
@@ -5554,7 +5567,7 @@ program itself, and only inside a sandbox that holds to all of this:</p>
 </tr>
 <tr>
 <td>serving</td>
-<td>a service is started on the port its <code>program</code> names, may reach only what <code>serve.reach</code> lists, and is stopped as any run is. Specified in this edition, and switched on in a later minor version</td>
+<td>on the person's yes for that run, a service is started with the network still denied and is reached only at the loopback address (<code>127.0.0.1</code>), on a port the host chooses (<code>serve.port</code> is a wish, kept when free) and tells the program; nothing outside the machine can reach it. It serves until it ends or is stopped, as any run is stopped; it has no limit on the time it serves and keeps every other limit. A service whose <code>serve.reach</code> names anything is not served in this edition, and the implementation says so; so is a service on a system where the implementation cannot hold it to the loopback address</td>
 </tr>
 </tbody>
 </table>
@@ -6290,6 +6303,8 @@ are either <code>{in, version, at, digest}</code> or <code>{nowhere: &lt;what is
 </tbody>
 </table>
 </div>
+<p>A gift written in a text the language library does not keep yet is <code>stated</code> as <code>nowhere</code>, its text beginning &quot;not
+aboard yet: &quot; and naming the text and the place in it. When the text is kept, the entry is given its citation.</p>
 <p>Where a kept text says otherwise than the program does, <code>contradicted-by</code> records it, <code>{at, says}</code>, and the program's
 behaviour, as recorded, is what the fabulac keeps.</p>
 <p><strong>The source and its terms.</strong> A transconception's source records <code>obtained</code> (<a class="ref-xref" href="#docs-sec-18-4-1">section 18.4.1</a>), and its <code>R:licence</code>
@@ -6600,7 +6615,9 @@ proof's source taken apart into what it states, what it defines, what it proves 
 proof delivers, and how the argument runs. Every declaration of the file is one <a class="docs-term" href="#docs-item-t-term-item" data-term="T:term/item" title="a row: a mapping with a string id and a type">item</a>, with its name and its <a class="docs-term" href="#docs-item-t-term-the-line" data-term="T:term/the-line" title="one sentence of 15 to 25 words that says what the whole says">lines</a>, and
 every item that says something about the proof cites those items. So whatever a fabulam says of the proof reaches
 names and lines of the source, and <a class="docs-term" href="#docs-item-t-term-checks" data-term="T:term/checks" title="the constraints of the database, run over the whole volume">checks</a> hold it to that (<a class="ref-xref" href="#docs-sec-18-4-8">section 18.4.8</a>; Thym (https://thym.cosmoes.org/), its
-section 7.3). A <strong>pshort</strong> is a guide to the proof, entailed from the fabulam alone, for one of three readers. Both are
+section 7.3). A <strong>pshort</strong> is a guide to the proof, entailed from the fabulam alone, for one of three readers. The
+pshort for everyone is also shown the student pshort of the same fabulam, for its order and its emphasis. It still
+rests on the fabulam's items alone, and its last line says that it was shown. Both are
 files that are read. The source is read as text, by rule: no conforming implementation installs, builds or runs
 anything of the proof's own system, to make a fabulam or a pshort or to show one.</p>
 <p>A <strong>fabulam</strong> is the <a class="docs-term" href="#docs-item-t-term-fabula" data-term="T:term/fabula" title="A fabula enumerates all the inspiration, meaning, intent, construction">fabula</a> of a formal proof: one file of the proof's source, enumerated as the argument it holds,
@@ -6652,8 +6669,10 @@ loose file with no such folder has its fabulam beside it.</p>
 </table>
 </div>
 <p>What the build could not settle is a <code>D:question</code> to an expert (<a class="ref-xref" href="#docs-sec-18-6">section 18.6</a>), so that every gap has an id a pshort
-can cite. A fabulam says the proof again in words and ordinary notation: the names in <code>lean</code> aside, it carries no run
-of the file's own text longer than 80 code points (<code>nothing-carried</code>, Thym, its section 7.3).</p>
+can cite. A fabulam says the proof again in words and ordinary notation: the names in <code>lean</code> and the <code>name</code> of a cited
+work (<code>E:work</code>) aside, it carries no run of the file's own text longer than 80 code points (<code>nothing-carried</code>, Thym,
+its section 7.3). The audit says each comment in words of its own: an answer that quotes one past that length is
+refused and asked again.</p>
 <p>An item made from a declaration takes its id from its kind and the declaration's full name, <code>C:lemma/&lt;full name&gt;</code>. A
 character the id grammar refuses is respelled by rule: <code>'</code> becomes <code>-prime</code>, and any other becomes <code>-x</code> and its code
 point in hexadecimal, so that a full stop at the end is <code>-x2e</code>; a name that begins with neither a letter nor a digit
@@ -6806,7 +6825,9 @@ from the names one declaration uses of another:</p>
 <li><strong>Reach.</strong> From the targets, the names are followed. A declaration that is met is <code>reached: yes</code>, and its <code>depth</code>
 is the least number of steps from a target. One that is not met, and that the proof's system could use without
 naming it, is <code>perhaps</code>: in Lean, an instance, or a declaration that carries one of the attributes listed below,
-when it stands in a target's own file or in a file that file imports.
+when it stands in a target's own file or in a file that file imports. What such an instance names that no
+target reaches is <code>perhaps</code> too, and so on down from it. It does not pass on from a declaration that only
+carries one of the attributes.
 Every other is <code>no</code>: the final theorem never uses it, and no model reads it.</li>
 <li><strong>Carries.</strong> A declaration's <code>carries</code> is the number of reached declarations that every chain of names from a
 target meets only through it. A lemma that carries much is one the proof passes through.</li>
@@ -7301,8 +7322,13 @@ them in <code>parts</code>, each <code>{uri, path, sha256}</code>, and each part
 a part's entry in <code>parts</code>, and its component's <code>told-in</code>, are written when a landed part is tied in. The head's
 <code>source</code> is the folder. The files one head covers are its archive: a name that leads outside the archive is a library's
 name.</p>
+<p>A folder whose <a class="docs-term" href="#docs-item-t-term-module" data-term="T:term/module" title="a group of kinds: a group of tables">modules</a> stand under one first name, and whose files import modules under that name that the folder
+does not hold, is a part of a larger archive. Its head says so by rule in <code>P:assumption/part-of-an-archive</code>: the
+modules left out, that they were not read, and that what the proof takes from them was not followed into them. The
+<code>C:dependency</code> of that name says the same; its <code>version</code> is the archive's commit, or is asked. A pshort of such a head
+cites the item (<code>part-told</code>, Thym, its section 7.3).</p>
 <p>The parts are kept in a folder beside the head, <code>&lt;name&gt;.fabulam.parts/</code>, which mirrors the folders of the source, each
-part named for its file, <code>&lt;File&gt;.fabulam.cosm</code>. A part's id is <code>fabula/&lt;name&gt;--&lt;module&gt;</code>, the <a class="docs-term" href="#docs-item-t-term-module" data-term="T:term/module" title="a group of kinds: a group of tables">module</a>'s name with a
+part named for its file, <code>&lt;File&gt;.fabulam.cosm</code>. A part's id is <code>fabula/&lt;name&gt;--&lt;module&gt;</code>, the module's name with a
 hyphen for each dot and its capitals kept.</p>
 <p>The head states once whatever a part needs of another, so that each part reads alone:</p>
 <div class="docs-table">
@@ -7336,7 +7362,7 @@ hyphen for each dot and its capitals kept.</p>
 </tr>
 <tr>
 <td>the proof of each target: from each part whose own file declares a target</td>
-<td>by rule, items of the same ids, each with <code>told-in</code>: every reached spine lemma that does not cross already, in the shape a crossing item has; every <code>C:step</code> inside an item the head now holds; every <code>C:reliance</code> with <code>on: dependency</code> that an item the head now holds leans on; every <code>P:hinge</code> all of whose grounds name items the head now holds, its <code>of</code> naming the head's statement</td>
+<td>by rule, items of the same ids, each with <code>told-in</code>: every reached spine lemma that does not cross already, in the shape a crossing item has; every <code>C:step</code> inside an item the head now holds; every <code>C:reliance</code> with <code>on: dependency</code> that an item the head now holds leans on, but not one whose <code>lean</code> names a declaration the head holds: that lemma stands in the head itself; every <code>P:hinge</code> all of whose grounds name items the head now holds, its <code>of</code> naming the head's statement</td>
 </tr>
 <tr>
 <td>the claims the source contradicts, from the same parts</td>
@@ -7447,6 +7473,7 @@ theorems, &lt;spine&gt; of them spine; &lt;audited&gt; of &lt;comments&gt; comme
 
 *a pshort of &lt;file&gt;.fabulam.cosm, at &lt;density&gt;, entailed apart on &lt;day&gt; by &lt;model&gt;*
 </code></pre>
+<p>The last line of a pshort for everyone that was shown the student pshort ends <code>by &lt;model&gt;; shown the student pshort for order and emphasis</code>. What was left out for length follows that clause.</p>
 <p>The third line under the heading says what was read. Each name in it is a key of the catalog's <code>counts</code>, and
 <code>&lt;audited&gt;</code> is <code>agrees</code>, <code>claim</code> and <code>nothing</code> added. No word of it changes with a number, so a rule writes it. An
 implementation gives a fabulam that has no <code>counts</code> its counts before it entails it. A pshort that an earlier
@@ -7460,18 +7487,23 @@ opens a list line is no word and no sentence. General mathematics is cited as an
 nothing the items do not hold. It gives the statement with its own ranges, and tells the yield as what the proof
 delivers, in the words of <code>bound</code>. It hedges what the fabulam holds at <code>confidence: low</code>, and tells an <a class="docs-term" href="#docs-item-t-term-open-question" data-term="T:term/open-question" title="a value nobody has yet given, written where the value would go">open question</a>
 as open.</p>
-<p>A pshort is entailed apart from the source. The model that writes it is given the fabulam's items and nothing else:
+<p>A pshort is entailed apart from the source. The model that writes it is given the fabulam's items, and, for the
+pshort for everyone, the body of the student pshort of the same fabulam without the lines that rules write:
 every <code>span</code>, every <code>lines</code> and the source's path are taken out of what it is sent, and it never sees the source. An
 implementation may bound the size of the fabulam one entailment carries. Past its bound it leaves out the bookkeeping
 lemmas, by rule, then the <code>method</code> of the support lemmas, and the pshort says so in its last line. What it
 shortens after that it cuts at a sentence's end (Thym, its section 12.6), never inside a sentence, and it never
 leaves out a <code>P:hinge</code>, an item a hinge grounds on, or an item the pshort must cite. Where no whole sentence of a
 field fits, the field's first sentence stays whole. A view sent to an entailer never holds a component's <code>hinges</code>. <code>&lt;day&gt;</code> in that
-line is the day of the run, in UTC, as in a <a class="docs-term" href="#docs-item-t-term-cshort" data-term="T:term/cshort" title="A cshort is a fabulac's short">cshort</a>'s footer.</p>
+line is the day of the run, in UTC, as in a <a class="docs-term" href="#docs-item-t-term-cshort" data-term="T:term/cshort" title="A cshort is a fabulac's short">cshort</a>'s footer. The student pshort is shown for its order and its
+emphasis: no sentence is taken from it and nothing is cited to it, <code>nothing-added</code> holds the pshort to the fabulam as
+before, and <code>apart</code> reads what was shown as it reads the items. The view of the fabulam is held shorter by the
+student pshort's length. A pshort for everyone entailed by itself is shown none, and its last line has no such clause.</p>
 <p>The checks that hold a pshort to its fabulam are Thym's (its section 7.3): <code>cites-resolve</code>, <code>every-sentence-cited</code>,
 <code>yield-cited</code>, <code>teaching-followed</code>, <code>spine-cited</code>, <code>no-up-to</code>, <code>example-worked</code>, <code>nothing-added</code>, <code>checking-told</code>,
-<code>confidence-told</code>, <code>symbols-worded</code>, <code>apart</code>, <code>length</code>, <code>footer</code> and <code>provenance</code>. At every density a pshort cites
-every yield, every fit, every hinge and <code>P:claim/checking</code>; at <code>expert</code> it also cites every spine lemma, and at
+<code>part-told</code>, <code>confidence-told</code>, <code>symbols-worded</code>, <code>apart</code>, <code>length</code>, <code>footer</code> and <code>provenance</code>. At every density a
+pshort cites every yield, every fit, every hinge and <code>P:claim/checking</code>, and a pshort of a fabulam that holds
+<code>P:assumption/part-of-an-archive</code> cites it (<code>part-told</code>); at <code>expert</code> it also cites every spine lemma, and at
 <code>everyone</code> every stage. A citation costs no words: <code>length</code> counts the body without its citations. They hold a
 pshort to what its fabulam says. Whether
 the teaching is good is a person's judgement, and no check decides it.</p>
@@ -7634,7 +7666,7 @@ stands between them here, with its citation:</p>
 
 A worked case: take k as 3 and n as 2. Then b is 3 times 2 factorial, which is 6, and the third formula, a number squared plus that number plus one, gives 43 at 6. As 43 is prime, p is 43, beyond 2. Next, 43 minus 1 is 42, which is 3 times 14, so 43 leaves remainder one when divided by 3; and 6 cubed is 216, which is 5 times 43 plus 1, so 6 returns to one after exactly 3 rounds. [P:case/three-and-two]
 
-*a pshort of primes-congruent-one.fabulam.cosm, at everyone, entailed apart on 2026-11-22 by blind-entailer*
+*a pshort of primes-congruent-one.fabulam.cosm, at everyone, entailed apart on 2026-11-22 by blind-entailer; shown the student pshort for order and emphasis*
 </code></pre>
 </section>
 <section class="docs-sec" data-key="S:section/18.5" data-scope="">
@@ -8947,8 +8979,8 @@ the legacy <a class="docs-term" href="#docs-item-t-term-the-line" data-term="T:t
 </div>
 <p>The full list of kinds and their <a class="docs-term" href="#docs-item-t-term-reference" data-term="T:term/reference" title="an id written in a reference field: a foreign key">reference</a> <a class="docs-term" href="#docs-item-t-term-field" data-term="T:term/field" title="a column">fields</a> is the <a class="docs-term" href="#docs-item-t-term-manifest" data-term="T:term/manifest" title="the machine-readable declaration of a format, a built-in or a MiniCOSM">manifest</a>'s <code>modules</code> block.</p>
 <p><strong>In enough.</strong> enough reads a Holotype, browses it in the <a class="docs-term" href="#docs-item-t-term-cosm" data-term="T:term/cosm" title="the family's name">cosm</a> viewer, draws it with the default <a class="docs-term" href="#docs-item-t-term-lens" data-term="T:term/lens" title="a Mermaid rendering of a volume from one angle, declared in the manifest">lens</a>, runs the generic
-<a class="docs-term" href="#docs-item-t-term-checks" data-term="T:term/checks" title="the constraints of the database, run over the whole volume">checks</a> and opens any of its files for raw editing. It does not run Comprise's own checks (the product tree's checks and
-seven conditions, the fourteen rules); a viewer lists them as not run. When <a class="docs-term" href="#docs-item-t-term-canon" data-term="T:term/canon" title="Canon is MacroCOSM's home file system">Canon</a> copies a Holotype in, it skips the
+<a class="docs-term" href="#docs-item-t-term-checks" data-term="T:term/checks" title="the constraints of the database, run over the whole volume">checks</a> and opens any of its files for raw editing. It does not run Comprise's own checks (the product tree's checks, its
+six hub conditions and flow-continuity, the fifteen rules); a viewer lists them as not run. When <a class="docs-term" href="#docs-item-t-term-canon" data-term="T:term/canon" title="Canon is MacroCOSM's home file system">Canon</a> copies a Holotype in, it skips the
 manifest's <code>outside-the-model</code> entries and every <code>people*.yaml</code>, so people never leave Comprise. The manifest is a byte
 copy of Comprise's, never edited in enough. Comprise's four public sample Holotypes (meadow, khan-academy, mozilla and
 wikimedia) are the conformance corpus (<a class="ref-xref" href="#docs-sec-20-3">section 20.3</a>).</p>
@@ -9197,20 +9229,47 @@ disagreement stands as a rule of its own.</p>
 <h2 id="docs-sec-21" data-toc="2">21. Changes</h2>
 <p>Each entry records what changed in the text or the grammar, newest first. Where an implementation and this text
 disagreed and one was corrected, the entry says which.</p>
-<p><strong>Edition 0.9.2 · 2026-12-03.</strong> The <a class="docs-term" href="#docs-item-t-term-fabulam" data-term="T:term/fabulam" title="A fabulam is the fabula of a formal proof">fabulam</a> is revised: it can tell a trade, a head tells the proof, and what was read is counted.</p>
+<p><strong>Edition 0.9.3.</strong></p>
+<ol>
+<li><strong>A web app is read</strong> (<a class="ref-xref" href="#docs-sec-18-4-1">sections 18.4.1</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-7">18.4.7</a>). A conforming builder also reads a web app written by hand in
+HTML, JavaScript and CSS: a page, a script and a style sheet are files and components, a page is an interface of
+surface <code>format</code>, and what a reader could not read by rule is said and never guessed. A folder's <code>language</code> may be
+<code>html</code>, <code>javascript</code> or <code>css</code>. A web app's <a class="docs-term" href="#docs-item-t-term-cshort" data-term="T:term/cshort" title="A cshort is a fabulac's short">cshort</a> carries no packaging file. <code>parses</code> may be held by a reader
+where an implementation carries no parser, and says so; <code>interfaces-present</code> holds a page to the controls its
+<code>takes</code> names. An <a class="docs-term" href="#docs-item-t-term-authored-fabulac" data-term="T:term/authored-fabulac" title="An authored fabulac is a fabulac a person wrote before the program">authored fabulac</a> is still entailed in Python only.</li>
+<li><strong>A service is served</strong> (<a class="ref-xref" href="#docs-sec-18-4-7">section 18.4.7</a>). On its person's yes, an authored service is served in the sandbox: on
+the loopback address alone, on a port the host chooses, with the network still denied, until it ends or is
+stopped. <code>serve.port</code> is a wish. A service whose <code>serve.reach</code> names anything is not served in this edition. The
+earlier text specified serving and left it switched off.</li>
+<li><strong>A text not aboard</strong> (<a class="ref-xref" href="#docs-sec-18-4-9">section 18.4.9</a>). A gift written in a text the language library does not keep yet is
+<code>stated</code> as <code>nowhere</code>, its text beginning &quot;not aboard yet: &quot;.</li>
+<li><strong>The <a class="docs-term" href="#docs-item-t-term-pshort" data-term="T:term/pshort" title="A pshort is a fabulam's short">pshort</a> for everyone is shown the student pshort</strong> (<a class="ref-xref" href="#docs-sec-18-4-1">sections 18.4.1</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-10">18.4.10</a>), for its order and its
+emphasis, and its last <a class="docs-term" href="#docs-item-t-term-the-line" data-term="T:term/the-line" title="one sentence of 15 to 25 words that says what the whole says">line</a> says so. It still rests on the <a class="docs-term" href="#docs-item-t-term-fabulam" data-term="T:term/fabulam" title="A fabulam is the fabula of a formal proof">fabulam</a>'s <a class="docs-term" href="#docs-item-t-term-item" data-term="T:term/item" title="a row: a mapping with a string id and a type">items</a> alone, and every check of a pshort
+holds as before.</li>
+<li><strong>A <a class="docs-term" href="#docs-item-t-term-part" data-term="T:term/part" title="a top-level division of a volume (Comprise: concern, atom)">part</a> of a larger archive</strong> (<a class="ref-xref" href="#docs-sec-18-4-10">section 18.4.10</a>). A head built from a folder that holds only a part of an archive
+says so by rule, in <code>P:assumption/part-of-an-archive</code>, and a pshort of it cites the item (<code>part-told</code>).</li>
+<li><strong>The fabulam, after its first long runs</strong> (<a class="ref-xref" href="#docs-sec-18-4-10">section 18.4.10</a>). <code>nothing-carried</code> sets the <code>name</code> of a cited work
+aside, and the audit says each comment in words of its own. What an instance at <code>perhaps</code> names is <code>perhaps</code> too.
+A head does not copy a reliance whose <code>lean</code> names a declaration the head holds.</li>
+<li><strong>Comprise's words</strong> (<a class="ref-xref" href="#docs-sec-12-1">sections 12.1</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-12-6">12.6</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-13-3">13.3</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-18-2">18.2</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-19-1">19.1</a>, and the appendix). Comprise <a class="docs-term" href="#docs-item-t-term-oes" data-term="T:term/oes" title="stands for organizational enumeration system">OES</a> no longer says
+<em>equilibrium</em>: its product tree holds together, by six hub conditions, and its flows keep up, by flow-continuity;
+it has fifteen rules and two verdicts. This text follows, and the <a class="docs-term" href="#docs-item-t-term-manifest" data-term="T:term/manifest" title="the machine-readable declaration of a format, a built-in or a MiniCOSM">manifest</a>'s <code>checks</code> row names <code>hub-conditions</code>
+where it named <code>equilibrium</code>.</li>
+</ol>
+<p><strong>Edition 0.9.2 · 2026-12-03.</strong> The fabulam is revised: it can tell a trade, a head tells the proof, and what was read is counted.</p>
 <ol>
 <li><strong>The hinge</strong> (<a class="ref-xref" href="#docs-sec-18-4-2">sections 18.4.2</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-10">18.4.10</a>). A new <a class="docs-term" href="#docs-item-t-term-kind" data-term="T:term/kind" title="a table">kind</a>, <code>P:hinge</code>: a trade the proof makes on one quantity, with
-two or more sides that want more of it or less, what each side rests on, by <a class="docs-term" href="#docs-item-t-term-the-line" data-term="T:term/the-line" title="one sentence of 15 to 25 words that says what the whole says">lines</a>, and where they meet. No check
+two or more sides that want more of it or less, what each side rests on, by lines, and where they meet. No check
 asks for one, and a fabulam with none is whole.</li>
-<li><strong>A head tells the proof</strong> (<a class="ref-xref" href="#docs-sec-18-4-10">section 18.4.10</a>). From each <a class="docs-term" href="#docs-item-t-term-part" data-term="T:term/part" title="a top-level division of a volume (Comprise: concern, atom)">part</a> whose own file declares a target, rules copy into the
+<li><strong>A head tells the proof</strong> (<a class="ref-xref" href="#docs-sec-18-4-10">section 18.4.10</a>). From each part whose own file declares a target, rules copy into the
 head the spine lemmas, the steps inside them, the library results they lean on, the hinges and the claims the
-source contradicts; a copied claim's <code>by</code> names the <a class="docs-term" href="#docs-item-t-term-item" data-term="T:term/item" title="a row: a mapping with a string id and a type">items</a> the head holds. The head's fold is shown the spine
+source contradicts; a copied claim's <code>by</code> names the items the head holds. The head's fold is shown the spine
 first, then every crossing item that fits one request, in a stated order among equals; when a request still does
 not fit, what the spine names is left out last, and every statement and spine lemma is shown. A component's
 <code>uses</code> is said, and it gains <code>hinges</code>, its part's hinges as places for the fold to look, which nothing cites. A
 hinge the fold writes again keeps its id.</li>
 <li><strong>What was read</strong> (<a class="ref-xref" href="#docs-sec-18-4-1">sections 18.4.1</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-2">18.4.2</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-10">18.4.10</a>). The <a class="docs-term" href="#docs-item-t-term-catalog" data-term="T:term/catalog" title="the file at the root of a volume that declares the format and says what…">catalog</a> gains <code>counts</code>, ten whole numbers written by
-rule each time a stage lands, and a head's component carries eight of them. A <a class="docs-term" href="#docs-item-t-term-pshort" data-term="T:term/pshort" title="A pshort is a fabulam's short">pshort</a> gains a third line under its
+rule each time a stage lands, and a head's component carries eight of them. A pshort gains a third line under its
 heading, written by rule from the counts. A head's <code>source.files</code> counts every file the survey read, and
 <code>counts.files</code> the Lean files alone. The worked example is the conformance corpus's fabulam as the corpus holds
 it, cut down, with its counts and its line on what was read, and the hinge example's <code>lines</code> are its file's.</li>
@@ -9267,7 +9326,7 @@ or that layer has begun, so an outline is a valid fabulam. A host runs them each
 landing that fails one. The checks against the source, and those of a pshort,
 are Thym's (its section 7.3).</li>
 <li><strong>Four smaller things.</strong> Entailment's definition names a proof: a formal proof entails its fabulam, and a fabulam
-a pshort (<a class="ref-xref" href="#docs-sec-18-1">section 18.1</a>). A kind may say <code>open</code>, the fields of its own that the <a class="docs-term" href="#docs-item-t-term-manifest" data-term="T:term/manifest" title="the machine-readable declaration of a format, a built-in or a MiniCOSM">manifest</a>'s shared closed lists do
+a pshort (<a class="ref-xref" href="#docs-sec-18-1">section 18.1</a>). A kind may say <code>open</code>, the fields of its own that the manifest's shared closed lists do
 not bind (<a class="ref-xref" href="#docs-sec-7-3">sections 7.3</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-13-3">13.3</a>); the fabula's <code>C:lemma</code> says it of <code>scope</code>. <a class="ref-xref" href="#docs-sec-18-3-5">Section 18.3.5</a> names the rule a
 scaffold's sentences are read by (Thym, its section 12.6). The conformance corpus carries a fabulam with its three
 pshorts (<a class="ref-xref" href="#docs-sec-20-3">section 20.3</a>).</li>
@@ -9275,13 +9334,13 @@ pshorts (<a class="ref-xref" href="#docs-sec-20-3">section 20.3</a>).</li>
 <p><strong>Edition 0.8.0 · 2026-11-20.</strong> A program can be written fabulac first, and carried into another
 language through its fabulac.</p>
 <ol>
-<li><strong>The <a class="docs-term" href="#docs-item-t-term-authored-fabulac" data-term="T:term/authored-fabulac" title="An authored fabulac is a fabulac a person wrote before the program">authored fabulac</a></strong> (<a class="ref-xref" href="#docs-sec-18-1">sections 18.1</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-18-4">18.4</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-1">18.4.1</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-7">18.4.7</a>, a new term). A fabulac may come before the
+<li><strong>The authored fabulac</strong> (<a class="ref-xref" href="#docs-sec-18-1">sections 18.1</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-18-4">18.4</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-1">18.4.1</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-7">18.4.7</a>, a new term). A fabulac may come before the
 program: a person authors it through a brief and an interview, and its <code>source</code> takes a third form, <code>{kind: authored, language, licence, by, at, brief}</code>. An authored fabulac is its own source and never stale; the folder beside it of
 the same name is its entailment, and is never decompiled.</li>
 <li><strong>Entailing a program meant to run, and running it</strong> (<a class="ref-xref" href="#docs-sec-18-1">sections 18.1</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-7">18.4.7</a>). An authored fabulac entails a folder
 a person can start, with its tests, its packaging, <code>ENTAILED.md</code> and <code>RUNNING.md</code>, and the catalog's <code>program</code> says
 whether it is a tool, a library or a service. An implementation may run that folder's tests and the program in a
-sandbox, and only there; serving is specified and switched on in a later minor version. Every <a class="docs-term" href="#docs-item-t-term-cshort" data-term="T:term/cshort" title="A cshort is a fabulac's short">cshort</a>, and all code a
+sandbox, and only there; serving is specified and switched on in a later minor version. Every cshort, and all code a
 person did not author, is still read and never run, as ruled on 2026-11-05.</li>
 <li><strong>Cases as the judge</strong> (<a class="ref-xref" href="#docs-sec-18-4-2">sections 18.4.2</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-7">18.4.7</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-8">18.4.8</a>). A <code>P:case</code> written as data for a command or a function
 can be run; tests are entailed from such cases by rules, never by the model that writes the code. New checks
@@ -9364,7 +9423,7 @@ it, and the names of the family are not licensed and are held by the author for 
 the fields of <code>C:device</code> and a fabulap's <code>outline</code> are new. Files written under 0.6.0, 0.5.4, 0.0.2 and 0.0.1 read
 unchanged.</li>
 </ol>
-<p><strong>Edition 0.6.0 · 2026-11-06.</strong> <a class="docs-term" href="#docs-item-t-term-macrocosm" data-term="T:term/macrocosm" title="an OES: the shared grammar, and the core built into it">MacroCOSM</a> is an <a class="docs-term" href="#docs-item-t-term-oes" data-term="T:term/oes" title="stands for organizational enumeration system">OES</a> with a <a class="docs-term" href="#docs-item-t-term-core" data-term="T:term/core" title="The core is what MacroCOSM holds built in">core</a>.</p>
+<p><strong>Edition 0.6.0 · 2026-11-06.</strong> <a class="docs-term" href="#docs-item-t-term-macrocosm" data-term="T:term/macrocosm" title="an OES: the shared grammar, and the core built into it">MacroCOSM</a> is an OES with a <a class="docs-term" href="#docs-item-t-term-core" data-term="T:term/core" title="The core is what MacroCOSM holds built in">core</a>.</p>
 <ol>
 <li><strong>The taxonomy.</strong> MacroCOSM OES is an OES: the grammar and the core built into it. The core holds five <a class="docs-term" href="#docs-item-t-term-built-in" data-term="T:term/built-in" title="A built-in is a kind of volume the core defines">built-ins</a>,
 <code>cosm/0</code> the product tree, <code>canon/1</code> <a class="docs-term" href="#docs-item-t-term-canon" data-term="T:term/canon" title="Canon is MacroCOSM's home file system">Canon</a>, <code>fabula/1</code> the fabula, <code>doc/1</code> documents and <code>thym/1</code> Thym's volumes,
@@ -9675,7 +9734,7 @@ tree; a decision is a numbered <a class="docs-term" href="#docs-item-t-term-item
 </table>
 </div>
 <p><strong>What stays Comprise's alone.</strong> Concerns and relationships, the eight modules' kinds and fields, the product tree's
-checks and its seven conditions (P.9), the fourteen rules and the verdict, the <a class="docs-term" href="#docs-item-t-term-isotype" data-term="T:term/isotype" title="a small public projection of the Holotype">isotype</a>'s fields and rules, and the
+checks, its six hub conditions and flow-continuity (P.9), the fifteen rules and the two verdicts, the <a class="docs-term" href="#docs-item-t-term-isotype" data-term="T:term/isotype" title="a small public projection of the Holotype">isotype</a>'s fields and rules, and the
 people, who are never in a file: Comprise OES (https://comprise.cosmoes.org/) specifies each of them. MacroCOSM reads all
 of them, keeps them, and leaves their meaning to Comprise.</p>
 <hr />

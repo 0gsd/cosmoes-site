@@ -681,6 +681,10 @@ name the same outsider name the same thing.</li>
 <li>It can be promoted to a concern without changing any id that points at it.</li>
 </ul>
 <p>In the file-system reading it is a mount point: a named place where something outside the volume would attach.</p>
+<p><strong>An outsider named by its kind.</strong> A reference field may also name an outside organization with no item behind it, by
+its kind and a slug: <code>ext:carrier/ups</code> (7.1). It suits an outsider met in the ordinary run of the work, which nothing
+else needs to find. It is an index of nothing, so rule 10 still asks a channel, a feed, a vendor and a platform
+surface for a <code>C:counterparty</code>.</p>
 </section>
 <section class="docs-sec" data-key="S:section/3.4" data-scope="">
 <h3 id="docs-sec-3-4" data-toc="3">3.4 Groups</h3>
@@ -754,7 +758,7 @@ now point at the vendor id, and the stub stays as each relationship's <code>coun
 </tr>
 <tr>
 <td><code>provenance</code></td>
-<td><code>{mode, sources, confidence, state}</code>, plus <code>synced-from</code>, <code>synced-at</code>, <code>max-age</code> for synced items, and <code>reviewed-at</code>, <code>review-every</code> for what a person keeps</td>
+<td><code>{mode, sources, confidence, state}</code>, plus <code>synced-from</code>, <code>synced-at</code>, <code>max-age</code> for synced items, and <code>updated-at</code>, <code>reviewed-at</code>, <code>review-every</code> for what a person keeps</td>
 <td>error when missing or malformed (4.3)</td>
 </tr>
 <tr>
@@ -814,8 +818,8 @@ now point at the vendor id, and the stub stays as each relationship's <code>coun
 other field is the kind's own (<a class="ref-xref" href="#docs-sec-5">section 5</a>). Unknown fields are allowed, and a reader must keep what it does not
 understand.</p>
 <p>The envelope takes its item's layer (5.1), with three exceptions that are the wheel's on every item: <code>series</code>,
-<code>instances</code>, and what dates a fact inside <code>provenance</code> (<code>synced-at</code>, <code>max-age</code>, <code>reviewed-at</code>, <code>review-every</code>, and the
-state <code>stale</code>).</p>
+<code>instances</code>, and what dates a fact inside <code>provenance</code> (<code>synced-at</code>, <code>max-age</code>, <code>updated-at</code>, <code>reviewed-at</code>, <code>review-every</code>, and
+the state <code>stale</code>).</p>
 </section>
 <section class="docs-sec" data-key="S:section/4.1" data-scope="">
 <h3 id="docs-sec-4-1" data-toc="3">4.1 P is different</h3>
@@ -897,6 +901,11 @@ draw it, and a reference to it from a visible item keeps the id but gains no nam
 <td><code>synced-from</code></td>
 <td>the <code>I:feed</code> an <code>integration</code> <a class="docs-term" href="#docs-item-t-term-item" data-term="T:term/item" title="item, called node in the files">item</a> came from</td>
 <td>warning when missing</td>
+</tr>
+<tr>
+<td><code>updated-at</code></td>
+<td>on an item a person keeps, outside P: when what it says last changed. A save that changes nothing is a review, and moves <code>reviewed-at</code> alone</td>
+<td></td>
 </tr>
 <tr>
 <td><code>synced-at</code>, <code>max-age</code></td>
@@ -1284,7 +1293,7 @@ metric that is an <a class="docs-term" href="#docs-item-t-term-open-question" da
 <tr>
 <td><code>event</code></td>
 <td>wheel, dated</td>
-<td>something the concern did; its coverage is an <code>R:reflection</code></td>
+<td>something the concern did; its coverage is an <code>R:reflection</code>. <code>peak: true</code> marks a peak of the concern's trade, so that what names it and carries a <code>review-every</code> can be looked at again before it comes</td>
 <td></td>
 <td></td>
 </tr>
@@ -1427,7 +1436,7 @@ metric that is an <a class="docs-term" href="#docs-item-t-term-open-question" da
 <tr>
 <td><code>pricebook</code></td>
 <td>wheel</td>
-<td>a list or <a class="docs-term" href="#docs-item-t-term-a-rate" data-term="T:term/a-rate" title="a number, or {band: [low, high]} where an exact number would go stale or leak">a rate</a> card: <code>kind</code>, <code>set-by</code>, <code>currency</code>, <code>rates[]</code>. A rate may carry <code>since</code> and <code>until</code>, the dates it is in force</td>
+<td>a list or <a class="docs-term" href="#docs-item-t-term-a-rate" data-term="T:term/a-rate" title="a number, or {band: [low, high]} where an exact number would go stale or leak">a rate</a> card: <code>kind</code>, <code>set-by</code>, <code>currency</code>, <code>rates[]</code>. A rate may carry <code>since</code> and <code>until</code>, the dates it is in force; a rate that carries neither takes its book's, when the book carries both. A book dated so is a book for one promotion, and it covers what its <code>for</code> lists even where it prices nothing. A rate whose <code>model</code> is <code>multiplier</code> is not a price: its <code>value</code> is a number, the share of the list price that its book charges, in the unit <code>share-of-list</code>, for the offering the rate names or, with none named, for everything in its book. A wholesale book at half of the list price says <code>{model: multiplier, value: 0.5, unit: share-of-list}</code>. A rate in the unit <code>share-of-list</code> is read as a share whatever its model says</td>
 <td><code>for</code>, <code>rates.sku</code>, <code>rates.offering</code></td>
 <td>rule 3: a rate in force must agree with the offering's price</td>
 </tr>
@@ -3262,6 +3271,16 @@ than four segments.</li>
 <td>a fetched vendor-published atom</td>
 </tr>
 <tr>
+<td>an outsider by <a class="docs-term" href="#docs-item-t-term-kind" data-term="T:term/kind" title="kind, called type in the files">kind</a></td>
+<td><code>ext:&lt;kind&gt;/&lt;slug&gt;</code>, as in <code>ext:carrier/ups</code></td>
+<td>an <a class="docs-term" href="#docs-item-t-term-outside-organization" data-term="T:term/outside-organization" title="one the Holotype names but does not model">outside organization</a> with no item of its own (3.3); the kind is one of supplier · carrier · vendor · maker · platform · partner · customer · regulator · other</td>
+</tr>
+<tr>
+<td>at a version</td>
+<td><code>&lt;id&gt;@&lt;version&gt;</code>, as in <code>S:integration/carrier-apis@v3</code> or <code>ext:supplier/acme-yarns@2026-10</code></td>
+<td>what the id names, at the version written after <code>@</code></td>
+</tr>
+<tr>
 <td>a typed link</td>
 <td><code>{rel: …, to: &lt;id&gt;}</code></td>
 <td>the <code>to</code> (or <code>id</code>) inside it</td>
@@ -3292,12 +3311,15 @@ string that looks like an id outside P is checked the same way (<a class="ref-xr
 <h3 id="docs-sec-7-3" data-toc="3">7.3 Resolution</h3>
 <p>A bare id resolves in its own <a class="docs-term" href="#docs-item-t-term-concern" data-term="T:term/concern" title="one bounded whole, described on its own">concern</a>'s module; a qualified id in the named concern; <code>atom/&lt;slug&gt;</code> to the concern;
 <code>vendor/…</code> to the fetched vendor. Anything else resolves to nothing, and that is an <a class="docs-term" href="#docs-item-t-term-error" data-term="T:term/error" title="of neither layer">error</a> (<code>ref-unresolved</code>), with
-three exceptions:</p>
+these exceptions:</p>
 <ul>
 <li>a vendor id not yet fetched is a warning (<code>vendor-missing</code>);</li>
 <li>a SKU named by a mapping row, a price-book <a class="docs-term" href="#docs-item-t-term-a-rate" data-term="T:term/a-rate" title="a number, or {band: [low, high]} where an exact number would go stale or leak">rate</a> or an exclusion that a feed brought in resolves against <a class="docs-term" href="#docs-item-t-term-the-local-database" data-term="T:term/the-local-database" title="the local database, called store in the files">the local
 database</a>; before any feed has been pulled it is a warning (<code>sku-unverified</code>);</li>
-<li>a typed link with neither <code>to</code> nor <code>id</code> is skipped.</li>
+<li>a typed link with neither <code>to</code> nor <code>id</code> is skipped;</li>
+<li>an <code>ext:</code> reference names nothing in the Holotype, on purpose: its form and its <a class="docs-term" href="#docs-item-t-term-kind" data-term="T:term/kind" title="kind, called type in the files">kind</a> are checked, and one that is
+malformed or of a kind outside the list is an error;</li>
+<li>a version after <code>@</code> is set aside before the id is resolved.</li>
 </ul>
 </section>
 <section class="docs-sec" data-key="S:section/7.4" data-scope="">
@@ -3549,7 +3571,7 @@ export, MCP's <code>lint</code> <code>rules[].name</code>) are the manifest's, w
 </tr>
 <tr>
 <td>3</td>
-<td><strong>Offerings priced.</strong> Every offering has a price or <code>none</code>, and every price-book <a class="docs-term" href="#docs-item-t-term-a-rate" data-term="T:term/a-rate" title="a number, or {band: [low, high]} where an exact number would go stale or leak">rate</a> in force agrees with it: the same model and unit, and the same value, or a value inside the price's band. A rate outside its <code>since</code> and <code>until</code> is not read. A rate in force only between two dates, beside a <a class="docs-term" href="#docs-item-t-term-standing" data-term="T:term/standing" title="whether the people keeping a Holotype speak for its subject, and to what proven level">standing</a> rate for the same offering, is a promotion and is not compared.</td>
+<td><strong>Offerings priced.</strong> Every offering has a price or <code>none</code>, and every price-book <a class="docs-term" href="#docs-item-t-term-a-rate" data-term="T:term/a-rate" title="a number, or {band: [low, high]} where an exact number would go stale or leak">rate</a> in force agrees with it: the same model and unit, and the same value, or a value inside the price's band. A rate outside its <code>since</code> and <code>until</code> is not read. A rate in force only between two dates, beside a <a class="docs-term" href="#docs-item-t-term-standing" data-term="T:term/standing" title="whether the people keeping a Holotype speak for its subject, and to what proven level">standing</a> rate for the same offering, is a promotion and is not compared. A rate that names an offering is compared with that offering's price. In a list, a rate that names a product or a service of the tree is compared with that item's price, and a rate keyed by a SKU alone with the price of the item its mapping row sends it to, where that price is in the rate's unit. A rate with nothing in P to compare is counted and said. A multiplier (chapter M) is not compared with the offering's price: each priced rate of its book must be that share of the rate a list gives the same thing.</td>
 </tr>
 <tr>
 <td>6</td>
@@ -4394,6 +4416,15 @@ writer dates every wheel fact it writes.</li>
 grant's <code>ttl</code> and <code>every</code> (2.2); the attestation's <code>modules</code>, the signed and the unsigned (<a class="ref-xref" href="#docs-sec-10">section 10</a>).</li>
 <li><strong>Words.</strong> <em>Hub</em> and <em>wheel</em> are the two layers. <em>Half-life</em>, <em>cadence</em>, <em>span</em>, <em>period</em>, <em>dated record</em>,
 <em>limit</em>, <em>wheel alert</em> and <em>watermark</em> are used as <a class="ref-xref" href="#docs-sec-5">sections 5</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-10">10</a> define them. <em>Checks</em> covers the rules.</li>
+<li><strong>A multiplier</strong> (chapter M; rule 3, 9.3). A price-book rate whose <code>model</code> is <code>multiplier</code>, in the unit
+<code>share-of-list</code>, is the share of the list price its book charges. Rule 3 holds each priced rate of that book to
+that share of the list's rate.</li>
+<li><strong>What rule 3 compares</strong> (chapter M; 9.3). A rate with no dates takes its book's, when the book carries both. In
+a list, a rate that names a product or a service, and a rate keyed by a SKU alone, are compared with the price
+the tree gives that <a class="docs-term" href="#docs-item-t-term-item" data-term="T:term/item" title="item, called node in the files">item</a>. The reference implementation did so, and this text had not said it.</li>
+<li><strong>What the reference implementation writes and this text had not stated</strong>: <code>provenance.updated-at</code> (4.3);
+<code>peak</code> on a <code>C:event</code> (chapter C); a reference to an outsider by its kind, <code>ext:&lt;kind&gt;/&lt;slug&gt;</code>, and a version
+after <code>@</code> on any reference (3.3, 7.1, 7.3).</li>
 </ol>
 <p><strong>Edition 0.9.2 · 2026-12-03.</strong> No change of substance: the edition moves with the suite, and <code>comprise/1</code> is as it was.</p>
 <p><strong>Edition 0.9.0 · 2026-11-22.</strong> No change of substance: the edition moves with the suite, and <code>comprise/1</code> is as it was.</p>
@@ -4409,7 +4440,7 @@ taken.</li>
 <p><strong>Edition 0.7.0 · 2026-11-13.</strong></p>
 <ol>
 <li><strong>Entailment</strong> (11.3). A release is an entailment made by rule: the Holotype entails its isotype, and what is
-projected holds by construction. The line built by rule from an <a class="docs-term" href="#docs-item-t-term-item" data-term="T:term/item" title="item, called node in the files">item</a>'s summary and its public children is
+projected holds by construction. The line built by rule from an item's summary and its public children is
 <code>offers[].entailed</code>, <code>seeks[].entailed</code> and <code>open_to[].entailed</code>, and the move that writes it is <code>entailment</code>; <code>told</code>
 and <code>telling</code>, their earlier spellings, are read for good and never written (11.3, 13.1).</li>
 <li><strong>Beside the Index, the Allograph Registry</strong> (11.3). Comprise Connect also serves Ascribe's registry, with the
