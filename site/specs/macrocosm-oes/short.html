@@ -3,8 +3,8 @@
 <div class="docoes-body">
 <section class="docs-sec" data-key="S:section/root" data-scope="">
 <h1 id="docs-macrocosm-oes">MacroCOSM OES</h1>
-<p><em>Edition 0.9.2 · revised 2026-12-03 · cosmoes.org home: https://macro.cosmoes.org/</em></p>
-<p><em>This edition describes grammar version 0.9.2; files written under 0.9.0, 0.8.0, 0.7.0, 0.6.0, 0.5.4, 0.0.2 and 0.0.1 are read unchanged.</em></p>
+<p><em>Edition 0.9.3 · revised 2026-12-13 · cosmoes.org home: https://macro.cosmoes.org/</em></p>
+<p><em>This edition describes grammar version 0.9.3; files written under 0.9.2, 0.9.0, 0.8.0, 0.7.0, 0.6.0, 0.5.4, 0.0.2 and 0.0.1 are read unchanged.</em></p>
 <p><a class="docs-term" href="#docs-item-t-term-macrocosm" data-term="T:term/macrocosm" title="an OES: the shared grammar, and the core built into it">MacroCOSM</a> <a class="docs-term" href="#docs-item-t-term-oes" data-term="T:term/oes" title="stands for organizational enumeration system">OES</a> is an OES: a shared grammar and the <a class="docs-term" href="#docs-item-t-term-core" data-term="T:term/core" title="The core is what MacroCOSM holds built in">core</a> built into it. The grammar says how a domain is enumerated as
 plain-text <code>.cosm</code> files that are at once a file system and a relational database, made to be rendered: how a file is
 read, how a <a class="docs-term" href="#docs-item-t-term-volume" data-term="T:term/volume" title="one database of a format">volume</a> names the <a class="docs-term" href="#docs-item-t-term-format" data-term="T:term/format" title="A format is what a declaration names: a built-in or a MiniCOSM (section 5)">format</a> it is written in, what an <a class="docs-term" href="#docs-item-t-term-item" data-term="T:term/item" title="a row: a mapping with a string id and a type">item</a> is and which columns every item carries, how one
@@ -195,6 +195,12 @@ one learned.</p>
 <td>2026-12-03</td>
 <td>the fabulam revised: the hinge, a trade the proof makes on one quantity; a head that tells the proof of each target, and not only its archive; and what was read, counted by rule and said in a line under a pshort's heading (<a class="ref-xref" href="#docs-sec-18-4-2">sections 18.4.2</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-10">18.4.10</a>); in the grammar, the kind <code>P:hinge</code>, the catalog's <code>counts</code>, a stage's <code>job</code>, a component's <code>counts</code> and <code>hinges</code>, a reliance's <code>linked</code>, <code>followed</code>, <code>perhaps</code> among the values of <code>false-as-written</code>, <code>proof</code>, <code>sorry</code> and <code>automation</code> on a statement, and <code>scope</code> on a statement and a definition; files written under 0.9.0, 0.8.0, 0.7.0, 0.6.0, 0.5.4, 0.0.2 and 0.0.1 read unchanged</td>
 <td><code>macrocosm: 0.9.2</code> (reserved), <code>P:hinge</code>, <code>counts</code></td>
+</tr>
+<tr>
+<td>MacroCOSM OES 0.9.3</td>
+<td>2026-12-13</td>
+<td>a web app written by hand in HTML, JavaScript and CSS read by a builder, and an authored service served on its person's yes, on the loopback address alone (<a class="ref-xref" href="#docs-sec-18-4-7">section 18.4.7</a>); a pshort for everyone shown the student pshort, and a head of a part of a larger archive that says so (<a class="ref-xref" href="#docs-sec-18-4-10">section 18.4.10</a>); Comprise's words without equilibrium (<a class="ref-xref" href="#docs-sec-12-1">sections 12.1</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-12-6">12.6</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-13-3">13.3</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-18-2">18.2</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-19-1">19.1</a>); in the grammar, <code>html</code>, <code>javascript</code> and <code>css</code> among a folder's <code>language</code>, a gift <code>stated</code> as <code>nowhere</code> when its text is not aboard, the <a class="docs-term" href="#docs-item-t-term-item" data-term="T:term/item" title="a row: a mapping with a string id and a type">item</a> <code>P:assumption/part-of-an-archive</code> and the manifest's <code>hub-conditions</code>; no kind is new; files written under 0.9.2, 0.9.0, 0.8.0, 0.7.0, 0.6.0, 0.5.4, 0.0.2 and 0.0.1 read unchanged</td>
+<td><code>macrocosm: 0.9.3</code> (reserved), <code>language: html</code></td>
 </tr>
 </tbody>
 </table>
@@ -759,8 +765,8 @@ and a new twin is written in its place (<a class="ref-xref" href="#docs-sec-18-4
 </section>
 <section class="docs-sec" data-key="S:section/5.6" data-scope="">
 <h3 id="docs-sec-5-6" data-toc="3">5.6 The reserved key <code>macrocosm:</code></h3>
-<p>A <a class="docs-term" href="#docs-item-t-term-catalog" data-term="T:term/catalog" title="the file at the root of a volume that declares the format and says what…">catalog</a> or a <a class="docs-term" href="#docs-item-t-term-manifest" data-term="T:term/manifest" title="the machine-readable declaration of a format, a built-in or a MiniCOSM">manifest</a> may carry <code>macrocosm: 0.9.2</code> (or an earlier <code>0.9.0</code>, <code>0.8.0</code>, <code>0.7.0</code>, <code>0.6.0</code>, <code>0.5.4</code>,
-<code>0.0.2</code> or <code>0.0.1</code>), after its declaration. Readers keep the key and ignore it. It is reserved for the day the grammar
+<p>A <a class="docs-term" href="#docs-item-t-term-catalog" data-term="T:term/catalog" title="the file at the root of a volume that declares the format and says what…">catalog</a> or a <a class="docs-term" href="#docs-item-t-term-manifest" data-term="T:term/manifest" title="the machine-readable declaration of a format, a built-in or a MiniCOSM">manifest</a> may carry <code>macrocosm: 0.9.3</code> (or an earlier <code>0.9.2</code>, <code>0.9.0</code>, <code>0.8.0</code>, <code>0.7.0</code>, <code>0.6.0</code>,
+<code>0.5.4</code>, <code>0.0.2</code> or <code>0.0.1</code>), after its declaration. Readers keep the key and ignore it. It is reserved for the day the grammar
 itself needs a version test; until then no reader refuses a file for what it says, and no writer is required to write
 it.</p>
 <hr />
@@ -2210,7 +2216,7 @@ holders of the roles that govern the volume.</li>
 <p>Saving and signing are Comprise's; the generic reader does neither, and treats a <a class="docs-term" href="#docs-item-t-term-holotype" data-term="T:term/holotype" title="the complete, private description of one subject, kept by the subject, on the subject's machine">Holotype</a>'s <code>snapshots/</code> folder as
 outside the model.</p>
 <p>Three other things carry versions, and none of them is a saved version: a <a class="docs-term" href="#docs-item-t-term-format" data-term="T:term/format" title="A format is what a declaration names: a built-in or a MiniCOSM (section 5)">format</a> carries its major in the
-declaration (<code>comprise/1</code>, <a class="ref-xref" href="#docs-sec-5">section 5</a>); the manifest format is <code>minicosm/0</code> (<a class="ref-xref" href="#docs-sec-13-2">section 13.2</a>); the grammar is 0.9.2, in the
+declaration (<code>comprise/1</code>, <a class="ref-xref" href="#docs-sec-5">section 5</a>); the manifest format is <code>minicosm/0</code> (<a class="ref-xref" href="#docs-sec-13-2">section 13.2</a>); the grammar is 0.9.3, in the
 reserved <code>macrocosm:</code> key (<a class="ref-xref" href="#docs-sec-5-6">section 5.6</a>). A path and a URI carry no version (<a class="ref-xref" href="#docs-sec-11-3">section 11.3</a>).</p>
 <hr />
 </section>
@@ -9229,7 +9235,7 @@ disagreement stands as a rule of its own.</p>
 <h2 id="docs-sec-21" data-toc="2">21. Changes</h2>
 <p>Each entry records what changed in the text or the grammar, newest first. Where an implementation and this text
 disagreed and one was corrected, the entry says which.</p>
-<p><strong>Edition 0.9.3.</strong></p>
+<p><strong>Edition 0.9.3 · 2026-12-13.</strong> A web app is read and an authored service is served on its person's yes, the <a class="docs-term" href="#docs-item-t-term-fabulam" data-term="T:term/fabulam" title="A fabulam is the fabula of a formal proof">fabulam</a> is mended after its first long runs, and Comprise's words follow its hub and wheel.</p>
 <ol>
 <li><strong>A web app is read</strong> (<a class="ref-xref" href="#docs-sec-18-4-1">sections 18.4.1</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-7">18.4.7</a>). A conforming builder also reads a web app written by hand in
 HTML, JavaScript and CSS: a page, a script and a style sheet are files and components, a page is an interface of
@@ -9244,7 +9250,7 @@ earlier text specified serving and left it switched off.</li>
 <li><strong>A text not aboard</strong> (<a class="ref-xref" href="#docs-sec-18-4-9">section 18.4.9</a>). A gift written in a text the language library does not keep yet is
 <code>stated</code> as <code>nowhere</code>, its text beginning &quot;not aboard yet: &quot;.</li>
 <li><strong>The <a class="docs-term" href="#docs-item-t-term-pshort" data-term="T:term/pshort" title="A pshort is a fabulam's short">pshort</a> for everyone is shown the student pshort</strong> (<a class="ref-xref" href="#docs-sec-18-4-1">sections 18.4.1</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-10">18.4.10</a>), for its order and its
-emphasis, and its last <a class="docs-term" href="#docs-item-t-term-the-line" data-term="T:term/the-line" title="one sentence of 15 to 25 words that says what the whole says">line</a> says so. It still rests on the <a class="docs-term" href="#docs-item-t-term-fabulam" data-term="T:term/fabulam" title="A fabulam is the fabula of a formal proof">fabulam</a>'s <a class="docs-term" href="#docs-item-t-term-item" data-term="T:term/item" title="a row: a mapping with a string id and a type">items</a> alone, and every check of a pshort
+emphasis, and its last <a class="docs-term" href="#docs-item-t-term-the-line" data-term="T:term/the-line" title="one sentence of 15 to 25 words that says what the whole says">line</a> says so. It still rests on the fabulam's <a class="docs-term" href="#docs-item-t-term-item" data-term="T:term/item" title="a row: a mapping with a string id and a type">items</a> alone, and every check of a pshort
 holds as before.</li>
 <li><strong>A <a class="docs-term" href="#docs-item-t-term-part" data-term="T:term/part" title="a top-level division of a volume (Comprise: concern, atom)">part</a> of a larger archive</strong> (<a class="ref-xref" href="#docs-sec-18-4-10">section 18.4.10</a>). A head built from a folder that holds only a part of an archive
 says so by rule, in <code>P:assumption/part-of-an-archive</code>, and a pshort of it cites the item (<code>part-told</code>).</li>
