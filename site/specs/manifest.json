@@ -1,9 +1,9 @@
 {
   "format": "docoes-export/1",
-  "exported": "2026-12-17T17:51:46Z",
+  "exported": "2026-12-17T17:55:04Z",
   "by": "enough/0.9.3",
   "source": {
-    "commit": "0918791",
+    "commit": "fe8765e",
     "dirty": true
   },
   "css": "docs.css",
@@ -77,11 +77,11 @@
       "lead": "MacroCOSM OES is an OES: a shared grammar and the core built into it",
       "source": {
         "path": "specs/macrocosm-oes.md",
-        "sha256": "f26f5b9388b194111589c630b457fcf775327cf45fad2b357c0c0ae86be74b67"
+        "sha256": "0ab227e5589290fb9099d675fcf2379f340425681e57e23e5dfcc6602bb0ed7a"
       },
       "chapters": [],
       "counts": {
-        "sections": 129,
+        "sections": 130,
         "terms": 86,
         "examples": 11,
         "decisions": 98,
@@ -90,23 +90,23 @@
       "files": {
         "short": {
           "path": "macrocosm-oes/short.html",
-          "sha256": "4e3c5b0a24246ba0f88ae515ee997d956069b3676f194e2426b3ae434beff874",
-          "bytes": 892108
+          "sha256": "e417c091979f534ff2bb0ca9aa6a2fc3adfec43f124a2a76d5cfc4ac0658b574",
+          "bytes": 898467
         },
         "atem": {
           "path": "macrocosm-oes/atem.html",
-          "sha256": "5a7789902b80f5dbc2d965f120628c8d5fb7ca478f5290ef773bb4bea4443f0c",
-          "bytes": 113556
+          "sha256": "08199e430264c9577e613889aafab4a9122b59552fc9afdc3a50283cdd596bb7",
+          "bytes": 113902
         },
         "fabula": {
           "path": "macrocosm-oes/fabula.html",
-          "sha256": "916822611dd7f62b1e3a16aff64a01fd079abfc5279bc71d079c76e04345ed67",
-          "bytes": 1126415
+          "sha256": "a0583d3f7a6dfed08ebdc638b0afebea115a339f82e972d10894553cd15e5264",
+          "bytes": 1129062
         },
         "source": {
           "path": "macrocosm-oes/source.md",
-          "sha256": "f26f5b9388b194111589c630b457fcf775327cf45fad2b357c0c0ae86be74b67",
-          "bytes": 491502
+          "sha256": "0ab227e5589290fb9099d675fcf2379f340425681e57e23e5dfcc6602bb0ed7a",
+          "bytes": 495223
         }
       },
       "edition": "0.9.3",
