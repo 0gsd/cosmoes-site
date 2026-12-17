@@ -1,9 +1,9 @@
 {
   "format": "docoes-export/1",
-  "exported": "2026-12-17T16:24:42Z",
+  "exported": "2026-12-17T17:51:46Z",
   "by": "enough/0.9.3",
   "source": {
-    "commit": "c5b8e97",
+    "commit": "0918791",
     "dirty": true
   },
   "css": "docs.css",
@@ -77,12 +77,12 @@
       "lead": "MacroCOSM OES is an OES: a shared grammar and the core built into it",
       "source": {
         "path": "specs/macrocosm-oes.md",
-        "sha256": "c5b4ea024a880922a0e4e1efaeb33b997040fffbedce7a36ccc7211bc8c19e07"
+        "sha256": "f26f5b9388b194111589c630b457fcf775327cf45fad2b357c0c0ae86be74b67"
       },
       "chapters": [],
       "counts": {
         "sections": 129,
-        "terms": 85,
+        "terms": 86,
         "examples": 11,
         "decisions": 98,
         "reference": 394
@@ -90,23 +90,23 @@
       "files": {
         "short": {
           "path": "macrocosm-oes/short.html",
-          "sha256": "757f44f8eb835982efb3ee0f676e52beab756923a662761c099439b228a4b73c",
-          "bytes": 890217
+          "sha256": "4e3c5b0a24246ba0f88ae515ee997d956069b3676f194e2426b3ae434beff874",
+          "bytes": 892108
         },
         "atem": {
           "path": "macrocosm-oes/atem.html",
-          "sha256": "2d70ff26f8a30af0769043e58934a3f11f1010627c50a2e681c9d50c469c3e23",
-          "bytes": 113314
+          "sha256": "5a7789902b80f5dbc2d965f120628c8d5fb7ca478f5290ef773bb4bea4443f0c",
+          "bytes": 113556
         },
         "fabula": {
           "path": "macrocosm-oes/fabula.html",
-          "sha256": "734969aeddb3a6581823f5b5542e28342e55df556eef7d4e7a2995a3e45c99c0",
-          "bytes": 1125442
+          "sha256": "916822611dd7f62b1e3a16aff64a01fd079abfc5279bc71d079c76e04345ed67",
+          "bytes": 1126415
         },
         "source": {
           "path": "macrocosm-oes/source.md",
-          "sha256": "c5b4ea024a880922a0e4e1efaeb33b997040fffbedce7a36ccc7211bc8c19e07",
-          "bytes": 490263
+          "sha256": "f26f5b9388b194111589c630b457fcf775327cf45fad2b357c0c0ae86be74b67",
+          "bytes": 491502
         }
       },
       "edition": "0.9.3",

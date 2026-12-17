@@ -2152,8 +2152,8 @@ literal; *integer*, *bool*, *date*; a list in square brackets is closed. A bold 
 | `P:gap` | **`state`** [`open` `supplied` `ruled`]; **`falls-to`** *ref* `C:law`, the residual law that holds meanwhile; `near` *refs* `C:law`; `closed-by` *refs* `C:law`; `owed-by` *text*; `asked` *ref* `D:question` |
 | `P:conflict` | **`of`** *refs* `C:law`, the two laws, or the one law two passages state; `passages`, a list of locators in the canon; `says` *text*; `when` *text*; **`settled-by`** [`rank` `exception` `later` `narrower` `ruling` `nothing`]; `wins`, the law that prevails, or a reading in words; `asked` *ref* `D:question` |
 | `C:structure`, in a fabulaw | a thing the continuity holds; its table in `values`, a list of rows, and its rows' fields in `fields` |
-| `T:event`, in a fabulaw | a step of a procedure: `of` *ref* `C:procedure`; `number` *integer*, its place from 1; `agent`, the party that takes it; `act` *ref* `C:act`, the act it is |
-| `P:case`, in a fabulaw | `from: worked`; `stands: inside`; `of` *refs* `C:law`; `given` and `expect`, mappings of names to values; `bears` *refs* `C:law`, the laws it exercises |
+| `T:event`, in a fabulaw | a step of a procedure: `of` *ref* `C:procedure`; `number` *integer*, its place from 1; `agent`, the party that takes it; `act` *ref* `C:act`, the act it is; `applies` *refs* `C:law`, the laws the step applies, in order (section 18.4.12) |
+| `P:case`, in a fabulaw | `from: worked`; `stands: inside`; `of` *refs* `C:law`; `given` and `expect`, mappings of names to values; `bears` *refs* `C:law`, the laws it exercises; `procedure` *ref* `C:procedure`, the procedure it follows (section 18.4.12) |
 
 **The plain kinds.** `C:interface.plain` and a structure's `kind` say what a value is without the language's own
 types, from a closed list: `text`, `whole number`, `number`, `yes-or-no`, `moment`, `list`, `map`, `record`, `path`,
@@ -3735,16 +3735,17 @@ class, while each field of a class the head states has the head's type and plain
 | `discretion-held` | error | a `left-to` names `who` |
 | `procedure-whole` | error | a procedure's steps are numbered from 1 with no gap, each step is a step `of` that procedure and has an `agent`; the procedure has `starts` and `ends` |
 | `conflict-settled` | error | a conflict names a law and has two sides, two laws or two passages of one law; settled by `nothing`, it names the question that asks; settled otherwise, it says what prevails in `wins` |
-| `counts` | error | the catalog's `counts` and `closure` agree with the items, recounted by rule |
+| `counts-agree` | error | in a fabulaw, the catalog's `counts` and `closure` agree with the items, recounted by rule |
 | `exception-points` | error | every `unless` has `when` and `then`; the law it names is not of a lower rank than the law it excepts |
 | `case-bears` | error | every case has `given`, `expect` and at least one law in `bears` |
 | `supplied-said` | error | every supplied law is named by a gap's `closed-by` and names that gap in its sources; a gap is `open` exactly when nothing closes it |
-| `ruling-said` | error | an item given by ruling names, in its sources, a sitting that is an item, and is not `assumed`; a `ruled` gap is closed by a law given by ruling, and a `supplied` gap by a supplied law; a conflict settled by `ruling` names such a law in `wins`; an answered question names its sitting and what its answer was written into |
+| `ruling-said` | error | an item given by ruling names, in its sources, a session that is an item, and is not `assumed`; a `ruled` gap is closed by a law given by ruling, and a `supplied` gap by a supplied law; a conflict settled by `ruling` names such a law in `wins`; an answered question names its session and what its answer was written into |
 | `formula-names`, `case-recomputed` | error | as section 18.4.12 says |
 
 A fabulac whose `purpose` is `transconception` runs the checks of section 18.4.9 as well. The rows from
 `declared-once` to `spine-rule-differs` are a fabulam's, and hold over the fabulam alone; the rows from
-`closure-whole` on are a fabulaw's, and hold over the fabulaw alone. A fabulam is built in stages, and a host runs
+`closure-whole` on are a fabulaw's, and hold over the fabulaw alone. `counts-agree` is one name with a row for each:
+each flavour recounts its own `counts`. A fabulam is built in stages, and a host runs
 these checks each time a stage lands: a landing that fails one is refused, and nothing is written. Thym's
 `fabula-checks`, which every stage's contract keeps, holds the generic checks (Thym, its section 20.13). So an
 outline passes them, and is a valid fabulam. A check that asks for what a later stage
@@ -4813,8 +4814,9 @@ The **bearing** on a party, in some reaches, is every law that can come to bear 
 1. every law whose `binds` names the party, or a party it `is` (a dealer is a player, and the laws that bind every
    player bind the dealer);
 2. every law with no `binds`;
-3. narrowed, when reaches are given, to the laws with no `reach` or with a reach that holds, where a reach holds when
-   it is given or when a given reach lies `within` it, at any depth;
+3. narrowed, when reaches are given, to the laws with no `reach` and the laws with a reach that holds. A law's reach
+   holds when that reach is given, or when a given reach lies `within` it, at any depth: a law of the city holds in
+   the alley, and asking about the city alone does not bring in a law of the alley alone;
 4. ordered by rank, then in the order of the file; with each law, its `unless`, its `breach`, the conflicts that name
    it, the gaps `near` it and the cases that exercise it;
 5. and the party's residual law, last.
@@ -4843,20 +4845,23 @@ The source of a supplied law is the silence it fills, and the gap's own sources 
 every item still has its sources. Supplying is never the default. A derive supplies laws only when the person asks for
 a continuity that can run (`supply: defaults`), and a rulebook prints **SUPPLIED** on every such law.
 
-**Rulings.** The owner of a continuity rules: a question is answered in a sitting, and the answer becomes a law that
+**Rulings.** The owner of a continuity rules: a question is answered in a session, and the answer becomes a law that
 stands as the canon does. The dialectic's module D holds it with no new field (section 18.6):
 
 | Item | After the ruling |
 |---|---|
 | the `D:question` | `state: answered`; its answer `{at, by, says, value, confidence, session}`, `says` the owner's own words; `settled.wrote` lists what the answer was written into |
-| the `D:session` | one for the sitting: `at`, `with`, `through`, the questions asked and answered |
+| the `D:session` | one for the session: `at`, `with`, `through`, the questions asked and answered |
 | the law | `stance: axiom`, `provenance: {mode: dialectic, sources: [D:session/…, P:gap/…], confidence: 1}`. A supplied law ruled in keeps its text; a ruling that says something new makes a new law |
 | the gap | `state: ruled`; `closed-by` names the law |
 | a conflict | `settled-by: ruling`; `wins` names the law given by ruling |
 
-A law is **given by ruling** when its `provenance.mode` is `dialectic`. A rulebook prints **RULED** on such a law and
-lists the sitting's answers in a table. A ruling can open a gap of its own, and that gap is found, supplied or asked as
-any other: after a sitting is settled, closure is found again.
+<!-- term: given by ruling -->
+A law is **given by ruling** when its `provenance.mode` is `dialectic`.
+
+A rulebook prints **RULED** on a law given by ruling and lists the session's answers in a table. A ruling can open a
+gap of its own, and that gap is found, supplied or asked as any other: after a session is settled, closure is found
+again.
 
 **Conflicts.** A conflict has two sides: two laws that collide in some situation, `of` holding both, or two passages of
 the canon that state one law differently, `of` holding the one law and `passages` the places, as locators. `when` says
@@ -4866,23 +4871,28 @@ then `asked` names the question that asks. A settled conflict says what prevails
 words.
 
 **Cases.** A `P:case` in a fabulaw is a worked example with numbers: `from: worked`, `stands: inside`, `of` the laws it
-is a case of, `given` and `expect` as mappings of names to values, and `bears`, the laws it exercises. A build of the
-continuity is tested against them. A case that leans on an open gap should name the gap, so that a ruling on it shows
+is a case of, `given` and `expect` as mappings of names to values, `bears`, the laws it exercises, and `procedure`,
+the id of the `C:procedure` it follows, when it follows one. A step of that procedure names the laws it applies in
+`applies`, and the checker runs those laws in step order (section 18.4.12). A build of the continuity is tested
+against them. A case that leans on an open gap should name the gap, so that a ruling on it shows
 which cases to read again; where a case names it is left to a later edition.
 
 **The reused kinds, in a fabulaw.** `L:term` holds the continuity's own words, grounded in FEED as every term is;
 `C:part` a division of the canon; `C:structure` a thing the continuity holds (an item, a card, a suit, a record), its
 table in `values` and its rows' fields in `fields`; `T:event` a step of a procedure, with `of` its procedure,
-`number` its place from 1, `agent` the party that takes it, `act` the act it is, and `when`, `before` and `after`;
+`number` its place from 1, `agent` the party that takes it, `act` the act it is, `applies` the laws it applies, and
+`when`, `before` and `after`;
 `P:case` as above; `P:assumption` what the canon takes for granted; `N:decision` a choice the canon records.
 
 **The rulebook.** Told by rule, a fabulaw gives its rulebook, in this order: the continuity and its counts; the ranks;
 the parties and their residual laws; the laws, rank by rank, each with its exceptions, its breach and its source; the
 quantities; the procedures, step by step; the acts; the things; the gaps, by state; the conflicts; the cases; the open
-questions; the rulings, with the sitting's answers; and the terms. A rulebook for one party is the same, narrowed by
-bearing: what a player, a judge or a newcomer needs. Every rulebook opens with the line [a plecholder for the owner: a
-rulebook is a reading of a canon and not legal advice, about 90 characters], and every law it prints carries its id,
-so that a reader can find it in the fabulaw.
+questions; the rulings, with the session's answers; and the terms. A rulebook for one party is the same, narrowed by
+bearing: what a player, a judge or a newcomer needs. Every rulebook opens with this line, word for word:
+
+> Compiled by rule from the fabulaw. A reading of the law, not legal advice, and it settles nothing.
+
+Every law a rulebook prints carries its id, so that a reader can find it in the fabulaw.
 
 A rulebook is written beside the fabulaw as `<name>.rulebook-<YYYY-MM-DD-HHMM>.md`, and a rulebook for one party as
 `<name>.rulebook-<party>-<YYYY-MM-DD-HHMM>.md`, `<party>` the party's slug, taking `-2`, `-3` on a collision as shorts
@@ -4909,7 +4919,7 @@ for a later edition.
 | 7 supply | the open gaps | supplied laws, only when the person asks for `supply: defaults` | a model, one gap at a time |
 | 8 cases | the laws with formulas | worked cases | a model proposes `given`; the numbers are computed by rule (section 18.4.12) |
 | 9 ask | the gaps and the conflicts | questions | rule |
-| 10 settle | a sitting's answers | laws given by ruling, the gaps' states, the conflicts' `wins`, the session | rule (section 18.6); a model only to word a law an answer makes new |
+| 10 settle | a session's answers | laws given by ruling, the gaps' states, the conflicts' `wins`, the session | rule (section 18.6); a model only to word a law an answer makes new |
 
 The moves that run the stages are Thym's (https://thym.cosmoes.org/). A fabulaw is made only when a person asks for
 one, from texts already on their disk, as every fabula is (section 18.4.3).
@@ -4994,10 +5004,15 @@ the quantities whose symbols its formula reads and sets.
 **Events stay outside the formula.** "On a played card" is not a condition over quantities: the law's `on` names the act
 or the step on which its formula is applied, and the formula holds arithmetic and nothing else.
 
-**Order.** When several laws change one quantity, they are applied in their procedure's order, the order of its steps.
-Where no procedure orders them, the statements are settled without an order: each runs once, as soon as every name it
-reads has its final value, so the order they are listed in never matters. Two statements that set one name with no
-order between them are an error, and so are statements that each wait on another.
+**Order.** A worked case may name, in `procedure`, the id of the `C:procedure` it follows, and a step of a procedure,
+a `T:event`, may name in `applies` the `C:law` items it applies. The checker runs those laws over the case's `given`
+in step order: the steps by their `number`, the laws of one step in the order `applies` lists them, and the
+statements of one law in the order they are written. A law the case `bears` that no step applies runs once every name
+it reads has its final value, a name written by a step having its final value once the last step that writes it has
+run. A case with no `procedure` is settled with no order: each statement runs once, as soon as every name it reads has
+its final value, so the order they are listed in never matters. There, statements that each wait on another are an
+error, and a case whose laws change one quantity twice is reported, with a sentence that says to name the procedure
+the case follows.
 
 **Units and remainders.** A unit goes to the quantity's `unit`, and words that are not arithmetic to the law's `says`.
 
@@ -5006,10 +5021,7 @@ order between them are an error, and so are statements that each wait on another
 | Check | Holds |
 |---|---|
 | `formula-names` | every `formula` field is one of the three things above; every name in a formula is a quantity's symbol, a name the formula sets, or a function; a law's `reads` and `writes` are exactly the symbols its formula reads and sets. The `{prose: …}` formulas are counted, in a note |
-| `case-recomputed` | for every case with a number in `expect`, the formulas of the laws it `bears`, run over its `given` in the order above, give each expected number to the places the case states. A mismatch is an error; an expected value no formula reaches is a note |
-
-How a case names the procedure it runs, and how a step names the laws it applies, is not yet fixed: until it is, the
-laws a case bears are settled without an order.
+| `case-recomputed` | for every case with a number in `expect`, the formulas of the laws it `bears` and of the laws its procedure's steps apply, run over its `given` in its procedure's order, or with no order when it names none (above), give each expected number to the places the case states. A mismatch is an error; an expected value no formula reaches is a note |
 
 ### 18.5 doc: documents (DocOES)
 
@@ -6079,11 +6091,12 @@ disagreed and one was corrected, the entry says which.
    reading, whole or narrowed to one party by bearing, recorded in `shorts`. No model writes it.
 4. **The fabulaw's checks** (section 18.4.8). New checks `closure-whole`, `law-ranked`, `breach-said`,
    `quantity-moved`, `act-governed` (a note), `power-held`, `discretion-held`, `procedure-whole`, `conflict-settled`,
-   `counts`, `exception-points`, `case-bears`, `supplied-said` and `ruling-said`. `flavour` takes five values.
+   `counts-agree`, `exception-points`, `case-bears`, `supplied-said` and `ruling-said`. `flavour` takes five values.
 5. **Formulas** (section 18.4.12, a new term). A grammar for a law's arithmetic, shared with every format that keeps
    quantities, with a closed list of functions and rules for numbers, so that a worked case can be recomputed by
-   rule. A `formula` field holds a formula that parses, the id of the item that gives it, or `{prose: …}`. Laws that
-   change one quantity are applied in their procedure's order, and otherwise settled without one. `symbol` on a
+   rule. A `formula` field holds a formula that parses, the id of the item that gives it, or `{prose: …}`. A case may
+   name the procedure it follows (`procedure`), and a step the laws it applies (`applies`); the checker runs those
+   laws in step order, and settles a case that names no procedure without one. `symbol` on a
    quantity, `on` on a law, and the checks `formula-names` and `case-recomputed`.
 6. **The conformance corpus** (section 20.3) carries a fabulaw and its rulebook.
 
