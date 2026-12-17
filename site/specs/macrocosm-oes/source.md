@@ -4742,7 +4742,7 @@ canon that state one law differently.
 | `of` | the acts, things, quantities or procedures it is about |
 | `when` | a condition in words, when no reach holds it |
 | `reads`, `writes` | the quantities it reads and the quantities it writes |
-| `formula` | its arithmetic, in the formula grammar (section 18.4.12); or `{prose: …}`, arithmetic the grammar does not hold yet; or the id of the law that gives it |
+| `formula` | its arithmetic, in the formula grammar (section 18.4.12); or the id of the item that gives it; or `{prose: …}`, a reading in words that no check recomputes |
 | `on` | the act, or the step of a procedure, on which its formula is applied (section 18.4.12) |
 | `unless` | its exceptions, a list of `{when, then, law}`: when the exception holds, what holds instead, and the law that makes the exception, where one does |
 | `breach` | for a duty, what follows a breach: `{then, law}`, what follows and the law that says so; or `none`; or `{pending: "…"}` |
@@ -4750,7 +4750,7 @@ canon that state one law differently.
 | `left-to` | where the law hands a choice to someone, `{who, how}` |
 | `fixed` | `true` when nothing inside the continuity can change it |
 | `residual` | `true` on a residual law |
-| `values` | a table the law gives, a list of rows (section 18.4.12 reads it) |
+| `values` | a table the law gives, a list of rows, for reading; a formula writes the tables it uses inline (section 18.4.12) |
 
 <!-- term: force -->
 A law's **force** is what kind of law it is, from a closed list of nine:
@@ -4916,56 +4916,76 @@ one, from texts already on their disk, as every fabula is (section 18.4.3).
 
 #### 18.4.12 Formulas
 
-*This section is a first cut, to be reconciled with the grammar as it is built.*
-
 A law's `formula` is arithmetic a rule can run, so that the checks can recompute every worked case: a case's numbers
-are checked, not trusted. The grammar is one, shared by every format that keeps quantities.
+are checked, not trusted. The grammar is one, shared with every format that keeps quantities: Solution To Problem
+cites it for its options, quantities and targets.
 
 <!-- term: formula -->
-A **formula** is a law's arithmetic, written in the grammar below: statements that set quantities, and constraints
-that must hold.
+A **formula** is a law's arithmetic, written in the grammar below: statements that set quantities, and conditions and
+constraints that must hold.
+
+**What a `formula` field holds.** One of three things, and nothing else:
+
+- a formula that parses whole, by the grammar below;
+- the id of the item that gives the formula, another law's;
+- `{prose: …}`, a reading in words that no check recomputes: a policy with a loop, a table keyed by words, a rule
+  the grammar cannot say.
+
+Anything else is an error, which `formula-names` reports, saying that a reading in words is written `{prose: …}`.
+`formula-names` also counts the prose formulas, in a note: the aim is a number that only goes down.
 
 **The grammar**, in the notation of section 5.1:
 
 ```text
-formula   = statement *( ";" statement )
-statement = "if" expr ":" statement [ ";" "else" ( statement / expr ) ]
+formula   = statement *( ";" statement )        ; an empty statement is skipped
+statement = "if" expr ":" statement             ; a following "; else statement" joins it
           / name ( "=" / "+=" / "-=" / "*=" ) expr
-          / expr                                    ; a constraint
+          / expr "=" expr                       ; a constraint: the two sides are equal
+          / expr                                ; a condition that must hold
 expr      = or [ "?" expr ":" expr ]
 or        = and *( "or" and )
 and       = cmp *( "and" cmp )
-cmp       = sum [ ( "<" / "<=" / ">" / ">=" / "==" / "!=" ) sum ]
+cmp       = sum [ ( "<" / "<=" / ">" / ">=" / "==" / "!=" ) sum ]   ; comparisons do not chain
 sum       = term *( ( "+" / "-" ) term )
 term      = unary *( ( "*" / "/" / "%" ) unary )
 unary     = "-" unary / power
-power     = atom [ "^" unary ]
+power     = atom [ "^" unary ]                  ; groups to the right; -x^2 is -(x^2)
 atom      = number / name / name "(" expr *( "," expr ) ")" / "(" expr ")"
+          / "|" expr "|"                        ; the absolute value; bars do not nest directly
+          / "{" key ":" expr *( "," key ":" expr ) "}" "[" expr "]"   ; a table and the row it looks up
+key       = [ "-" ] number
 number    = 1*DIGIT [ "." 1*DIGIT ]
 name      = ( ALPHA / "_" ) *( ALPHA / DIGIT / "_" )
 ```
 
-Space between tokens is ignored. `if`, `else`, `and` and `or` are not names. `^` binds tighter than a sign before it
-and groups to the right; `a ? b : c` is `b` when `a` holds and `c` otherwise.
+Space between tokens is ignored. `if`, `else`, `and` and `or` are words, not names. An `else` followed by a bare
+value, after an `if` whose statement is `name = …`, sets that same name: `if heat > threshold: p = (heat - threshold)
+/ 10; else 0`. A table is written where it is used, `{3: 2, 4: 3, 5: 3}[beats]`, and gives the value of the row whose
+key equals what is in the brackets.
 
 **The functions**, a closed list:
 
 | Function | Gives |
 |---|---|
-| `min(a, b, …)`, `max(a, b, …)` | the least or the greatest of its arguments |
-| `clamp(x, lo, hi)` | `x`, held between `lo` and `hi` |
-| `exp(x)`, `log2(x)`, `sqrt(x)`, `abs(x)` | as in arithmetic |
-| `floor(x)`, `ceiling(x)` | the whole number at or below, or at or above, `x` |
-| `round(x)` | the nearest whole number, a half rounded up |
-| `lookup(item, key)` | the value `key` finds in the `values` of the structure, the quantity or the law `item` names |
-| `step(x, [b1, b2, …])` | how many of the bounds, given in order, `x` has reached |
-| `chance(p)` | a draw that holds with chance `p` |
-| `uniform(a, b)` | a whole number drawn evenly from `a` to `b` |
-| `sum(list)`, `product(list)`, `count(list)` | over a list a case gives in `given` |
+| `abs(x)` | the absolute value, as `\|x\|` does |
+| `ceiling(x)`, `floor(x)` | the whole number at or above, or at or below, `x` |
+| `clamp(x, low, high)` | `x`, held between `low` and `high` |
+| `exp(x)`, `log2(x)`, `sqrt(x)` | as in arithmetic |
+| `max(a, …)`, `min(a, …)` | the greatest or the least of its values |
+| `round(x)` | the nearest whole number, a half rounded up: `round(2.5)` is 3, `round(-2.5)` is -2 |
+| `step(x, b1, b2, …)` | how many of the bounds, given rising, `x` has reached |
 
-`lookup` and `step` take arguments the grammar above does not write yet, an item and a list; they are the first
-things to reconcile. A fabulaw never runs a generator: a case states each draw it assumes in `given` (`botched: true`), and the check
-recomputes the rest.
+A draw is not a function. What chance decides is a quantity, and a case states the value each draw took in its
+`given` (`botched: true`); the check recomputes the rest. A fabulaw never runs a generator.
+
+**Numbers.** A number written without a point is whole, and with a point a decimal. `+`, `-`, `*` and `%` keep whole
+numbers whole; `/` always gives a decimal; `^` keeps a whole number whole when its exponent is whole and not negative.
+`floor`, `ceiling`, `round` and `step` give whole numbers; `exp`, `sqrt` and `log2` decimals; `min`, `max`, `clamp`
+and `abs` keep the kind of their values. `==` compares values exactly, so `3 == 3.0` holds. True and false come only
+from comparisons and from the values a case gives; they are not numbers, and a number is not a condition: `missed ?
+20 : 0`, never `20 * missed`. Dividing by zero, a remainder by zero, a square root of a negative number, `log2` of
+zero or less, zero to a negative power, a negative number to a fractional power, and a result too large to hold are
+each an error, said in a sentence that names where in the formula it arose.
 
 **Names.** Each `C:quantity` that a formula uses has `symbol`, the one name formulas use for it. Every name in a
 formula is a quantity's symbol, a name the same formula sets, or a function. A law's `reads` and `writes` are exactly
@@ -4974,8 +4994,10 @@ the quantities whose symbols its formula reads and sets.
 **Events stay outside the formula.** "On a played card" is not a condition over quantities: the law's `on` names the act
 or the step on which its formula is applied, and the formula holds arithmetic and nothing else.
 
-**What stays prose.** A policy with a loop is a procedure, not a formula. A law whose arithmetic the grammar cannot
-hold yet writes it `formula: {prose: …}`, and the check counts such laws: the aim is a number that only goes down.
+**Order.** When several laws change one quantity, they are applied in their procedure's order, the order of its steps.
+Where no procedure orders them, the statements are settled without an order: each runs once, as soon as every name it
+reads has its final value, so the order they are listed in never matters. Two statements that set one name with no
+order between them are an error, and so are statements that each wait on another.
 
 **Units and remainders.** A unit goes to the quantity's `unit`, and words that are not arithmetic to the law's `says`.
 
@@ -4983,11 +5005,11 @@ hold yet writes it `formula: {prose: …}`, and the check counts such laws: the 
 
 | Check | Holds |
 |---|---|
-| `formula-names` | every formula parses; every name in it is a quantity's symbol, a name the formula sets, or a function; a law's `reads` and `writes` are exactly the symbols its formula reads and sets. A `{prose: …}` formula is counted, in a note |
-| `case-recomputed` | for every case with a number in `expect`, the formulas of the laws it `bears`, run over its `given` in their procedure's order, give each expected number to the places the case states. A mismatch is an error; an expected value no formula reaches is a note |
+| `formula-names` | every `formula` field is one of the three things above; every name in a formula is a quantity's symbol, a name the formula sets, or a function; a law's `reads` and `writes` are exactly the symbols its formula reads and sets. The `{prose: …}` formulas are counted, in a note |
+| `case-recomputed` | for every case with a number in `expect`, the formulas of the laws it `bears`, run over its `given` in the order above, give each expected number to the places the case states. A mismatch is an error; an expected value no formula reaches is a note |
 
-Where a case's laws are applied in order, the order is the order of a procedure's steps. How a case names the
-procedure it runs, and how a step names the laws it applies, is left to the grammar as it is built.
+How a case names the procedure it runs, and how a step names the laws it applies, is not yet fixed: until it is, the
+laws a case bears are settled without an order.
 
 ### 18.5 doc: documents (DocOES)
 
@@ -6058,9 +6080,11 @@ disagreed and one was corrected, the entry says which.
 4. **The fabulaw's checks** (section 18.4.8). New checks `closure-whole`, `law-ranked`, `breach-said`,
    `quantity-moved`, `act-governed` (a note), `power-held`, `discretion-held`, `procedure-whole`, `conflict-settled`,
    `counts`, `exception-points`, `case-bears`, `supplied-said` and `ruling-said`. `flavour` takes five values.
-5. **Formulas** (section 18.4.12, a new term). A grammar for a law's arithmetic, its functions a closed list, so
-   that a worked case can be recomputed by rule; `symbol` on a quantity, `on` on a law, and the checks
-   `formula-names` and `case-recomputed`. A first cut, to be reconciled with the grammar as it is built.
+5. **Formulas** (section 18.4.12, a new term). A grammar for a law's arithmetic, shared with every format that keeps
+   quantities, with a closed list of functions and rules for numbers, so that a worked case can be recomputed by
+   rule. A `formula` field holds a formula that parses, the id of the item that gives it, or `{prose: …}`. Laws that
+   change one quantity are applied in their procedure's order, and otherwise settled without one. `symbol` on a
+   quantity, `on` on a law, and the checks `formula-names` and `case-recomputed`.
 6. **The conformance corpus** (section 20.3) carries a fabulaw and its rulebook.
 
 **Edition 0.9.3 · 2026-12-13.** A web app is read and an authored service is served on its person's yes, the fabulam is mended after its first long runs, and Comprise's words follow its hub and wheel.

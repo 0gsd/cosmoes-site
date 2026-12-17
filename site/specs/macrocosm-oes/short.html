@@ -8074,7 +8074,7 @@ canon that state one law differently.</p>
 </tr>
 <tr>
 <td><code>formula</code></td>
-<td>its arithmetic, in the <a class="docs-term" href="#docs-item-t-term-formula" data-term="T:term/formula" title="A formula is a law's arithmetic, written in the grammar below">formula</a> grammar (<a class="ref-xref" href="#docs-sec-18-4-12">section 18.4.12</a>); or <code>{prose: …}</code>, arithmetic the grammar does not hold yet; or the id of the law that gives it</td>
+<td>its arithmetic, in the <a class="docs-term" href="#docs-item-t-term-formula" data-term="T:term/formula" title="A formula is a law's arithmetic, written in the grammar below">formula</a> grammar (<a class="ref-xref" href="#docs-sec-18-4-12">section 18.4.12</a>); or the id of the item that gives it; or <code>{prose: …}</code>, a reading in words that no check recomputes</td>
 </tr>
 <tr>
 <td><code>on</code></td>
@@ -8106,7 +8106,7 @@ canon that state one law differently.</p>
 </tr>
 <tr>
 <td><code>values</code></td>
-<td>a table the law gives, a list of rows (<a class="ref-xref" href="#docs-sec-18-4-12">section 18.4.12</a> reads it)</td>
+<td>a table the law gives, a list of rows, for reading; a formula writes the tables it uses inline (<a class="ref-xref" href="#docs-sec-18-4-12">section 18.4.12</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -8413,30 +8413,44 @@ one, from texts already on their disk, as every fabula is (<a class="ref-xref" h
 </section>
 <section class="docs-sec" data-key="S:section/18.4.12" data-scope="">
 <h4 id="docs-sec-18-4-12">18.4.12 Formulas</h4>
-<p><em>This section is a first cut, to be reconciled with the grammar as it is built.</em></p>
 <p>A <a class="docs-term" href="#docs-item-t-term-law" data-term="T:term/law" title="A law, in a fabulaw, is one rule of the continuity, a C:law">law</a>'s <code>formula</code> is arithmetic a rule can run, so that the <a class="docs-term" href="#docs-item-t-term-checks" data-term="T:term/checks" title="the constraints of the database, run over the whole volume">checks</a> can recompute every worked case: a case's numbers
-are checked, not trusted. The grammar is one, shared by every <a class="docs-term" href="#docs-item-t-term-format" data-term="T:term/format" title="A format is what a declaration names: a built-in or a MiniCOSM (section 5)">format</a> that keeps quantities.</p>
-<p>A <strong>formula</strong> is a law's arithmetic, written in the grammar below: statements that set quantities, and constraints
-that must hold.</p>
+are checked, not trusted. The grammar is one, shared with every <a class="docs-term" href="#docs-item-t-term-format" data-term="T:term/format" title="A format is what a declaration names: a built-in or a MiniCOSM (section 5)">format</a> that keeps quantities: Solution To Problem
+cites it for its options, quantities and targets.</p>
+<p>A <strong>formula</strong> is a law's arithmetic, written in the grammar below: statements that set quantities, and conditions and
+constraints that must hold.</p>
+<p><strong>What a <code>formula</code> <a class="docs-term" href="#docs-item-t-term-field" data-term="T:term/field" title="a column">field</a> holds.</strong> One of three things, and nothing else:</p>
+<ul>
+<li>a formula that parses whole, by the grammar below;</li>
+<li>the id of the <a class="docs-term" href="#docs-item-t-term-item" data-term="T:term/item" title="a row: a mapping with a string id and a type">item</a> that gives the formula, another law's;</li>
+<li><code>{prose: …}</code>, a reading in words that no check recomputes: a policy with a loop, a table keyed by words, a rule
+the grammar cannot say.</li>
+</ul>
+<p>Anything else is an error, which <code>formula-names</code> reports, saying that a reading in words is written <code>{prose: …}</code>.
+<code>formula-names</code> also counts the prose formulas, in a note: the aim is a number that only goes down.</p>
 <p><strong>The grammar</strong>, in the notation of <a class="ref-xref" href="#docs-sec-5-1">section 5.1</a>:</p>
-<pre><code class="language-text">formula   = statement *( &quot;;&quot; statement )
-statement = &quot;if&quot; expr &quot;:&quot; statement [ &quot;;&quot; &quot;else&quot; ( statement / expr ) ]
+<pre><code class="language-text">formula   = statement *( &quot;;&quot; statement )        ; an empty statement is skipped
+statement = &quot;if&quot; expr &quot;:&quot; statement             ; a following &quot;; else statement&quot; joins it
           / name ( &quot;=&quot; / &quot;+=&quot; / &quot;-=&quot; / &quot;*=&quot; ) expr
-          / expr                                    ; a constraint
+          / expr &quot;=&quot; expr                       ; a constraint: the two sides are equal
+          / expr                                ; a condition that must hold
 expr      = or [ &quot;?&quot; expr &quot;:&quot; expr ]
 or        = and *( &quot;or&quot; and )
 and       = cmp *( &quot;and&quot; cmp )
-cmp       = sum [ ( &quot;&lt;&quot; / &quot;&lt;=&quot; / &quot;&gt;&quot; / &quot;&gt;=&quot; / &quot;==&quot; / &quot;!=&quot; ) sum ]
+cmp       = sum [ ( &quot;&lt;&quot; / &quot;&lt;=&quot; / &quot;&gt;&quot; / &quot;&gt;=&quot; / &quot;==&quot; / &quot;!=&quot; ) sum ]   ; comparisons do not chain
 sum       = term *( ( &quot;+&quot; / &quot;-&quot; ) term )
 term      = unary *( ( &quot;*&quot; / &quot;/&quot; / &quot;%&quot; ) unary )
 unary     = &quot;-&quot; unary / power
-power     = atom [ &quot;^&quot; unary ]
+power     = atom [ &quot;^&quot; unary ]                  ; groups to the right; -x^2 is -(x^2)
 atom      = number / name / name &quot;(&quot; expr *( &quot;,&quot; expr ) &quot;)&quot; / &quot;(&quot; expr &quot;)&quot;
+          / &quot;|&quot; expr &quot;|&quot;                        ; the absolute value; bars do not nest directly
+          / &quot;{&quot; key &quot;:&quot; expr *( &quot;,&quot; key &quot;:&quot; expr ) &quot;}&quot; &quot;[&quot; expr &quot;]&quot;   ; a table and the row it looks up
+key       = [ &quot;-&quot; ] number
 number    = 1*DIGIT [ &quot;.&quot; 1*DIGIT ]
 name      = ( ALPHA / &quot;_&quot; ) *( ALPHA / DIGIT / &quot;_&quot; )
 </code></pre>
-<p>Space between tokens is ignored. <code>if</code>, <code>else</code>, <code>and</code> and <code>or</code> are not names. <code>^</code> binds tighter than a sign before it
-and groups to the right; <code>a ? b : c</code> is <code>b</code> when <code>a</code> holds and <code>c</code> otherwise.</p>
+<p>Space between tokens is ignored. <code>if</code>, <code>else</code>, <code>and</code> and <code>or</code> are words, not names. An <code>else</code> followed by a bare
+value, after an <code>if</code> whose statement is <code>name = …</code>, sets that same name: <code>if heat &gt; threshold: p = (heat - threshold) / 10; else 0</code>. A table is written where it is used, <code>{3: 2, 4: 3, 5: 3}[beats]</code>, and gives the value of the row whose
+key equals what is in the brackets.</p>
 <p><strong>The functions</strong>, a closed list:</p>
 <div class="docs-table">
 <table>
@@ -8448,58 +8462,54 @@ and groups to the right; <code>a ? b : c</code> is <code>b</code> when <code>a</
 </thead>
 <tbody>
 <tr>
-<td><code>min(a, b, …)</code>, <code>max(a, b, …)</code></td>
-<td>the least or the greatest of its arguments</td>
+<td><code>abs(x)</code></td>
+<td>the absolute value, as <code>|x|</code> does</td>
 </tr>
 <tr>
-<td><code>clamp(x, lo, hi)</code></td>
-<td><code>x</code>, held between <code>lo</code> and <code>hi</code></td>
+<td><code>ceiling(x)</code>, <code>floor(x)</code></td>
+<td>the whole number at or above, or at or below, <code>x</code></td>
 </tr>
 <tr>
-<td><code>exp(x)</code>, <code>log2(x)</code>, <code>sqrt(x)</code>, <code>abs(x)</code></td>
+<td><code>clamp(x, low, high)</code></td>
+<td><code>x</code>, held between <code>low</code> and <code>high</code></td>
+</tr>
+<tr>
+<td><code>exp(x)</code>, <code>log2(x)</code>, <code>sqrt(x)</code></td>
 <td>as in arithmetic</td>
 </tr>
 <tr>
-<td><code>floor(x)</code>, <code>ceiling(x)</code></td>
-<td>the whole number at or below, or at or above, <code>x</code></td>
+<td><code>max(a, …)</code>, <code>min(a, …)</code></td>
+<td>the greatest or the least of its values</td>
 </tr>
 <tr>
 <td><code>round(x)</code></td>
-<td>the nearest whole number, a half rounded up</td>
+<td>the nearest whole number, a half rounded up: <code>round(2.5)</code> is 3, <code>round(-2.5)</code> is -2</td>
 </tr>
 <tr>
-<td><code>lookup(item, key)</code></td>
-<td>the value <code>key</code> finds in the <code>values</code> of the structure, the <a class="docs-term" href="#docs-item-t-term-quantity" data-term="T:term/quantity" title="A quantity, in a fabulaw, is a number the continuity keeps, a C:quantity">quantity</a> or the law <code>item</code> names</td>
-</tr>
-<tr>
-<td><code>step(x, [b1, b2, …])</code></td>
-<td>how many of the bounds, given in order, <code>x</code> has reached</td>
-</tr>
-<tr>
-<td><code>chance(p)</code></td>
-<td>a draw that holds with chance <code>p</code></td>
-</tr>
-<tr>
-<td><code>uniform(a, b)</code></td>
-<td>a whole number drawn evenly from <code>a</code> to <code>b</code></td>
-</tr>
-<tr>
-<td><code>sum(list)</code>, <code>product(list)</code>, <code>count(list)</code></td>
-<td>over a list a case gives in <code>given</code></td>
+<td><code>step(x, b1, b2, …)</code></td>
+<td>how many of the bounds, given rising, <code>x</code> has reached</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p><code>lookup</code> and <code>step</code> take arguments the grammar above does not write yet, an <a class="docs-term" href="#docs-item-t-term-item" data-term="T:term/item" title="a row: a mapping with a string id and a type">item</a> and a list; they are the first
-things to reconcile. A <a class="docs-term" href="#docs-item-t-term-fabulaw" data-term="T:term/fabulaw" title="A fabulaw is the fabula of a continuity's laws">fabulaw</a> never runs a generator: a case states each draw it assumes in <code>given</code> (<code>botched: true</code>), and the check
-recomputes the rest.</p>
+<p>A draw is not a function. What chance decides is a <a class="docs-term" href="#docs-item-t-term-quantity" data-term="T:term/quantity" title="A quantity, in a fabulaw, is a number the continuity keeps, a C:quantity">quantity</a>, and a case states the value each draw took in its
+<code>given</code> (<code>botched: true</code>); the check recomputes the rest. A <a class="docs-term" href="#docs-item-t-term-fabulaw" data-term="T:term/fabulaw" title="A fabulaw is the fabula of a continuity's laws">fabulaw</a> never runs a generator.</p>
+<p><strong>Numbers.</strong> A number written without a point is whole, and with a point a decimal. <code>+</code>, <code>-</code>, <code>*</code> and <code>%</code> keep whole
+numbers whole; <code>/</code> always gives a decimal; <code>^</code> keeps a whole number whole when its exponent is whole and not negative.
+<code>floor</code>, <code>ceiling</code>, <code>round</code> and <code>step</code> give whole numbers; <code>exp</code>, <code>sqrt</code> and <code>log2</code> decimals; <code>min</code>, <code>max</code>, <code>clamp</code>
+and <code>abs</code> keep the <a class="docs-term" href="#docs-item-t-term-kind" data-term="T:term/kind" title="a table">kind</a> of their values. <code>==</code> compares values exactly, so <code>3 == 3.0</code> holds. True and false come only
+from comparisons and from the values a case gives; they are not numbers, and a number is not a condition: <code>missed ? 20 : 0</code>, never <code>20 * missed</code>. Dividing by zero, a remainder by zero, a square root of a negative number, <code>log2</code> of
+zero or less, zero to a negative power, a negative number to a fractional power, and a result too large to hold are
+each an error, said in a sentence that names where in the formula it arose.</p>
 <p><strong>Names.</strong> Each <code>C:quantity</code> that a formula uses has <code>symbol</code>, the one name formulas use for it. Every name in a
 formula is a quantity's symbol, a name the same formula sets, or a function. A law's <code>reads</code> and <code>writes</code> are exactly
 the quantities whose symbols its formula reads and sets.</p>
 <p><strong>Events stay outside the formula.</strong> &quot;On a played card&quot; is not a condition over quantities: the law's <code>on</code> names the <a class="docs-term" href="#docs-item-t-term-act" data-term="T:term/act" title="An act, in a fabulaw, is something a party can do, a C:act">act</a>
 or the step on which its formula is applied, and the formula holds arithmetic and nothing else.</p>
-<p><strong>What stays prose.</strong> A policy with a loop is a <a class="docs-term" href="#docs-item-t-term-procedure" data-term="T:term/procedure" title="A procedure, in a fabulaw, is an ordered run of steps, a C:procedure">procedure</a>, not a formula. A law whose arithmetic the grammar cannot
-hold yet writes it <code>formula: {prose: …}</code>, and the check counts such laws: the aim is a number that only goes down.</p>
+<p><strong>Order.</strong> When several laws change one quantity, they are applied in their <a class="docs-term" href="#docs-item-t-term-procedure" data-term="T:term/procedure" title="A procedure, in a fabulaw, is an ordered run of steps, a C:procedure">procedure</a>'s order, the order of its steps.
+Where no procedure orders them, the statements are settled without an order: each runs once, as soon as every name it
+reads has its final value, so the order they are listed in never matters. Two statements that set one name with no
+order between them are an error, and so are statements that each wait on another.</p>
 <p><strong>Units and remainders.</strong> A unit goes to the quantity's <code>unit</code>, and words that are not arithmetic to the law's <code>says</code>.</p>
 <p><strong>The two checks it brings.</strong></p>
 <div class="docs-table">
@@ -8513,17 +8523,17 @@ hold yet writes it <code>formula: {prose: …}</code>, and the check counts such
 <tbody>
 <tr>
 <td><code>formula-names</code></td>
-<td>every formula parses; every name in it is a quantity's symbol, a name the formula sets, or a function; a law's <code>reads</code> and <code>writes</code> are exactly the symbols its formula reads and sets. A <code>{prose: …}</code> formula is counted, in a note</td>
+<td>every <code>formula</code> field is one of the three things above; every name in a formula is a quantity's symbol, a name the formula sets, or a function; a law's <code>reads</code> and <code>writes</code> are exactly the symbols its formula reads and sets. The <code>{prose: …}</code> formulas are counted, in a note</td>
 </tr>
 <tr>
 <td><code>case-recomputed</code></td>
-<td>for every case with a number in <code>expect</code>, the formulas of the laws it <code>bears</code>, run over its <code>given</code> in their procedure's order, give each expected number to the places the case states. A mismatch is an error; an expected value no formula <a class="docs-term" href="#docs-item-t-term-reach" data-term="T:term/reach" title="A reach, in a fabulaw, is a place, a time, a phase">reaches</a> is a note</td>
+<td>for every case with a number in <code>expect</code>, the formulas of the laws it <code>bears</code>, run over its <code>given</code> in the order above, give each expected number to the places the case states. A mismatch is an error; an expected value no formula <a class="docs-term" href="#docs-item-t-term-reach" data-term="T:term/reach" title="A reach, in a fabulaw, is a place, a time, a phase">reaches</a> is a note</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Where a case's laws are applied in order, the order is the order of a procedure's steps. How a case names the
-procedure it runs, and how a step names the laws it applies, is left to the grammar as it is built.</p>
+<p>How a case names the procedure it runs, and how a step names the laws it applies, is not yet fixed: until it is, the
+laws a case bears are settled without an order.</p>
 </section>
 <section class="docs-sec" data-key="S:section/18.5" data-scope="">
 <h3 id="docs-sec-18-5" data-toc="3">18.5 doc: documents (DocOES)</h3>
@@ -10107,9 +10117,11 @@ reading, whole or narrowed to one party by <a class="docs-term" href="#docs-item
 <li><strong>The fabulaw's <a class="docs-term" href="#docs-item-t-term-checks" data-term="T:term/checks" title="the constraints of the database, run over the whole volume">checks</a></strong> (<a class="ref-xref" href="#docs-sec-18-4-8">section 18.4.8</a>). New checks <code>closure-whole</code>, <code>law-ranked</code>, <code>breach-said</code>,
 <code>quantity-moved</code>, <code>act-governed</code> (a note), <code>power-held</code>, <code>discretion-held</code>, <code>procedure-whole</code>, <code>conflict-settled</code>,
 <code>counts</code>, <code>exception-points</code>, <code>case-bears</code>, <code>supplied-said</code> and <code>ruling-said</code>. <code>flavour</code> takes five values.</li>
-<li><strong><a class="docs-term" href="#docs-item-t-term-formula" data-term="T:term/formula" title="A formula is a law's arithmetic, written in the grammar below">Formulas</a></strong> (<a class="ref-xref" href="#docs-sec-18-4-12">section 18.4.12</a>, a new term). A grammar for a law's arithmetic, its functions a closed list, so
-that a worked case can be recomputed by rule; <code>symbol</code> on a <a class="docs-term" href="#docs-item-t-term-quantity" data-term="T:term/quantity" title="A quantity, in a fabulaw, is a number the continuity keeps, a C:quantity">quantity</a>, <code>on</code> on a law, and the checks
-<code>formula-names</code> and <code>case-recomputed</code>. A first cut, to be reconciled with the grammar as it is built.</li>
+<li><strong><a class="docs-term" href="#docs-item-t-term-formula" data-term="T:term/formula" title="A formula is a law's arithmetic, written in the grammar below">Formulas</a></strong> (<a class="ref-xref" href="#docs-sec-18-4-12">section 18.4.12</a>, a new term). A grammar for a law's arithmetic, shared with every <a class="docs-term" href="#docs-item-t-term-format" data-term="T:term/format" title="A format is what a declaration names: a built-in or a MiniCOSM (section 5)">format</a> that keeps
+quantities, with a closed list of functions and rules for numbers, so that a worked case can be recomputed by
+rule. A <code>formula</code> field holds a formula that parses, the id of the <a class="docs-term" href="#docs-item-t-term-item" data-term="T:term/item" title="a row: a mapping with a string id and a type">item</a> that gives it, or <code>{prose: …}</code>. Laws that
+change one <a class="docs-term" href="#docs-item-t-term-quantity" data-term="T:term/quantity" title="A quantity, in a fabulaw, is a number the continuity keeps, a C:quantity">quantity</a> are applied in their <a class="docs-term" href="#docs-item-t-term-procedure" data-term="T:term/procedure" title="A procedure, in a fabulaw, is an ordered run of steps, a C:procedure">procedure</a>'s order, and otherwise settled without one. <code>symbol</code> on a
+quantity, <code>on</code> on a law, and the checks <code>formula-names</code> and <code>case-recomputed</code>.</li>
 <li><strong>The conformance corpus</strong> (<a class="ref-xref" href="#docs-sec-20-3">section 20.3</a>) carries a fabulaw and its rulebook.</li>
 </ol>
 <p><strong>Edition 0.9.3 · 2026-12-13.</strong> A web app is read and an authored service is served on its person's yes, the <a class="docs-term" href="#docs-item-t-term-fabulam" data-term="T:term/fabulam" title="A fabulam is the fabula of a formal proof">fabulam</a> is mended after its first long runs, and Comprise's words follow its hub and wheel.</p>
@@ -10127,7 +10139,7 @@ earlier text specified serving and left it switched off.</li>
 <li><strong>A text not aboard</strong> (<a class="ref-xref" href="#docs-sec-18-4-9">section 18.4.9</a>). A gift written in a text the language library does not keep yet is
 <code>stated</code> as <code>nowhere</code>, its text beginning &quot;not aboard yet: &quot;.</li>
 <li><strong>The <a class="docs-term" href="#docs-item-t-term-pshort" data-term="T:term/pshort" title="A pshort is a fabulam's short">pshort</a> for everyone is shown the student pshort</strong> (<a class="ref-xref" href="#docs-sec-18-4-1">sections 18.4.1</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-10">18.4.10</a>), for its order and its
-emphasis, and its last <a class="docs-term" href="#docs-item-t-term-the-line" data-term="T:term/the-line" title="one sentence of 15 to 25 words that says what the whole says">line</a> says so. It still rests on the fabulam's <a class="docs-term" href="#docs-item-t-term-item" data-term="T:term/item" title="a row: a mapping with a string id and a type">items</a> alone, and every check of a pshort
+emphasis, and its last <a class="docs-term" href="#docs-item-t-term-the-line" data-term="T:term/the-line" title="one sentence of 15 to 25 words that says what the whole says">line</a> says so. It still rests on the fabulam's items alone, and every check of a pshort
 holds as before.</li>
 <li><strong>A <a class="docs-term" href="#docs-item-t-term-part" data-term="T:term/part" title="a top-level division of a volume (Comprise: concern, atom)">part</a> of a larger archive</strong> (<a class="ref-xref" href="#docs-sec-18-4-10">section 18.4.10</a>). A head built from a folder that holds only a part of an archive
 says so by rule, in <code>P:assumption/part-of-an-archive</code>, and a pshort of it cites the item (<code>part-told</code>).</li>
@@ -10311,7 +10323,7 @@ unchanged.</li>
 <li><strong>The taxonomy.</strong> MacroCOSM OES is an OES: the grammar and the core built into it. The core holds five <a class="docs-term" href="#docs-item-t-term-built-in" data-term="T:term/built-in" title="A built-in is a kind of volume the core defines">built-ins</a>,
 <code>cosm/0</code> the product tree, <code>canon/1</code> Canon, <code>fabula/1</code> the fabula, <code>doc/1</code> documents and <code>thym/1</code> Thym's volumes,
 each declared by a manifest that says <code>core: true</code>; a built-in is never a <a class="docs-term" href="#docs-item-t-term-minicosm" data-term="T:term/minicosm" title="a domain's OES with a specification of its own, declared by a manifest">MiniCOSM</a>. There are two MiniCOSMs, Comprise
-OES and Ascribe, each with a specification of its own. What a declaration names is a <strong><a class="docs-term" href="#docs-item-t-term-format" data-term="T:term/format" title="A format is what a declaration names: a built-in or a MiniCOSM (section 5)">format</a></strong>, and the grammar's
+OES and Ascribe, each with a specification of its own. What a declaration names is a <strong>format</strong>, and the grammar's
 nonterminal <code>minicosm</code> is <code>format</code> (<a class="ref-xref" href="#docs-sec-3">sections 3</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-5-1">5.1</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-18-1">18.1</a>).</li>
 <li><strong><a class="ref-xref" href="#docs-sec-18">Section 18</a> is &quot;The core&quot;.</strong> It opens with the core and its registry (18.1, new); the product tree, Canon, the
 fabula and documents keep their numbers (18.2 to 18.5); the dialectic is 18.6 (new); Thym's volumes stay 18.7.
