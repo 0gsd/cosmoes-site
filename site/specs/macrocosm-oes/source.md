@@ -1345,7 +1345,7 @@ that a reader always has them, and that reading their volumes needs no specifica
 |---|---|---|---|---|---|---|
 | `cosm` | `oes: cosm/0`; in the files, `cosm: 0.2` · `0.3`, `opi:` | one whole's product tree, outside any Holotype | a folder of `.cosm` files | the file holding `brand:` | P | 18.2 |
 | `canon` | `oes: canon/1` | Canon, the home file system: a volume or a project, its folders, files and articles, and what has been derived from them | one file | `canon.cosm` | V | 18.3 |
-| `fabula` | `oes: fabula/1`; old spelling `oes: emf/1` | one input decompiled, a text, a poem, a folder of code or a formal proof: everything found in it or derived from it, item by item | one file, beside its input | `<text>.fabulan.cosm`, `<text>.fabulap.cosm`, `<folder>.fabulac.cosm`, `<name>.fabulam.cosm`; an older twin's `<text>.cosm` | I L E K N C R P T X | 18.4 |
+| `fabula` | `oes: fabula/1`; old spelling `oes: emf/1` | one input decompiled, a text, a poem, a folder of code, a formal proof or a continuity's canon: everything found in it or derived from it, item by item | one file, beside its input | `<text>.fabulan.cosm`, `<text>.fabulap.cosm`, `<folder>.fabulac.cosm`, `<name>.fabulam.cosm`, `<name>.fabulaw.cosm`; an older twin's `<text>.cosm` | I L E K N C R P T X | 18.4 |
 | `doc` | `oes: doc/1` | one document: its sections, terms, examples and decisions, joined to the reference | one file per telling, built at runtime | `<doc>.<lang>.doc.cosm` | S T R B | 18.5 |
 | `thym` | `oes: thym/1` | Thym's programs, morphs, contexts, plans, traces and packages, and a run's snapshots of the folders it took | one file, one of seven kinds | `<name>.thym.cosm`, `<name>.morph.cosm` … | P M C R K | 18.7 |
 
@@ -1363,16 +1363,16 @@ Where a program or a trace names the move `tell`, it names `entail` by its earli
 derived from it, enumerated item by item. To compile is to make a short of a fabula, its items said again in an
 order. The plainest thing that can be said of either is an atem. These are three densities of one meaning: the fabula is the material, a
 short is one arrangement of it, and an atem is a reduction, with a hermeneutic shape of its own (section 18.3.5). For
-code and for a proof each density has a form of its own:
+code, for a proof and for law each density has a form of its own:
 
-| Density | Prose and verse | Code | Proof |
-|---|---|---|---|
-| the input | a text: an essay, a story, a poem, a song | a folder of source, or none, when the fabulac is authored | one file of a formal proof's source, read as text |
-| fabula | a `fabulan` (narrative and non-fiction prose) or a `fabulap` (poetry, metered verse, song lyrics) | a `fabulac`: the program's specification, item by item | a `fabulam`: the proof taken apart, each item tied to the source by name and lines |
-| short | a short: an entailment of the fabula in markdown, its items in an order (section 18.4.4) | a `cshort`: source code rebuilt from the fabulac, to be read and never run; or, from an authored fabulac, its entailment, source code meant to run, which may be run only in a sandbox (section 18.4.7) | a `pshort`: a guide to the proof in markdown, written for an expert, a student or everyone, each run of its sentences citing the fabulam's items (section 18.4.10) |
-| atem | the atem: a line, with its focus, push and pull | the atem, as for any fabula; and a `catem`, a text saying everything a user can do with the program, at the depth `line`, `overview` or `manual` | the atem, its line restating one statement of the proof |
+| Density | Prose and verse | Code | Proof | Law |
+|---|---|---|---|---|
+| the input | a text: an essay, a story, a poem, a song | a folder of source, or none, when the fabulac is authored | one file of a formal proof's source, read as text | a continuity's canon: the texts its law is read from |
+| fabula | a `fabulan` (narrative and non-fiction prose) or a `fabulap` (poetry, metered verse, song lyrics) | a `fabulac`: the program's specification, item by item | a `fabulam`: the proof taken apart, each item tied to the source by name and lines | a `fabulaw`: the continuity's laws, each tied to its passage, with a residual law for every party that acts |
+| short | a short: an entailment of the fabula in markdown, its items in an order (section 18.4.4) | a `cshort`: source code rebuilt from the fabulac, to be read and never run; or, from an authored fabulac, its entailment, source code meant to run, which may be run only in a sandbox (section 18.4.7) | a `pshort`: a guide to the proof in markdown, written for an expert, a student or everyone, each run of its sentences citing the fabulam's items (section 18.4.10) | a `rulebook`: the law told by rule for reading, whole or for one party (section 18.4.11) |
+| atem | the atem: a line, with its focus, push and pull | the atem, as for any fabula; and a `catem`, a text saying everything a user can do with the program, at the depth `line`, `overview` or `manual` | the atem, its line restating one statement of the proof | the atem, as for any fabula |
 
-The flavour is a property of the fabula, named in its catalog; one format, `fabula/1`, holds all four (section 18.4).
+The flavour is a property of the fabula, named in its catalog; one format, `fabula/1`, holds all five (section 18.4).
 A running program is outside the model: nothing in the core runs a cshort, imports it or installs it. The one exception
 is the entailment of a fabulac a person authored, which an implementation may run in a sandbox, under the rule of
 section 18.4.7. A proof's source is read as text, and nothing of it is installed, built or run (section 18.4.10).
@@ -1381,7 +1381,7 @@ section 18.4.7. A proof's source is read as text, and nothing of it is installed
 An **entailment** is the step that expands meaning by reducing data, and it is also what that step makes. The whole
 entails what is made from it: an input entails its fabula, a fabula a short, and a short an atem; a codebase or an
 application entails its fabulac, and a fabulac a cshort or a catem; a formal proof entails its fabulam, and a fabulam a
-pshort; a Holotype entails its isotype and its paratype, and a holograph its isograph and its allograph. What is made
+pshort; a continuity's canon entails its fabulaw, and a fabulaw a rulebook; a Holotype entails its isotype and its paratype, and a holograph its isograph and its allograph. What is made
 says nothing its whole does not hold. It says it at a smaller size, or in another order or voice. An entailment made by
 rule, a projection (section 16), holds by construction. An entailment made by a model holds only because the contract's
 checks hold it: `no-invention` (it names nothing its whole lacks), `stance-kept` (it says no claim more strongly than
@@ -1734,8 +1734,8 @@ nodes:
 ### 18.4 fabula: the fabula
 
 <!-- atem: one input decompiled into everything it holds, item by item -->
-**What it enumerates.** One input, a text, a poem, a folder of source code or a formal proof, taken apart into
-everything found in it or derived from it.
+**What it enumerates.** One input, a text, a poem, a folder of source code, a formal proof or a continuity's canon,
+taken apart into everything found in it or derived from it.
 
 <!-- term: fabula -->
 A **fabula** enumerates all the inspiration, meaning, intent, construction, production and assertions that can be found
@@ -1751,19 +1751,20 @@ entails it, and it entails its shorts and its atem:
 
 - **decompiling** an input makes its fabula;
 - **compiling** a fabula makes a short, an entailment of it (section 18.4.4), for code a cshort, source rebuilt
-  from it (section 18.4.7), and for a proof a pshort, a guide to it (section 18.4.10);
+  from it (section 18.4.7), for a proof a pshort, a guide to it (section 18.4.10), and for law a rulebook
+  (section 18.4.11);
 - an **atem** says it most plainly (section 18.3.5), and for code a catem says at depth everything a user can do
   (section 18.4.7).
 
 In a Thym program the two acts are the moves `derive` and `entail` (Thym (https://thym.cosmoes.org/), its section 6; for
 a folder of code and for a proof, its section 20).
 
-**Four flavours.** One format serves four kinds of input. A fabula's flavour says which, in the catalog's `flavour`
+**Five flavours.** One format serves five kinds of input. A fabula's flavour says which, in the catalog's `flavour`
 key, and every module and kind of section 18.4.2 says which flavours may hold it.
 
 <!-- term: flavour -->
-A fabula's **flavour** is the kind of input it is the fabula of, from a closed list of four: `fabulan`, `fabulap`,
-`fabulac` and `fabulam`. A fabula that names no flavour is a fabulan.
+A fabula's **flavour** is the kind of input it is the fabula of, from a closed list of five: `fabulan`, `fabulap`,
+`fabulac`, `fabulam` and `fabulaw`. A fabula that names no flavour is a fabulan.
 
 <!-- term: fabulan -->
 A **fabulan** is the fabula of narrative or non-fiction prose: an essay, a guide, a story, a report, a page of notes.
@@ -1779,6 +1780,10 @@ program not yet written, authored as its specification (section 18.4.7).
 The fourth flavour, the **fabulam**, is the fabula of a formal proof: one file of the proof's source, enumerated as
 the argument it holds. Section 18.4.10 defines it, with the pshort it entails.
 
+The fifth flavour, the **fabulaw**, is the fabula of a continuity's laws: a fictional world, a game, a ruleset or an
+institution, its canon enumerated as the laws that bind its parties. Section 18.4.11 defines it, with the rulebook it
+entails.
+
 **Its declaration.** `oes: fabula/1`. The fabula is one of the built-ins of the core (section 18.1), and its manifest
 ships with every reader. There is no legacy form, and a catalog without the key is refused. The fabula was first
 published under the declaration `oes: emf/1`. That value is an old spelling of `fabula/1`: a reader identifies it as a
@@ -1791,7 +1796,8 @@ it did not write: a file that declares `oes: emf/1` keeps saying so until its te
 to the text's whole name: `close.md` and `close.md.fabulan.cosm`, a poem `rose.txt` and `rose.txt.fabulap.cosm`. A
 folder's fabulac sits beside the folder: `tool/` and `tool.fabulac.cosm`. A proof's fabulam takes a name of its own,
 `<name>.fabulam.cosm`, and sits beside the root folder of the proof's source, never inside it (section 18.4.10). A
-twin's `source:` names its input.
+continuity's fabulaw takes a name of its own too, `<name>.fabulaw.cosm`, beside its canon's folder or file
+(section 18.4.11). A twin's `source:` names its input.
 
 - **A fabula is identified by its declaration, never by its file name.** A twin named as the first edition named it,
   the text's whole name with `.cosm` added (`close.md.cosm`), is read forever.
@@ -1801,7 +1807,7 @@ twin's `source:` names its input.
 - **Two names at once.** If both `close.md.fabulan.cosm` and `close.md.cosm` exist, the one named with its flavour is
   the twin, and the old one is listed as an ordinary file with a note saying so. A text may have one twin per flavour.
 - **A standalone fabula** has no `source:` and is named `<name>.fabulan.cosm`, `<name>.fabulap.cosm`,
-  `<name>.fabulac.cosm` or `<name>.fabulam.cosm`; an old standalone `<name>.cosm` reads. It is read the same way as a
+  `<name>.fabulac.cosm`, `<name>.fabulam.cosm` or `<name>.fabulaw.cosm`; an old standalone `<name>.cosm` reads. It is read the same way as a
   twin.
 - **One file, however large.** A fabulac is one file whatever the size of its folder. A program too large for one
   fabulac is told as several, each one file, under a head fabulac that names them (section 18.4.7). A proof of several
@@ -1813,7 +1819,8 @@ twin's `source:` names its input.
 - **The flavour of a text** is the person's choice when the text is decompiled. An implementation may suggest
   `fabulap` for a text that looks like verse (short lines, stanza breaks, no headings) and `fabulan` otherwise. It
   never offers `fabulam` for a text: a fabulam is made only from a file in a proof language the implementation reads
-  (section 18.4.10).
+  (section 18.4.10). It offers `fabulaw` only for a canon the person names as one, and only where it can build a
+  fabulaw (section 18.4.11).
 
 #### 18.4.1 The catalog
 
@@ -1823,13 +1830,14 @@ The catalog's keys, in this order:
 |---|---|---|
 | `oes` | all | `fabula/1`; `emf/1` is read and never written |
 | `macrocosm` | all | reserved (section 5.6) |
-| `flavour` | all | `fabulan`, `fabulap`, `fabulac` or `fabulam`; absent, `fabulan` |
+| `flavour` | all | `fabulan`, `fabulap`, `fabulac`, `fabulam` or `fabulaw`; absent, `fabulan` |
 | `purpose` | fabulac | `transconception`, when the fabulac is kept so that the program can be entailed into another language (section 18.4.9); absent, the fabulac is kept for its own sake |
 | `written-for` | fabulac | `{assumes}`: a list of *text*, what a reader of the fabulac is taken to know already (section 18.4.9); absent, the manifest's default |
 | `ruled-by` | fabulac | `none`, when nobody could rule the transconception (section 18.4.9); absent otherwise |
 | `id` | all | `fabula/<slug>`, the slug being the input's path in its volume or project, respelled by the Canon rule (section 18.3.3): the twin of `guides/close.md` is `fabula/guides--close-md`, and the fabulac of the folder `tool/` is `fabula/tool`. A twin written as `emf/<slug>` is read as it is |
-| `name` | all | the text's title, or its file name when it has none; a folder's name |
-| `source` | all | the input, in one of the four forms below; absent for a standalone fabula |
+| `name` | all | the text's title, or its file name when it has none; a folder's name; a continuity's name |
+| `continuity` | fabulaw | what the continuity holds and its clock: `{bounds, clock}` (section 18.4.11) |
+| `source` | all | the input, in one of the five forms below; absent for a standalone fabula |
 | `derived` | all | how the fabula was made (below) |
 | `program` | fabulac | what kind of program the fabulac specifies, and how it is started: `{kind, start, serve}` (section 18.4.7); absent, not said |
 | `head` | fabulac, fabulam | for a part, the URI of its head fabulac (section 18.4.7) or its head fabulam (section 18.4.10) |
@@ -1837,14 +1845,15 @@ The catalog's keys, in this order:
 | `atem` | all | the whole input's atem: `{line, focus, push, pull}` (section 18.3.5). Every fabula has one, a fabulac too. A fabulam's also carries `of`, *ref* the `C:statement` its line restates, or, in a part that holds no statement, one of the part's own declaration items |
 | `teaching` | fabulam | the teaching order: the ids of the argument's stages, in the order a teacher would tell them (section 18.4.10) |
 | `audit` | fabulam | the comment table: one row for each comment of the source (section 18.4.10) |
-| `counts` | fabulam | what was read, counted by rule each time a stage lands: ten whole numbers (section 18.4.10); absent from a fabulam an earlier edition built |
+| `closure` | fabulaw | the ids of the residual laws, by rule (section 18.4.11) |
+| `counts` | fabulam, fabulaw | what was read, counted by rule each time a stage lands: in a fabulam ten whole numbers (section 18.4.10), absent from a fabulam an earlier edition built; in a fabulaw nineteen (section 18.4.11) |
 | `shorts` | all | the shorts compiled from the fabula, one entry per compile, appended (section 18.4.4); absent until the first |
 | `catems` | fabulac | the catems compiled from the fabulac, one entry per compile, appended (section 18.4.7); absent until the first |
 | `cases` | fabulac | the file of outside cases kept beside the fabulac, `<folder>.cases.json` (section 18.4.9); absent when there is none |
 | `entailed` | fabulac | for an authored fabulac, what its last entailment wrote, file by file (below); absent until the first |
 | `nodes` | all | the items |
 
-**`source`**, in one of four forms:
+**`source`**, in one of five forms:
 
 | Form | Fields | Example |
 |---|---|---|
@@ -1852,12 +1861,13 @@ The catalog's keys, in this order:
 | a folder (fabulac only) | `path`, the folder relative to the fabula, ending `/`; `kind: folder`; `language`, the folder's leading language: `python`, or for a web app the first of `html`, `javascript` and `css` it holds; `files`, `bytes` and `skipped`, the counts of the files read; `tree`, the tree digest (below); `commit`, the hash of the commit checked out, when the folder is a clean git clone, and absent otherwise; `origin`, the clone's remote address, when known; `licence`, the licence's standard short identifier (`MIT`), else the first line of the licence file, else `{pending: "…"}`; `obtained`, how the folder came to whoever decompiled it, one of `public` (published for anyone to read), `permitted` (given with its holder's leave) or `own` (their own code), absent until said | `{path: days/, kind: folder, language: python, files: 3, bytes: 2988, skipped: 0, tree: c9c7…0900, licence: MIT}` |
 | authored (fabulac only) | `kind: authored`; `language`, the language its entailments are written in (`python` in this edition); `licence`, the terms on which its author offers it, as a folder's `licence` is written; `by`, *refs* `R:maker`, who authored it; `at`, the day it was begun; `brief`, the path of the written brief it was begun from, relative to the fabulac, absent when it was begun from questions alone | `{kind: authored, language: python, licence: MIT, by: [R:maker/author], at: 2026-11-20, brief: tally.brief.md}` |
 | a proof's file (fabulam only) | `path`, the file relative to the fabulam; `kind: text`; `language` (`lean` in this edition); `toolchain`, the Lean version the source names, read from the nearest file of that name at or above the source, else `{pending: "…"}`; `module`, the file's dotted module name; `lines`, `size` and `sha256`, of the file; `imports`, the modules it imports, as written, in order; `commit`, `origin`, `licence` and `obtained`, as a folder's are; `target`, the full names of the final theorems the fabulam tells, and `target-by`, `given` when the person named them and `rule` when the rule of section 18.4.10 found them; `wording`, the path of a public wording of the result, when the person gave one; `read`, how the file was read, and `checking`, what is known about its machine check (section 18.4.10) | `{path: proofs/Primes.lean, kind: text, language: lean, lines: 120, sha256: 9c1e…40d2, licence: MIT, target: ["Primes.infinite"], target-by: rule, read: {by: rules, elaborated: "no", comments: blanked}, checking: {sorry: 0, axioms: 0, native-decide: 0, built-here: "no"}}` |
+| a canon (fabulaw only) | `kind: canon`; `obtained`, as a folder's; `texts`, one entry for each text of the canon as it was read, `{path, sha256, size, origin, read}`: `path` relative to the fabulaw, `origin` where the text came from, `read` how it was read (section 18.4.11) | `{kind: canon, obtained: own, texts: [{path: pairs.txt, sha256: 5b0e…77c1, size: 2210, origin: the rules as printed, read: the whole text}]}` |
 
 A fabulan's or a fabulap's source is always a text. A fabulac's is a folder when the fabulac was decompiled from one,
 and the authored form when a person wrote the fabulac first, with no program behind it: an authored fabulac is its own
 source, and the program is entailed from it (section 18.4.7). An authored fabulac whose parts were later taken back
 from code keeps the authored form; the items taken back say so in their own `stance` and `provenance`. A fabulam's
-source is the one file it was read from. A head fabulam's is the folder its parts' files lie in, in the folder form,
+source is the one file it was read from, and a fabulaw's the canon it was read from. A head fabulam's is the folder its parts' files lie in, in the folder form,
 with `lines`, and with `toolchain`, `target`, `target-by`, `wording`, `read` and `checking` as a proof's file has
 them (section 18.4.10). Its `files` counts every file of the folder that the survey read, each one a `C:file`:
 a licence, a notice and the file that names the Lean version count with the Lean files. Its `lines` is the Lean
@@ -1893,6 +1903,7 @@ appends its runs. The single keys repeat the last entry that derived the fabula,
 | `shorts`, a prose or verse short | `{path, at, by, mode, order}`, and `route` when a model wrote it | `order` is `told` or `weight`; the path is `<text-stem>.short-<YYYY-MM-DD-HHMM>.md` (section 18.4.4) |
 | `shorts`, a cshort | `{path, at, by, mode, order: code, route, language, files}` | `path` is the folder `<name>.cshort-<YYYY-MM-DD-HHMM>/`, with its `/`, taking `-2`, `-3` on a collision; `language` is the cshort's own; `files`, how many files it holds besides `CSHORT.md` (section 18.4.7). In a transconception it also carries `entailed`, `apart` or `beside`, how it was entailed; `target`, *ref* the `N:target` it was entailed for; `layout`, the path of the layout it was entailed with; and, once it has been judged, `evidence` (section 18.4.9) |
 | `shorts`, a layout | `{path, at, by, mode, order: layout, route, language, target}` | the files, parts and names a cshort in another language will have, written before its code; the path is `<name>.layout-<language>-<YYYY-MM-DD-HHMM>.md` (section 18.4.9) |
+| `shorts`, a rulebook | `{path, at, by, mode, entailed, party}` | `mode: rules`; `entailed: apart`; `party`, the `C:party` a rulebook for one party is narrowed to, absent for the whole law; the path is `<name>.rulebook-<YYYY-MM-DD-HHMM>.md`, or `<name>.rulebook-<party>-<YYYY-MM-DD-HHMM>.md`, beside the fabulaw (section 18.4.11) |
 | `shorts`, a pshort | `{path, at, by, mode, route, density, entailed}` | `density` is `expert`, `student` or `everyone`; `entailed` is `apart`, since a pshort is entailed apart from the source; the path is `<name>.pshort-<density>-<YYYY-MM-DD-HHMM>.md`, beside the fabulam, taking `-2`, `-3` on a collision as shorts do (section 18.4.10) |
 | `catems` | `{path, at, by, mode, route, depth}` | `depth` is `line`, `overview` or `manual`; the path is `<name>.catem-<YYYY-MM-DD-HHMM>.md`, taking `-2`, `-3` on a collision as shorts do (section 18.4.7) |
 
@@ -1920,6 +1931,9 @@ modification time. The **tree digest** is computed exactly as follows, so that t
 otherwise; it is `absent` when its file is gone, and the fabulam is kept. A head fabulam is fresh while its folder's
 tree digest equals `source.tree`, as a fabulac is. A stale fabulam is kept and shown with its state, and a build of
 it starts again from its first stage.
+
+**Fresh and stale, for a canon.** A fabulaw is `fresh` while every text's sha256 equals the one its `source.texts`
+records, and `stale` otherwise; it is `absent` when a text is gone, and the fabulaw is kept (section 18.4.11).
 
 **Fresh and stale, for an authored fabulac.** An authored fabulac is its own source, so it is never stale: there is no
 input it could fall behind. What can fall behind is its entailment, the folder entailed from it, and the `entailed` key
@@ -1976,9 +1990,9 @@ core's dialectic module D (section 18.6).
 | E | Entities | meaning | the particular things and people named | `person`, `org`, `place`, `work`, `thing` |
 | K | Concepts | meaning | the ideas and universals the work uses | `concept` |
 | N | Intent | intent | what the work sets out to do, for whom, and what it chose | `aim`, `audience`, `use`, `requirement`, `decision`, `exclusion`, `target` |
-| C | Construction | construction | how the work is built | prose and verse: `part`, `device`, `voice`; verse only: `line`, `metre`, `rhyme`, `form`; code: `file`, `component`, `interface`, `structure`, `behaviour`, `dependency`, `setting`, `reliance`; proof: `statement`, `definition`, `lemma`, `constant`, `step`, with `part`, `file`, `component`, `dependency` and `reliance` |
+| C | Construction | construction | how the work is built | prose and verse: `part`, `device`, `voice`; verse only: `line`, `metre`, `rhyme`, `form`; code: `file`, `component`, `interface`, `structure`, `behaviour`, `dependency`, `setting`, `reliance`; proof: `statement`, `definition`, `lemma`, `constant`, `step`, with `part`, `file`, `component`, `dependency` and `reliance`; law: `rank`, `party`, `reach`, `quantity`, `act`, `procedure`, `law`, with `part` and `structure` |
 | R | Production | production | who made the work, with what, and how it changed | `maker`, `change`, `phase`, `release`, `means`, `licence` |
-| P | Propositions | assertions | what the work claims, how it can be read, what it must do, what it takes to be true, and, for a proof, what it delivers, how it fits a public wording and what it trades | `claim`, `reading`, `case`, `assumption`, `yield`, `fit`, `hinge` |
+| P | Propositions | assertions | what the work claims, how it can be read, what it must do, what it takes to be true; for a proof, what it delivers, how it fits a public wording and what it trades; for law, what the canon leaves unsaid and where it collides | `claim`, `reading`, `case`, `assumption`, `yield`, `fit`, `hinge`, `gap`, `conflict` |
 | T | Transitions | assertions | what happens, in order | `event` |
 | X | Atems | | the tight reductions of passages | `atem` |
 | D | Dialectic | | what was asked about the work, and what was answered (section 18.6) | `question`, `session` |
@@ -1993,7 +2007,7 @@ requirement, a case, a reliance or an event, which carries meaning alone and is 
 inside its volume and by its URI (section 11.3) outside it. The fabula is the whole; a mefa is one of its items. The
 word began as the letters of *meaning enumeration foundation atom*.
 
-**Every kind.** In the table, n is fabulan, p fabulap, c fabulac and m fabulam. A reference field is checked like
+**Every kind.** In the table, n is fabulan, p fabulap, c fabulac, m fabulam and w fabulaw. A reference field is checked like
 every reference (section 9); `roles.*` is the wildcard of section 9.6: a slot holds an item's id when the participant
 is an item of the fabula, and a literal otherwise.
 
@@ -2002,17 +2016,17 @@ is an item of the fabula, and a literal otherwise.
 | `I:influence` | something outside the work that shaped it: a work, a person, a tradition, a tool | n p c | `roles.*` | `stance`, `how` |
 | `I:allusion` | a reference the text makes to another work without saying so | n p | `roles.*` | `stance`, `cue` |
 | `I:occasion` | what the work was made for or prompted by: an event, a request, a need, a date | n p c | `roles.*` | `stance`, `when` |
-| `L:term` | a word the work leans on | n p c m | | `feed`, `sense` |
-| `E:person` `E:org` `E:place` `E:work` `E:thing` | a particular named thing or person | n p c m | | |
-| `K:concept` | an idea or universal the work uses | n p c m | `defined-by` | |
-| `N:aim` | what the work sets out to do | n p c m | `roles.*` | `stance`, `measure` |
-| `N:audience` | whom it is for | n p c | | `stance`, `who`, `needs` |
+| `L:term` | a word the work leans on | n p c m w | | `feed`, `sense` |
+| `E:person` `E:org` `E:place` `E:work` `E:thing` | a particular named thing or person | n p c m w | | |
+| `K:concept` | an idea or universal the work uses | n p c m w | `defined-by` | |
+| `N:aim` | what the work sets out to do | n p c m w | `roles.*` | `stance`, `measure` |
+| `N:audience` | whom it is for | n p c w | | `stance`, `who`, `needs` |
 | `N:use` | one thing a user can do with the program, end to end | c | `for`, `via` | `stance`, `steps`, `gets` |
 | `N:requirement` | what the program must, should or may do or be | c | `met-by`, `checked-by` | `stance`, `force` |
-| `N:decision` | a choice made between options | n p c m | `by`, `changed-in` | `stance`, `chose`, `over`, `because`, `confidence` |
-| `N:exclusion` | what the work deliberately does not do or cover | n p c | | `stance`, `horizon`, `because` |
+| `N:decision` | a choice made between options | n p c m w | `by`, `changed-in` | `stance`, `chose`, `over`, `because`, `confidence` |
+| `N:exclusion` | what the work deliberately does not do or cover | n p c w | | `stance`, `horizon`, `because` |
 | `N:target` | a language the program could be entailed into, weighed (section 18.4.9) | c | | `stance`, `language`, `version`, `weighed`, `provides`, `verdict` |
-| `C:part` | a division of the text; in a fabulam, one stage of the argument | n p m | `of`, `steps` | `stance`, `division`, `number`, `heading`, `stage`, `says`, `plain`, `plain-if`, `job`, `obvious`, `regime`, `confidence` |
+| `C:part` | a division of the text; in a fabulam, one stage of the argument | n p m w | `of`, `steps` | `stance`, `division`, `number`, `heading`, `stage`, `says`, `plain`, `plain-if`, `job`, `obvious`, `regime`, `confidence` |
 | `C:device` | a figure or technique at a place | n p | `where` | `stance`, `figure`, `effect`, `cue`, `senses`, `intended` |
 | `C:voice` | who speaks, to whom, how | n p | `roles.*` | `stance`, `perspective`, `tone` |
 | `C:line` | one line of verse | p | `part`, `metre` | `stance`, `number`, `text`, `stresses`, `syllables`, `rhyme`, `ending` |
@@ -2022,7 +2036,7 @@ is an item of the fabula, and a literal otherwise.
 | `C:file` | one file of the tree; in a fabulam, the proof's file | c m | `component` | `stance`, `path`, `language`, `holds`, `length`, `sha256`, `entry`, `opens`, `limits` |
 | `C:component` | a package, module or group of files with one responsibility; in a head fabulam, one part | c m | `files`, `of`, `exposes`, `uses`, `offers` | `stance`, `does`, `told-in`, `stages`, `counts`, `hinges`, `completeness` |
 | `C:interface` | something another program or a person calls, types, reads or writes | c | `defined-in` | `stance`, `surface`, `signature`, `takes`, `gives`, `raises`, `exported`, `plain`, `stated-in`, `ruling` |
-| `C:structure` | a shape of data: a class of records, a file format's record, a table | c | `defined-in` | `stance`, `shape`, `fields`, `invariants`, `ruling` |
+| `C:structure` | a shape of data: a class of records, a file format's record, a table; in a fabulaw, a thing the continuity holds | c w | `defined-in` | `stance`, `shape`, `fields`, `invariants`, `ruling` |
 | `C:behaviour` | what happens, for which input | c | `of` | `stance`, `when`, `does`, `edges`, `errors`, `intended`, `ruling` |
 | `C:dependency` | something outside the tree that the code needs; in a fabulam, a library the proof imports | c m | `used-by` | `stance`, `package`, `version`, `scope`, `needed-for`, `licence`, `address`, `resolved`, `digest` |
 | `C:setting` | a value a user or an installer can change, or a constant that shapes behaviour | c | `read-by` | `stance`, `key`, `set-in`, `default`, `means`, `ruling` |
@@ -2033,10 +2047,10 @@ is an item of the fabula, and a literal otherwise.
 | `R:release` | a version made public: a tag, an edition, a publication | n p c | `changes` | `stance`, `version`, `at`, `tag`, `venue` |
 | `R:means` | a tool, method or material of production | n p c m | | `stance`, `what`, `used-for`, `version` |
 | `R:licence` | the terms on which the work may be used | n p c m | | `stance`, `identifier`, `file`, `holder`, `year`, `first-line`, `lane` |
-| `P:claim` | what the work claims, and how the text knows it; in a fabulam, what a comment, a public wording or a person says about the proof that the source does not itself bear out | n p c m | `roles.*`, `by` | `stance`, `salience`, `span`, `about`, `checked`, `mismatch`, `short-of`, `false-as-written` |
+| `P:claim` | what the work claims, and how the text knows it; in a fabulam, what a comment, a public wording or a person says about the proof that the source does not itself bear out | n p c m w | `roles.*`, `by` | `stance`, `salience`, `span`, `about`, `checked`, `mismatch`, `short-of`, `false-as-written` |
 | `P:reading` | an interpretation the text supports and does not state; in a fabulam, a key idea: why the proof works | n p m | `of`, `grounds.of` | `stance`, `whose`, `grounds`, `intended`, `span`, `regime`, `confidence` |
-| `P:case` | an example: what is given and what is expected; in a fabulam, a worked example in numbers | c m | `of` | `stance`, `given`, `expect`, `span`, `stands`, `from`, `allowing`, `ruling` |
-| `P:assumption` | what the program takes to be true of its surroundings without checking it (section 18.4.9); in a fabulam, what a final theorem takes as given, and that the file was read as text (section 18.4.10) | c m | `relied-by` | `stance`, `about`, `checked`, `if-false`, `carries` |
+| `P:case` | an example: what is given and what is expected; in a fabulam or a fabulaw, a worked example in numbers | c m w | `of`, `bears` | `stance`, `given`, `expect`, `span`, `stands`, `from`, `allowing`, `ruling` |
+| `P:assumption` | what the program takes to be true of its surroundings without checking it (section 18.4.9); in a fabulam, what a final theorem takes as given, and that the file was read as text (section 18.4.10); in a fabulaw, what the canon takes for granted | c m w | `relied-by` | `stance`, `about`, `checked`, `if-false`, `carries` |
 | `C:statement` | a final theorem of a proof: what the file sets out to prove | m | `uses`, `leans-on`, `relates.to` | `stance`, `lean`, `says`, `quantifiers`, `form`, `slack`, `proof`, `sorry`, `automation`, `scope`, `followed`, `reached`, `depth` |
 | `C:definition` | a declaration of a proof's file that defines something: a definition, a structure, a class, an instance, a notation | m | `uses`, `used-by` | `stance`, `lean`, `says`, `form`, `fields`, `scope`, `reached`, `depth`, `carries`, `private` |
 | `C:lemma` | any other proved declaration of the file: a theorem or a lemma on the way to a final one | m | `uses`, `used-by`, `leans-on` | `stance`, `lean`, `says`, `form`, `role`, `method`, `why`, `slack`, `automation`, `followed`, `scope`, `reached`, `depth`, `carries`, `private`, `proof`, `sorry` |
@@ -2045,12 +2059,21 @@ is an item of the fabula, and a literal otherwise.
 | `P:yield` | what a statement's proof delivers, set against what the statement says | m | `of`, `grounds.of`, `chooses.where` | `stance`, `beyond`, `says`, `as-statement`, `needs`, `bound`, `chooses`, `trivial`, `no-trivial`, `grounds`, `confidence`, `regime` |
 | `P:fit` | how a statement compares with a public wording of the result | m | `of`, `against` | `stance`, `how`, `form-differences`, `differences`, `confidence` |
 | `P:hinge` | a trade the proof makes on one quantity: two or more sides that pull against each other, and where they meet | m | `of`, `where`, `grounds.of` | `stance`, `quantity`, `says`, `plain`, `sides`, `meets`, `grounds`, `regime`, `confidence` |
-| `T:event` | what happens; in code, one step of what happens when the program is used | n p c | `agent`, `patient`, `before`, `after` | `when`, `span` |
-| `X:atem` | the atem of a passage | n p c m | `of` | `line`, `focus`, `push`, `pull`, `span` |
-| `D:question` `D:session` | the dialectic's kinds (section 18.6) | n p c m | as section 18.6 says | as section 18.6 says |
+| `C:rank` | a level of authority; a lower `number` prevails (section 18.4.11) | w | | `stance`, `number`, `breakable`, `says` |
+| `C:party` | who can be bound by a law or can act | w | `is`, `residual` | `stance`, `kind`, `count`, `moved-by` |
+| `C:reach` | where or when a law applies | w | `within` | `stance`, `kind`, `says` |
+| `C:quantity` | a number the continuity keeps | w | | `stance`, `of`, `measure`, `unit`, `range`, `values`, `starts`, `floor`, `ceiling`, `fixed`, `symbol` |
+| `C:act` | something a party can do | w | `by`, `on` | `stance`, `needs`, `does` |
+| `C:procedure` | an ordered run of steps | w | `steps`, `of`, `reach`, `by` | `stance`, `starts`, `ends`, `repeats` |
+| `C:law` | one law of a continuity | w | `rank`, `binds`, `reach`, `of`, `reads`, `writes`, `on`, `unless.law`, `breach.law`, `left-to.who` | `stance`, `force`, `says`, `when`, `formula`, `unless`, `breach`, `enforced-by`, `left-to`, `fixed`, `residual`, `values` |
+| `P:gap` | what the canon leaves unsaid | w | `near`, `falls-to`, `closed-by`, `asked` | `stance`, `state`, `owed-by` |
+| `P:conflict` | two laws, or two passages that state one law, that collide | w | `of`, `asked` | `stance`, `passages`, `says`, `when`, `settled-by`, `wins` |
+| `T:event` | what happens; in code, one step of what happens when the program is used; in a fabulaw, one step of a procedure | n p c w | `agent`, `patient`, `before`, `after`, `of`, `act` | `when`, `span`, `number` |
+| `X:atem` | the atem of a passage | n p c m w | `of` | `line`, `focus`, `push`, `pull`, `span` |
+| `D:question` `D:session` | the dialectic's kinds (section 18.6) | n p c m w | as section 18.6 says | as section 18.6 says |
 
 A kind outside the catalog's flavour is an error (`flavour-kind`, section 18.4.8): a fabulan holds no `C:line`, a
-fabulap no `C:file`, a fabulac no `C:lemma`.
+fabulap no `C:file`, a fabulac no `C:lemma`, a fabulam no `C:law`.
 
 **The common rules.**
 
@@ -2119,6 +2142,18 @@ literal; *integer*, *bool*, *date*; a list in square brackets is closed. A bold 
 | `P:claim`, in a fabulam | `about`, *ref* the item the claim is about, or a few words when no item holds it; `checked` [`yes` `partial` `contradicted` `not-checkable`]; `by`, the item or items whose statements bear it out; `short-of` *text*; `mismatch` [`formula` `hypothesis` `name` `numbering` `inference`]; `false-as-written` [`yes` `no` `perhaps`] (section 18.4.10) |
 | `P:reading`, in a fabulam | `whose: {by: model}`; `of`, the statement or the stage it reads; `grounds`, a list of `{of, lines}`; `regime` |
 | `P:case`, in a fabulam | `from: worked`; `of` *ref* (a `C:statement` or a `P:yield`); `given` and `expect` *text*, in words and numbers; `stands: inside` |
+| `C:rank` | **`number`** *integer*, unique among the ranks, a lower number prevailing; `breakable` *bool*, whether a party can act against the rank's laws at all; `says` *text* |
+| `C:party` | **`kind`** [`person` `machine` `body` `role`]; `count`, how many there are, *integer* or *text*; `is` *refs* `C:party`, the parties it also is; `moved-by` *text*, what decides its acts; `residual` *ref* `C:law`, its residual law (section 18.4.11) |
+| `C:reach` | **`kind`** [`place` `time` `phase` `state` `company`]; `within` *ref* `C:reach`, the reach it lies within; `says` *text* |
+| `C:quantity` | `of` *ref*, the party, thing or reach whose number it is; `measure` *text*, what kind of number it is (`count`, `amount`, `rate`); `unit` *text*; `range` `{min, max}`; `values`, a table, a list of rows; `starts`, its value when the continuity starts; `floor` and `ceiling`, `{at, then}`, the bound and what happens there; `fixed` *bool*; `symbol` *text*, the one name formulas use for it (section 18.4.12) |
+| `C:act` | **`by`** *refs* `C:party`, who can do it; `on` *refs*, what it is done to; `needs` *text* or a list of *text*, what must hold first; **`does`** *text* |
+| `C:procedure` | **`steps`** *refs* `T:event`, in order; `of` *ref* `C:procedure`, the procedure it is a part of; `starts`, `ends` *text*; `repeats` *text*; `reach` *refs* `C:reach`; `by` *refs* `C:party` |
+| `C:law` | **`force`** [`must` `must-not` `should` `should-not` `may` `can` `cannot` `counts-as` `holds`]; **`rank`** *ref* `C:rank`; **`says`** *text*; and the fields of section 18.4.11: `binds`, `reach`, `of`, `when`, `reads`, `writes`, `formula`, `on`, `unless`, `breach`, `enforced-by`, `left-to`, `fixed`, `residual`, `values` |
+| `P:gap` | **`state`** [`open` `supplied` `ruled`]; **`falls-to`** *ref* `C:law`, the residual law that holds meanwhile; `near` *refs* `C:law`; `closed-by` *refs* `C:law`; `owed-by` *text*; `asked` *ref* `D:question` |
+| `P:conflict` | **`of`** *refs* `C:law`, the two laws, or the one law two passages state; `passages`, a list of locators in the canon; `says` *text*; `when` *text*; **`settled-by`** [`rank` `exception` `later` `narrower` `ruling` `nothing`]; `wins`, the law that prevails, or a reading in words; `asked` *ref* `D:question` |
+| `C:structure`, in a fabulaw | a thing the continuity holds; its table in `values`, a list of rows, and its rows' fields in `fields` |
+| `T:event`, in a fabulaw | a step of a procedure: `of` *ref* `C:procedure`; `number` *integer*, its place from 1; `agent`, the party that takes it; `act` *ref* `C:act`, the act it is |
+| `P:case`, in a fabulaw | `from: worked`; `stands: inside`; `of` *refs* `C:law`; `given` and `expect`, mappings of names to values; `bears` *refs* `C:law`, the laws it exercises |
 
 **The plain kinds.** `C:interface.plain` and a structure's `kind` say what a value is without the language's own
 types, from a closed list: `text`, `whole number`, `number`, `yes-or-no`, `moment`, `list`, `map`, `record`, `path`,
@@ -2350,6 +2385,9 @@ fresh), not a byte of the rest.
 **A fabulac entails a cshort.** A fabulac's short is a cshort, source code rebuilt from the fabulac (section 18.4.7). It
 is recorded in the same `shorts:` list, with `order: code`, but it is a folder of source and not prose:
 the acronym SHORT names the entailment in prose and verse, and a cshort keeps only the word.
+
+**A fabulaw entails a rulebook.** A fabulaw's short is its rulebook, the law told by rule for reading, whole or for
+one party (section 18.4.11). It is recorded in the same `shorts:` list, `entailed: apart`; no model writes it.
 
 **Where the words come from.** *Fabula* and *syuzhet* are the Russian Formalists' pair: the story as it happened, and
 the story as it is told. Their work on how a telling makes the familiar strange began with Viktor Shklovsky's *Art as
@@ -3653,7 +3691,7 @@ them passing with no error; its old name, `emf-checks`, is read wherever a manif
 | `closed-list` | error | every closed list: `stance`, `salience`, `feed.origin`, the nine relations, and the closed lists of section 18.4.2 and of the dialectic |
 | `pending-shape` | warning | as section 12.2 |
 | `catalog-key` | error, or a note | as section 12.2; the id may keep the old form `emf/<slug>` |
-| `flavour` | error | the catalog's `flavour` is `fabulan`, `fabulap`, `fabulac` or `fabulam`, or absent |
+| `flavour` | error | the catalog's `flavour` is `fabulan`, `fabulap`, `fabulac`, `fabulam` or `fabulaw`, or absent |
 | `flavour-kind` | error | every item's kind belongs to the catalog's flavour: "C:line/1: a line belongs to fabulap, not to a fabulan" |
 | `code-span` | error | in a fabulac or a fabulam, every `span` is `{file, lines}`; its `file` is the path of a `C:file` of the fabulac; its `lines` are `n` or `n-m`, with n no greater than m, within the file's `length.lines` |
 | `licence-recorded` | error; a warning while pending | a fabulac or a fabulam records `source.licence`, a value or a question, and holds an `R:licence` item |
@@ -3688,9 +3726,25 @@ class, while each field of a class the head states has the head's type and plain
 | `no-judgement` | warning | no difference a `P:fit` lists holds a word of judgement: "trivial", "easy", "intended", "obvious", "famous" |
 | `plain-words` | warning | a stage's `plain`, a stage's `job` and a hinge's `plain` hold no symbol and no one-letter name |
 | `spine-rule-differs` | warning | a candidate of the rule (section 18.4.10) was judged `bookkeeping`, or a lemma with `carries: 0` at depth 3 or more was judged `spine`; a question is raised about each |
+| `closure-whole` | error | in a fabulaw, every party that appears in an act's `by` names a `residual` law, and that law has `residual: true` and binds the party |
+| `law-ranked` | error | every law has a rank that is a `C:rank` of the fabulaw, a `force` of the nine and a `says`; no two ranks share a `number` |
+| `breach-said` | error | a duty (`must` or `must-not`) of a breakable rank has `breach`: what follows, `none`, or `{pending: "…"}` |
+| `quantity-moved` | error | every quantity has `starts`; a quantity that is not `fixed` is written by some law; a `floor` or a `ceiling` says what happens `then`. A quantity no law reads or writes is a note |
+| `act-governed` | note | an act no law names in `of` falls to its parties' residual laws |
+| `power-held` | error | a law of force `can` names its holder, in `binds`, and what it can change, in `of` |
+| `discretion-held` | error | a `left-to` names `who` |
+| `procedure-whole` | error | a procedure's steps are numbered from 1 with no gap, each step is a step `of` that procedure and has an `agent`; the procedure has `starts` and `ends` |
+| `conflict-settled` | error | a conflict names a law and has two sides, two laws or two passages of one law; settled by `nothing`, it names the question that asks; settled otherwise, it says what prevails in `wins` |
+| `counts` | error | the catalog's `counts` and `closure` agree with the items, recounted by rule |
+| `exception-points` | error | every `unless` has `when` and `then`; the law it names is not of a lower rank than the law it excepts |
+| `case-bears` | error | every case has `given`, `expect` and at least one law in `bears` |
+| `supplied-said` | error | every supplied law is named by a gap's `closed-by` and names that gap in its sources; a gap is `open` exactly when nothing closes it |
+| `ruling-said` | error | an item given by ruling names, in its sources, a sitting that is an item, and is not `assumed`; a `ruled` gap is closed by a law given by ruling, and a `supplied` gap by a supplied law; a conflict settled by `ruling` names such a law in `wins`; an answered question names its sitting and what its answer was written into |
+| `formula-names`, `case-recomputed` | error | as section 18.4.12 says |
 
 A fabulac whose `purpose` is `transconception` runs the checks of section 18.4.9 as well. The rows from
-`declared-once` on are a fabulam's, and hold over the fabulam alone. A fabulam is built in stages, and a host runs
+`declared-once` to `spine-rule-differs` are a fabulam's, and hold over the fabulam alone; the rows from
+`closure-whole` on are a fabulaw's, and hold over the fabulaw alone. A fabulam is built in stages, and a host runs
 these checks each time a stage lands: a landing that fails one is refused, and nothing is written. Thym's
 `fabula-checks`, which every stage's contract keeps, holds the generic checks (Thym, its section 20.13). So an
 outline passes them, and is a valid fabulam. A check that asks for what a later stage
@@ -4550,6 +4604,390 @@ A worked case: take k as 3 and n as 2. Then b is 3 times 2 factorial, which is 6
 
 *a pshort of primes-congruent-one.fabulam.cosm, at everyone, entailed apart on 2026-11-22 by blind-entailer; shown the student pshort for order and emphasis*
 ```
+
+#### 18.4.11 Law: the fabulaw and the rulebook
+
+**The model for law.** A fabulaw is the law of one continuity, enumerated: every law that can come to bear on a party
+in it, with its force, its rank, the parties it binds, where and when it applies, what it reads and writes, its
+exceptions, what follows a breach, and the passage it was read from. Its promise is closure: every party that can act
+names one residual law, so that the question "what bears on this party, here, now?" always has a whole answer, found by
+rule. What the canon leaves unsaid is a gap, and where it contradicts itself is a conflict. Both are items, so a
+fabulaw says where its canon is silent instead of filling the silence quietly. A **rulebook** is the law told again by
+rule, for reading top to bottom, whole or for one party. No model writes it.
+
+<!-- term: fabulaw -->
+A **fabulaw** is the fabula of a continuity's laws: its canon taken apart into the laws that bind its parties, each tied
+to the passage it was read from, with a residual law for every party that can act.
+
+<!-- term: continuity -->
+A **continuity** is the bounded world a fabulaw is the law of: a fictional setting, a game, a ruleset, an institution,
+or a real body of rules. Its catalog says in one sentence what is inside it.
+
+<!-- term: canon -->
+A continuity's **canon** is the texts its law is read from, each named in the fabulaw's `source` as it was read. The
+word here names a continuity's texts; Canon, the home file system, is another thing (section 18.3).
+
+<!-- term: rulebook -->
+A **rulebook** is a fabulaw's short: the law in markdown, for reading top to bottom, whole or narrowed to one party,
+compiled by rule from the fabulaw alone.
+
+The word joins *fabula* and *law*. A fabulaw is not a statute book with legal force and gives no legal advice. A real
+institution's rules can be told as one, with the same honesty about gaps.
+
+A fabulaw is one file, `<name>.fabulaw.cosm`, and its id is `fabula/<name>`. It sits beside its canon's folder or file,
+never inside it. The name is the person's choice; where they give none, a builder makes it from the folder's or the
+file's name, respelled as a slug (section 18.3.3).
+
+**Its source** is the canon, in the fifth form of section 18.4.1: `kind: canon`; `obtained`, as a folder's; and
+`texts`, one entry for each text as it was read, `{path, sha256, size, origin, read}`. `path` is relative to the
+fabulaw; `origin` is where the text came from, an address or plain words; `read` says how it was read. A `.docx` file
+or a web page is first rendered to text, one paragraph a line, and the rendition is what the texts name and what spans
+cite. A fabulaw is `fresh` while every text's sha256 equals the one recorded, and `stale` otherwise; it is `absent`
+when a text is gone, and the fabulaw is kept. A stale fabulaw is kept and shown with its state.
+
+**Its catalog** carries two keys of its own and its own `counts`:
+
+| Key | Holds |
+|---|---|
+| `continuity` | `{bounds, clock}`: `bounds`, one sentence saying what is inside the continuity; `clock`, `{unit, says}`, the continuity's own unit of time and what one unit is, when it has one |
+| `closure` | the ids of the residual laws, by rule |
+| `counts` | nineteen whole numbers, by rule: `ranks`, `parties`, `reaches`, `things`, `quantities`, `acts`, `procedures`, `steps`, `laws`, `residual`, `supplied`, `ruled`, `cases`, `gaps`, `open-gaps`, `conflicts`, `open-conflicts`, `questions`, `open-questions` |
+
+`things` counts the `C:structure` items and `steps` the `T:event` items. `supplied` counts the laws whose stance is
+`assumed`, and `ruled` the laws given by ruling (below). `open-gaps` counts the gaps whose `state` is `open`,
+`open-conflicts` the conflicts settled by `nothing`, and `open-questions` the questions not yet answered.
+
+**What a fabulaw holds, facet by facet.**
+
+| Facet | In a fabulaw |
+|---|---|
+| inspiration | none of its kinds, in this edition |
+| meaning | the continuity's own words (`L:term`); the works and bodies the canon names (E); the ideas a reader must know (`K:concept`) |
+| intent | what the continuity is for and for whom, as its canon says it (`N:aim`, `N:audience`); a choice its canon records (`N:decision`); what it leaves out on purpose (`N:exclusion`) |
+| construction | the canon's divisions (`C:part`); its levels of authority (`C:rank`); who can be bound or act (`C:party`); where and when a law applies (`C:reach`); the things it holds, cards, items, records, with their tables in `values` (`C:structure`); the numbers it keeps (`C:quantity`); what a party can do (`C:act`); its ordered runs of steps (`C:procedure`), each step a `T:event`; and its laws (`C:law`) |
+| production | none of its kinds, in this edition |
+| assertions | what the canon leaves unsaid (`P:gap`); where two laws, or two passages that state one law, collide (`P:conflict`); a worked example with numbers (`P:case`); what the canon takes for granted (`P:assumption`); a claim the canon makes that no law holds (`P:claim`) |
+
+What the build could not settle, and what the owner of the continuity is asked, is a `D:question` (section 18.6).
+
+**The nine kinds.** Seven are in module C and two in P. Their fields are in the tables of section 18.4.2; what each
+holds is this:
+
+<!-- term: law -->
+A **law**, in a fabulaw, is one rule of the continuity, a `C:law`: what it says, with what force, at what rank, whom it
+binds, where it applies, and what follows a breach.
+
+<!-- term: rank -->
+A **rank**, in a fabulaw, is a level of authority, a `C:rank`: a law of a rank with a lower `number` prevails over a law
+of a higher one.
+
+<!-- term: party -->
+A **party**, in a fabulaw, is whoever can be bound by a law or can act, a `C:party`: a person, a machine, a body or a
+role.
+
+<!-- term: reach -->
+A **reach**, in a fabulaw, is a place, a time, a phase, a state or a company in which a law applies, a `C:reach`; a
+reach may lie within another.
+
+<!-- term: quantity -->
+A **quantity**, in a fabulaw, is a number the continuity keeps, a `C:quantity`, with where it starts, its range, and
+what happens at its floor or its ceiling.
+
+<!-- term: act -->
+An **act**, in a fabulaw, is something a party can do, a `C:act`: by whom, on what, and what it needs.
+
+<!-- term: procedure -->
+A **procedure**, in a fabulaw, is an ordered run of steps, a `C:procedure`, each step a `T:event` with its number and
+its agent.
+
+<!-- term: gap -->
+A **gap** is what the canon leaves unsaid, a `P:gap`: a field the canon should fill and does not, or an act, a quantity
+or a situation no law governs.
+
+<!-- term: conflict -->
+A **conflict** is a collision, a `P:conflict`: two laws that cannot both hold in some situation, or two passages of the
+canon that state one law differently.
+
+**A law.** An example, from a small invented card game of two players:
+
+```yaml
+- id: C:law/follow-suit
+  type: law
+  name: Follow suit
+  summary: A player who holds a card of the suit led must play one.
+  stance: observed
+  force: must
+  rank: C:rank/rules
+  says: A player who holds a card of the suit led must play one.
+  binds: [C:party/player]
+  reach: [C:reach/a-trick]
+  of: [C:act/play]
+  breach: {then: the trick is replayed and the player who broke the law scores nothing for it, law: C:law/revoke}
+  unless:
+  - when: the player holds no card of the suit led
+    then: the player may play any card
+    law: C:law/play-any-card
+  enforced-by: [C:party/table]
+  span: {lines: '12'}
+  provenance: {mode: derived, sources: ['pairs.txt#L12'], confidence: 0.9, state: known}
+```
+
+| Field | Holds |
+|---|---|
+| `force` | one of the nine below |
+| `rank` | its `C:rank` |
+| `says` | the law in one or two sentences, in the canon's words where they serve |
+| `binds` | the parties it binds; absent, it binds nobody in particular and states how the world is |
+| `reach` | the reaches in which it applies; absent, everywhere and always |
+| `of` | the acts, things, quantities or procedures it is about |
+| `when` | a condition in words, when no reach holds it |
+| `reads`, `writes` | the quantities it reads and the quantities it writes |
+| `formula` | its arithmetic, in the formula grammar (section 18.4.12); or `{prose: …}`, arithmetic the grammar does not hold yet; or the id of the law that gives it |
+| `on` | the act, or the step of a procedure, on which its formula is applied (section 18.4.12) |
+| `unless` | its exceptions, a list of `{when, then, law}`: when the exception holds, what holds instead, and the law that makes the exception, where one does |
+| `breach` | for a duty, what follows a breach: `{then, law}`, what follows and the law that says so; or `none`; or `{pending: "…"}` |
+| `enforced-by` | the parties that enforce it, or `itself` when nothing but the world it describes enforces it |
+| `left-to` | where the law hands a choice to someone, `{who, how}` |
+| `fixed` | `true` when nothing inside the continuity can change it |
+| `residual` | `true` on a residual law |
+| `values` | a table the law gives, a list of rows (section 18.4.12 reads it) |
+
+<!-- term: force -->
+A law's **force** is what kind of law it is, from a closed list of nine:
+
+| Force | Is | Example |
+|---|---|---|
+| `must`, `must-not` | a duty | follow suit; do not look at another player's cards |
+| `should`, `should-not` | manners: nothing follows a breach but its natural cost | play at a pace the table enjoys |
+| `may` | a liberty | a player may pass |
+| `can` | a power to change something | the dealer can call a new deal |
+| `cannot` | the absence of a power | no player can take back a card once played |
+| `counts-as` | a definition | a card played face down counts as a pass |
+| `holds` | how the world is, and the force of every equation | a pair scores two points |
+
+A force is the law's alone. An `N:requirement`'s `force` keeps its three words (section 18.4.2).
+
+<!-- term: breach -->
+A **breach** is a party's acting against a duty. A duty of a breakable rank says what follows a breach, in `breach`, or
+says `none`, or asks.
+
+`breakable` belongs to the rank, and one rank may hold both kinds of law: a rank whose laws a party can act against is
+breakable, and its laws that cannot be acted against say so by their force, `holds` or `cannot`.
+
+**Stance, in a fabulaw.** The fabula's six stances (section 18.4.3), read for law:
+
+| A stance, in a fabulaw | Means |
+|---|---|
+| `observed` | the canon says it, at the lines of the item's span |
+| `deduced` | it follows from the canon, and no one passage says it |
+| `axiom` | given: the canon's ground, or the owner's ruling (below) |
+| `opinion` | the canon's advice |
+| `hearsay` | reported in the canon and not shown |
+| `assumed` | supplied: a default made where the canon is silent (below), and nothing else |
+
+**Spans.** In a fabulaw of one text a span is `{lines}`; in a fabulaw of several, `{file, lines}`, `file` the `path` of
+one of `source.texts`. Provenance sources are locators in the same texts, `'pairs.txt#L12'`.
+
+**Closure.**
+
+<!-- term: closure -->
+A fabulaw's **closure** is its promise that every party that acts names a residual law, so that nothing that can happen
+in the continuity is left with no law that speaks to it.
+
+<!-- term: residual law -->
+A **residual law** is the law that holds for a party when no other law speaks: a `C:law` with `residual: true` that
+binds the party, named in the party's `residual`.
+
+A party that appears in any act's `by` names its residual law, and the catalog's `closure` lists them all. A residual
+law is short, and as often deduced as stated: in a card game "on a turn, a player either plays a card or passes" for
+the player whose turn it is, and "where no written rule speaks, the players may do what they agree" for everyone else.
+Closure is what lets a world run: no state can be reached in which nothing says what happens.
+
+**Bearing**, by rule.
+
+<!-- term: bearing -->
+The **bearing** on a party, in some reaches, is every law that can come to bear on it there, found by rule.
+
+`bearing(party, reaches)` is:
+
+1. every law whose `binds` names the party, or a party it `is` (a dealer is a player, and the laws that bind every
+   player bind the dealer);
+2. every law with no `binds`;
+3. narrowed, when reaches are given, to the laws with no `reach` or with a reach that holds, where a reach holds when
+   it is given or when a given reach lies `within` it, at any depth;
+4. ordered by rank, then in the order of the file; with each law, its `unless`, its `breach`, the conflicts that name
+   it, the gaps `near` it and the cases that exercise it;
+5. and the party's residual law, last.
+
+A caller may narrow further by state, a quantity near a threshold or a suit pending. That is the caller's matter; a
+fabulaw's part ends at reaches.
+
+**Gaps.** A gap is found in two ways: a field the canon should fill is `{pending: "…"}`, or the derive notices that an
+act, a quantity or a situation has no law. Each gap names the laws `near` it and the residual law it `falls-to`
+meanwhile. Its `summary` says what is missing. A gap has three states:
+
+| `state` | Means |
+|---|---|
+| `open` | nothing closes it; the residual law it falls to holds |
+| `supplied` | `closed-by` names one or more supplied laws |
+| `ruled` | the person has ruled; at least one law in `closed-by` was given by ruling |
+
+A gap is `open` exactly when its `closed-by` is empty. `owed-by` says, in words, who is to write what is missing, when a
+ruling names someone, and `asked` names the question that asks about it.
+
+<!-- term: supplied law -->
+A **supplied law** is a default made where the canon is silent: a `C:law` written `stance: assumed`, with
+`provenance: {confidence: 0.4, state: pending}`, whose `provenance.sources` names the gap it closes.
+
+The source of a supplied law is the silence it fills, and the gap's own sources are the lines around the silence: so
+every item still has its sources. Supplying is never the default. A derive supplies laws only when the person asks for
+a continuity that can run (`supply: defaults`), and a rulebook prints **SUPPLIED** on every such law.
+
+**Rulings.** The owner of a continuity rules: a question is answered in a sitting, and the answer becomes a law that
+stands as the canon does. The dialectic's module D holds it with no new field (section 18.6):
+
+| Item | After the ruling |
+|---|---|
+| the `D:question` | `state: answered`; its answer `{at, by, says, value, confidence, session}`, `says` the owner's own words; `settled.wrote` lists what the answer was written into |
+| the `D:session` | one for the sitting: `at`, `with`, `through`, the questions asked and answered |
+| the law | `stance: axiom`, `provenance: {mode: dialectic, sources: [D:session/…, P:gap/…], confidence: 1}`. A supplied law ruled in keeps its text; a ruling that says something new makes a new law |
+| the gap | `state: ruled`; `closed-by` names the law |
+| a conflict | `settled-by: ruling`; `wins` names the law given by ruling |
+
+A law is **given by ruling** when its `provenance.mode` is `dialectic`. A rulebook prints **RULED** on such a law and
+lists the sitting's answers in a table. A ruling can open a gap of its own, and that gap is found, supplied or asked as
+any other: after a sitting is settled, closure is found again.
+
+**Conflicts.** A conflict has two sides: two laws that collide in some situation, `of` holding both, or two passages of
+the canon that state one law differently, `of` holding the one law and `passages` the places, as locators. `when` says
+in words the situation in which they collide, and `says` what the collision is. It is settled, in `settled-by`, by
+`rank`, by a named `exception`, by the `later` text, by the `narrower` text or by a `ruling`; or it is `nothing`, and
+then `asked` names the question that asks. A settled conflict says what prevails in `wins`: a law's id, or a reading in
+words.
+
+**Cases.** A `P:case` in a fabulaw is a worked example with numbers: `from: worked`, `stands: inside`, `of` the laws it
+is a case of, `given` and `expect` as mappings of names to values, and `bears`, the laws it exercises. A build of the
+continuity is tested against them. A case that leans on an open gap should name the gap, so that a ruling on it shows
+which cases to read again; where a case names it is left to a later edition.
+
+**The reused kinds, in a fabulaw.** `L:term` holds the continuity's own words, grounded in FEED as every term is;
+`C:part` a division of the canon; `C:structure` a thing the continuity holds (an item, a card, a suit, a record), its
+table in `values` and its rows' fields in `fields`; `T:event` a step of a procedure, with `of` its procedure,
+`number` its place from 1, `agent` the party that takes it, `act` the act it is, and `when`, `before` and `after`;
+`P:case` as above; `P:assumption` what the canon takes for granted; `N:decision` a choice the canon records.
+
+**The rulebook.** Told by rule, a fabulaw gives its rulebook, in this order: the continuity and its counts; the ranks;
+the parties and their residual laws; the laws, rank by rank, each with its exceptions, its breach and its source; the
+quantities; the procedures, step by step; the acts; the things; the gaps, by state; the conflicts; the cases; the open
+questions; the rulings, with the sitting's answers; and the terms. A rulebook for one party is the same, narrowed by
+bearing: what a player, a judge or a newcomer needs. Every rulebook opens with the line [a plecholder for the owner: a
+rulebook is a reading of a canon and not legal advice, about 90 characters], and every law it prints carries its id,
+so that a reader can find it in the fabulaw.
+
+A rulebook is written beside the fabulaw as `<name>.rulebook-<YYYY-MM-DD-HHMM>.md`, and a rulebook for one party as
+`<name>.rulebook-<party>-<YYYY-MM-DD-HHMM>.md`, `<party>` the party's slug, taking `-2`, `-3` on a collision as shorts
+do. Each is recorded in the catalog's `shorts` as `{path, at, by, mode, entailed, party}`: `mode: rules`, `by: rules`,
+`entailed: apart`, and `party`, the `C:party` a rulebook for one party is narrowed to. A rulebook told as prose for a
+named audience, by a model, every sentence citing the law ids it rests on as a pshort cites its fabulam, is reserved
+for a later edition.
+
+**How one is made.** A fabulaw is authored, or decompiled from a canon.
+
+- **Authored.** A person lays out the ranks and the parties, then writes the laws: first one residual law for each
+  party, since those are the laws people forget.
+- **Decompiled, in stages**, as a fabulam is. Each stage lands on its own, and a build can be taken up again after
+  any stage.
+
+| Stage | Reads | Writes | By |
+|---|---|---|---|
+| 1 survey | the texts | `source.texts`, and a `C:part` for each division with its lines | rule |
+| 2 cast | each part | terms, entities, parties, reaches, things, quantities | a model, one part at a time |
+| 3 laws | each part, with the cast | acts, procedures and their steps, laws with their spans | a model, one part at a time |
+| 4 rank | all the laws | the ranks; each law's rank; the `unless` links | a model, once; then the checks |
+| 5 closure | the parties and the acts | residual laws; gaps from every `{pending: "…"}` and every act no law governs | rule finds them, a model words them |
+| 6 collide | laws that share an `of`, a `reads` or a `writes` | conflicts | rule proposes pairs, a model judges each |
+| 7 supply | the open gaps | supplied laws, only when the person asks for `supply: defaults` | a model, one gap at a time |
+| 8 cases | the laws with formulas | worked cases | a model proposes `given`; the numbers are computed by rule (section 18.4.12) |
+| 9 ask | the gaps and the conflicts | questions | rule |
+| 10 settle | a sitting's answers | laws given by ruling, the gaps' states, the conflicts' `wins`, the session | rule (section 18.6); a model only to word a law an answer makes new |
+
+The moves that run the stages are Thym's (https://thym.cosmoes.org/). A fabulaw is made only when a person asks for
+one, from texts already on their disk, as every fabula is (section 18.4.3).
+
+#### 18.4.12 Formulas
+
+*This section is a first cut, to be reconciled with the grammar as it is built.*
+
+A law's `formula` is arithmetic a rule can run, so that the checks can recompute every worked case: a case's numbers
+are checked, not trusted. The grammar is one, shared by every format that keeps quantities.
+
+<!-- term: formula -->
+A **formula** is a law's arithmetic, written in the grammar below: statements that set quantities, and constraints
+that must hold.
+
+**The grammar**, in the notation of section 5.1:
+
+```text
+formula   = statement *( ";" statement )
+statement = "if" expr ":" statement [ ";" "else" ( statement / expr ) ]
+          / name ( "=" / "+=" / "-=" / "*=" ) expr
+          / expr                                    ; a constraint
+expr      = or [ "?" expr ":" expr ]
+or        = and *( "or" and )
+and       = cmp *( "and" cmp )
+cmp       = sum [ ( "<" / "<=" / ">" / ">=" / "==" / "!=" ) sum ]
+sum       = term *( ( "+" / "-" ) term )
+term      = unary *( ( "*" / "/" / "%" ) unary )
+unary     = "-" unary / power
+power     = atom [ "^" unary ]
+atom      = number / name / name "(" expr *( "," expr ) ")" / "(" expr ")"
+number    = 1*DIGIT [ "." 1*DIGIT ]
+name      = ( ALPHA / "_" ) *( ALPHA / DIGIT / "_" )
+```
+
+Space between tokens is ignored. `if`, `else`, `and` and `or` are not names. `^` binds tighter than a sign before it
+and groups to the right; `a ? b : c` is `b` when `a` holds and `c` otherwise.
+
+**The functions**, a closed list:
+
+| Function | Gives |
+|---|---|
+| `min(a, b, …)`, `max(a, b, …)` | the least or the greatest of its arguments |
+| `clamp(x, lo, hi)` | `x`, held between `lo` and `hi` |
+| `exp(x)`, `log2(x)`, `sqrt(x)`, `abs(x)` | as in arithmetic |
+| `floor(x)`, `ceiling(x)` | the whole number at or below, or at or above, `x` |
+| `round(x)` | the nearest whole number, a half rounded up |
+| `lookup(item, key)` | the value `key` finds in the `values` of the structure, the quantity or the law `item` names |
+| `step(x, [b1, b2, …])` | how many of the bounds, given in order, `x` has reached |
+| `chance(p)` | a draw that holds with chance `p` |
+| `uniform(a, b)` | a whole number drawn evenly from `a` to `b` |
+| `sum(list)`, `product(list)`, `count(list)` | over a list a case gives in `given` |
+
+`lookup` and `step` take arguments the grammar above does not write yet, an item and a list; they are the first
+things to reconcile. A fabulaw never runs a generator: a case states each draw it assumes in `given` (`botched: true`), and the check
+recomputes the rest.
+
+**Names.** Each `C:quantity` that a formula uses has `symbol`, the one name formulas use for it. Every name in a
+formula is a quantity's symbol, a name the same formula sets, or a function. A law's `reads` and `writes` are exactly
+the quantities whose symbols its formula reads and sets.
+
+**Events stay outside the formula.** "On a played card" is not a condition over quantities: the law's `on` names the act
+or the step on which its formula is applied, and the formula holds arithmetic and nothing else.
+
+**What stays prose.** A policy with a loop is a procedure, not a formula. A law whose arithmetic the grammar cannot
+hold yet writes it `formula: {prose: …}`, and the check counts such laws: the aim is a number that only goes down.
+
+**Units and remainders.** A unit goes to the quantity's `unit`, and words that are not arithmetic to the law's `says`.
+
+**The two checks it brings.**
+
+| Check | Holds |
+|---|---|
+| `formula-names` | every formula parses; every name in it is a quantity's symbol, a name the formula sets, or a function; a law's `reads` and `writes` are exactly the symbols its formula reads and sets. A `{prose: …}` formula is counted, in a note |
+| `case-recomputed` | for every case with a number in `expect`, the formulas of the laws it `bears`, run over its `given` in their procedure's order, give each expected number to the places the case states. A mismatch is an error; an expected value no formula reaches is a note |
+
+Where a case's laws are applied in order, the order is the order of a procedure's steps. How a case names the
+procedure it runs, and how a step names the laws it applies, is left to the grammar as it is built.
 
 ### 18.5 doc: documents (DocOES)
 
@@ -5576,6 +6014,9 @@ A reader conforms to MacroCOSM OES when:
   with a history and tests, loads and passes the same way;
 - the fabulam the reference implementation's corpus carries, whole, beside the file of a formal proof it was built
   from, loads and passes the same way, with the three pshorts entailed from it (section 18.4.10);
+- the fabulaw the reference implementation's corpus carries, beside the canon it was read from, loads and passes the
+  same way, its fourteen checks with it, and its rulebook told by rule from it is the one the corpus carries
+  (section 18.4.11);
 - every path in the table of section 11.2 resolves to the id beside it;
 - each refusal case of section 5 (an unknown format, an unknown major, a misspelled value such as `comprise/01` or
   `' emf/1 '`, an empty `oes:`, a catalog with no declaration at a name no default claims) is refused, and each legacy
@@ -5597,6 +6038,30 @@ disagreement stands as a rule of its own.
 <!-- atem: what changed in each edition and version, newest first -->
 Each entry records what changed in the text or the grammar, newest first. Where an implementation and this text
 disagreed and one was corrected, the entry says which.
+
+**Edition 0.9.4.**
+
+1. **The fabulaw** (sections 18.1, 18.4, 18.4.1, 18.4.2, 18.4.4 and 18.4.11, new terms). A fifth flavour of the
+   fabula, for the laws of a continuity: a fictional world, a game, a ruleset or an institution, read from its canon
+   and enumerated as laws, each with its force, its rank, the parties it binds, where it applies, its exceptions and
+   what follows a breach. Every party that acts names a residual law, so the laws that bear on a party in some reaches
+   can be listed whole, by rule. The catalog gains `continuity` and `closure`, `counts` nineteen keys of a fabulaw's,
+   and `source` a fifth form, the canon. New kinds `C:rank`, `C:party`, `C:reach`, `C:quantity`, `C:act`,
+   `C:procedure`, `C:law`, `P:gap` and `P:conflict`; `C:structure`, `T:event` and `P:case` take a fabulaw's fields,
+   and `P:case` gains `bears`. `force` on a law is a closed list of nine; an `N:requirement` keeps its three.
+2. **Gaps, supplied laws, rulings and conflicts** (section 18.4.11). What the canon leaves unsaid is a gap, open,
+   supplied or ruled; a supplied law is a default made where the canon is silent, marked, sourced to its gap, and made
+   only when the person asks; the owner's rulings are held by the dialectic's module D with no new field; a conflict
+   between two laws, or between two passages that state one law, says how it is settled and what prevails.
+3. **The rulebook** (sections 18.4.1, 18.4.4 and 18.4.11, a new term). A fabulaw's short, the law told by rule for
+   reading, whole or narrowed to one party by bearing, recorded in `shorts`. No model writes it.
+4. **The fabulaw's checks** (section 18.4.8). New checks `closure-whole`, `law-ranked`, `breach-said`,
+   `quantity-moved`, `act-governed` (a note), `power-held`, `discretion-held`, `procedure-whole`, `conflict-settled`,
+   `counts`, `exception-points`, `case-bears`, `supplied-said` and `ruling-said`. `flavour` takes five values.
+5. **Formulas** (section 18.4.12, a new term). A grammar for a law's arithmetic, its functions a closed list, so
+   that a worked case can be recomputed by rule; `symbol` on a quantity, `on` on a law, and the checks
+   `formula-names` and `case-recomputed`. A first cut, to be reconciled with the grammar as it is built.
+6. **The conformance corpus** (section 20.3) carries a fabulaw and its rulebook.
 
 **Edition 0.9.3 · 2026-12-13.** A web app is read and an authored service is served on its person's yes, the fabulam is mended after its first long runs, and Comprise's words follow its hub and wheel.
 

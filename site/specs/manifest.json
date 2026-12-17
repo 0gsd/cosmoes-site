@@ -1,10 +1,10 @@
 {
   "format": "docoes-export/1",
-  "exported": "2026-12-14T00:21:46Z",
+  "exported": "2026-12-17T16:18:50Z",
   "by": "enough/0.9.3",
   "source": {
-    "commit": "4decc1a",
-    "dirty": false
+    "commit": "2070557",
+    "dirty": true
   },
   "css": "docs.css",
   "pages": {
@@ -77,36 +77,36 @@
       "lead": "MacroCOSM OES is an OES: a shared grammar and the core built into it",
       "source": {
         "path": "specs/macrocosm-oes.md",
-        "sha256": "0ad2f9e2a84b0c9d44ee698802cb81ce202a24117d8f56308120aa452c5b63d2"
+        "sha256": "548cef683eb900619e645a5fb3bf065635ae9c2e3c5f6409302aa57dd7c1b059"
       },
       "chapters": [],
       "counts": {
-        "sections": 127,
-        "terms": 65,
+        "sections": 129,
+        "terms": 85,
         "examples": 11,
-        "decisions": 92,
+        "decisions": 98,
         "reference": 394
       },
       "files": {
         "short": {
           "path": "macrocosm-oes/short.html",
-          "sha256": "e79d6354eaa3a9ee7c691d7f93ad74d4cb3bb54571493d70988898d06caa28b5",
-          "bytes": 810616
+          "sha256": "9622e9f4143306416918b0af0ef132b519defce029fa1173736883ad5c869a24",
+          "bytes": 887328
         },
         "atem": {
           "path": "macrocosm-oes/atem.html",
-          "sha256": "9fd42c18777f21afb33e2eae417484a953465b8e15b15569c56e650a685526bd",
-          "bytes": 108439
+          "sha256": "2d70ff26f8a30af0769043e58934a3f11f1010627c50a2e681c9d50c469c3e23",
+          "bytes": 113314
         },
         "fabula": {
           "path": "macrocosm-oes/fabula.html",
-          "sha256": "c286b6f9bf13f8840282fc0930011c99dce9ba15d2eaff8ee518ee98a69bed39",
-          "bytes": 1085655
+          "sha256": "1060ff244700b440b631ba0b0dbadb09986af546fa03ae73d262d8f9096b94b9",
+          "bytes": 1124811
         },
         "source": {
           "path": "macrocosm-oes/source.md",
-          "sha256": "0ad2f9e2a84b0c9d44ee698802cb81ce202a24117d8f56308120aa452c5b63d2",
-          "bytes": 451927
+          "sha256": "548cef683eb900619e645a5fb3bf065635ae9c2e3c5f6409302aa57dd7c1b059",
+          "bytes": 488006
         }
       },
       "edition": "0.9.3",
