@@ -10,9 +10,9 @@ read, how a volume names the format it is written in, what an item is and which 
 item points at another, how an unknown value is written down, how anything is addressed, which checks every volume can
 be held to, how a manifest declares a format, and how a renderer draws one. It is the grammar that Comprise OES worked
 out for companies, read out of it and written down on its own, so that nothing in it says "company". The core holds
-five built-ins, written in the grammar and declared by manifests that ship with every reader: the product tree
-(`cosm`), Canon, the home file system (`canon`), the fabula (`fabula`), documents (`doc`) and Thym's volumes (`thym`),
-with the densities and the dialectic (section 18). Two MiniCOSMs, Comprise OES for companies and Ascribe for a person,
+six built-ins, written in the grammar and declared by manifests that ship with every reader: the product tree
+(`cosm`), Canon, the home file system (`canon`), the fabula (`fabula`), documents (`doc`), Thym's volumes (`thym`) and
+Solution To Problem (`stp`), with the densities and the dialectic (section 18). Two MiniCOSMs, Comprise OES for companies and Ascribe for a person,
 are written in it with specifications of their own (section 19).
 
 **Status.** This text is normative. Its reference implementation is enough (https://github.com/0gsd/enough), which
@@ -45,7 +45,7 @@ tree written under an earlier version reads unchanged.
 15. Versions and signatures (by reference)
 16. The private/public split (by reference)
 17. MicroCOSMs
-18. The core: the registry, the product tree, Canon, the fabula, documents, the dialectic, Thym's volumes, formulas
+18. The core: the registry, the product tree, Canon, the fabula, documents, the dialectic, Thym's volumes, formulas, Solution To Problem
 19. The MiniCOSMs: Comprise OES and Ascribe
 20. Conformance
 21. Changes
@@ -187,13 +187,13 @@ references, and the checks. A format may keep a local database beside its files 
 | **MicroCOSM** | one organization's extension on top of a MiniCOSM: the extra kinds, fields, checks or renderers it needs | reserved for a later edition (section 17) |
 
 <!-- term: core -->
-The **core** is what MacroCOSM holds built in: the grammar's parts, five built-ins, the three densities and the
+The **core** is what MacroCOSM holds built in: the grammar's parts, six built-ins, the three densities and the
 dialectic (section 18).
 
 <!-- term: built-in -->
 A **built-in** is a kind of volume the core defines, declared by a manifest that ships with
 every reader and says `core: true` (section 13.3): `cosm/0` the product tree, `canon/1` Canon, the home file system,
-`fabula/1` the fabula, `doc/1` documents and `thym/1` Thym's volumes. A built-in is never a MiniCOSM, and a MiniCOSM is
+`fabula/1` the fabula, `doc/1` documents, `thym/1` Thym's volumes and `stp/1` Solution To Problem. A built-in is never a MiniCOSM, and a MiniCOSM is
 never built in.
 
 <!-- term: format -->
@@ -337,7 +337,7 @@ means needs a new format (section 11.3).
 ### 5.2 Identifying a catalog
 
 The reader keeps a registry of the manifests it knows (section 13.6), in order: `comprise`, `cosm`, `canon`, `fabula`,
-`doc`, then any other in name order (`ascribe`, `thym`).
+`doc`, then any other in name order (`ascribe`, `stp`, `thym`).
 Given a catalog, it decides which format the catalog is written in by these steps, in order. The first that applies
 decides, and the reader reports which step it was: `oes`, `old`, `legacy` or `absent`.
 
@@ -395,6 +395,7 @@ The core's built-ins:
 | `fabula` | `oes: fabula/1` | `oes: emf/1`, read as a fabula whose flavour is `fabulan` (section 18.4) | nothing | refused |
 | `doc` | `oes: doc/1` | none | nothing | refused |
 | `thym` | `oes: thym/1` | none | nothing | refused |
+| `stp` | `oes: stp/1` | none | nothing | refused |
 
 The MiniCOSMs:
 
@@ -434,7 +435,7 @@ A **volume** is one database of a format. It has one of two shapes, and the mani
 | Shape | What it is | Its items | Formats |
 |---|---|---|---|
 | a folder volume | a folder with the catalog at its root and module files below it, in the places the manifest's `volume` block names | in module files, under `nodes:` (and, where a format says so, a named block such as `brand:`) | built in: `cosm` (a product tree); MiniCOSMs: `comprise` (a Holotype), `ascribe` (a holograph) |
-| a single-file volume (`volume.single-file: true`) | one file: the catalog is the whole volume | under the catalog's own `nodes:` | built in: `canon` (a Canon volume's `canon.cosm`), `fabula` (a text's twin, or the fabula beside a folder of code), `doc` (one telling of a document), `thym` (a program's volume, a morph, a context, a plan, a trace or a package) |
+| a single-file volume (`volume.single-file: true`) | one file: the catalog is the whole volume | under the catalog's own `nodes:` | built in: `canon` (a Canon volume's `canon.cosm`), `fabula` (a text's twin, or the fabula beside a folder of code), `doc` (one telling of a document), `thym` (a program's volume, a morph, a context, a plan, a trace or a package), `stp` (one problem, beside its map and its library) |
 
 A fabula of code describes a folder, but the fabula itself is one file beside it: the folder is its source, not its
 volume.
@@ -549,6 +550,7 @@ inherits the core's (section 18.6).
 | `fabula` (built in) | I Inspiration · L Lexicon · E Entities · K Concepts · N Intent · C Construction · R Production · P Propositions · T Transitions · X Atems |
 | `doc` (built in) | S Structure · T Terms · R Reference · B Bubbles |
 | `thym` (built in) | P Programs · M Morphs · C Contexts · R Runs · K Packages |
+| `stp` (built in) | O Options · E Estimates · R Runs · S Solution |
 | `comprise` (MiniCOSM) | C Corporation · O Organizations · M Markets · P Products · R Representations · I Inventories · S Stacks · E Employees |
 | `ascribe` (MiniCOSM) | A Affinities · B Beliefs · C Concerns · E Experiences · I Interests · O Opinions · Q Qualia · S Skills · U Understandings · Y Yearnings · F Forms |
 | every format | D Dialectic, inherited from the core unless the format declares a D of its own |
@@ -623,6 +625,7 @@ that is missing fails the check `identity-min`; only presence is checked, as in 
 | `fabula` (built in) | `id type name summary provenance`; most kinds add `stance`, and some kinds fields of their own (section 18.4) |
 | `doc` (built in) | `id type name summary` |
 | `thym` (built in) | `id type name summary` |
+| `stp` (built in) | `id type`; each kind adds its own (section 18.9.2) |
 | `comprise` (MiniCOSM) | `id type name summary provenance`; in P, `id type name summary owner` |
 | `ascribe` (MiniCOSM) | `id type name summary provenance` |
 
@@ -633,7 +636,8 @@ A format may add fields to its envelope (`envelope.fields`) and say which of the
 `attributed-to`, `template`, `instances`, `counterparty`, `series` and `shared-with`, and checks `owner`, `at`,
 `attributed-to`, `counterparty`, `shared-with` and `links` as references. Canon adds `path`, `parent`, `parts`,
 `size`, `mtime`, `kind`, `twin`, `fabula` and `atem`. The fabula adds `span`, `salience` and `withheld`. DocOES adds
-`atem`, `body`, `lines`, `order` and `chapter`, and checks `chapter` as a reference. Thym adds `made`. Ascribe adds
+`atem`, `body`, `lines`, `order` and `chapter`, and checks `chapter` as a reference. Thym adds `made`. Solution To
+Problem adds `stance` and `says`. Ascribe adds
 `span`, `form`, `of`, `parts`, `when`, `valence`, `strength` and `made`.
 
 MacroCOSM's envelope has no `owner`. An owner is Comprise's addition, a role that answers for an item, and a format
@@ -838,6 +842,7 @@ A path is an id respelled as a location, through the levels the manifest's `path
 | `fabula` (built in) | module, kind, item, field | `<module>/<kind>/<slug>` |
 | `doc` (built in) | module, kind, item, field | `<module>/<kind>/<slug>` |
 | `thym` (built in) | module, kind, item, field | `<module>/<kind>/<slug>` |
+| `stp` (built in) | module, kind, item, field | `<module>/<kind>/<slug>` |
 | `comprise` (MiniCOSM) | concern, module, kind, item, field | `<concern>/<module>/<kind>/<slug>` |
 | `ascribe` (MiniCOSM) | module, kind, item, field | `<module>/<kind>/<slug>` |
 
@@ -1123,7 +1128,7 @@ file it read before still reads.
 
 A reader loads every `*.manifest.cosm` in its manifest folders into a **registry**. enough ships its manifests
 read-only; a folder for a person's own manifests is reserved for a later edition. The registry order is `comprise`,
-`cosm`, `canon`, `fabula`, `doc`, then any other in name order (`ascribe`, then `thym`). A manifest that does not load,
+`cosm`, `canon`, `fabula`, `doc`, then any other in name order (`ascribe`, `stp`, then `thym`). A manifest that does not load,
 or that names a format already in the registry, is skipped and reported; the first one wins. The registry keeps two
 lists, the built-ins (the manifests that say `core: true`) and the MiniCOSMs (every other); which list a
 manifest is in changes nothing about the order in which catalogs are identified. The registry is what step 1 of
@@ -1242,6 +1247,8 @@ The core's built-ins first, then the MiniCOSMs.
 | `thym` | `program` | the program as written, compiled back from its items: its short density (a short, not a drawing) |
 | `thym` | `plan` | a plan's nodes in the order they run, joined by what each runs after |
 | `thym` | `trace` | every record of a run as one row (a table, not a drawing) |
+| `stp` | `options` | every option as one row, with the positions it takes and leaves (a table, not a drawing) |
+| `stp` | `model` | the quantities, their estimates and links, and the passmarks that read them |
 | `comprise` | `map` (the generic lens) | every module, every reference field and typed link, `parts` and `parent` |
 | `comprise` | `tree` (the generic lens) | the items joined by `parts` or `parent` |
 | `ascribe` | `self` | the self at a glance: a branch for each of the ten modules and a leaf for each node, as a mindmap |
@@ -1249,10 +1256,12 @@ The core's built-ins first, then the MiniCOSMs.
 | `ascribe` | `timeline` | every node that carries a `when`, one row each, in order (a table, not a drawing) |
 
 In the reader's order, a volume has these lenses: a cosm tree, `tree` and `map`; a Canon volume, `tree` and `map`; a
-fabula, `claims` and `map`; a doc volume, `map`, `graph` and `tree`; a Thym volume, `plan` and `map`; a Holotype, `map`
+fabula, `claims` and `map`; a doc volume, `map`, `graph` and `tree`; a Thym volume, `plan` and `map`; a Solution To
+Problem, `model` and `map`; a Holotype, `map`
 and `tree` (the `tree` only when its items carry `parts` or `parent`); a holograph, `self`, `graph` and `map`. The
 fabula's own `map`, the mindmap, takes the place of the generic one, and so does DocOES's; its `manual` and `inventory`
-are drawn by its own renderers, as Ascribe's `timeline` and Thym's `program` and `trace` are by theirs.
+are drawn by its own renderers, as Ascribe's `timeline`, Thym's `program` and `trace`, and Solution To Problem's
+`options` are by theirs.
 ---
 
 ## 15. Versions and signatures (by reference)
@@ -1300,7 +1309,7 @@ A MiniCOSM with a split declares its public projection in its manifest (Comprise
 `public-projection`), and the rules of the projection are its own.
 
 The core's built-ins have no split. They declare no public projection: a product tree, a Canon volume, a fabula, a doc
-volume and Thym's volumes are the owner's own files, and no reader sends them anywhere.
+volume, Thym's volumes and a Solution To Problem are the owner's own files, and no reader sends them anywhere.
 
 ---
 
@@ -1329,16 +1338,17 @@ How a volume says that it uses a MicroCOSM, and how a reader loads one, are rese
 
 ## 18. The core
 
-<!-- atem: what MacroCOSM holds built in: five formats, the densities, the dialectic, formulas -->
+<!-- atem: what MacroCOSM holds built in: six formats, the densities, the dialectic, formulas -->
 The core (section 3) is specified here: its registry and the model its built-ins share (section 18.1), each of the
-five built-ins (sections 18.2 to 18.5, and 18.7 for Thym's volumes, which Thym's own text specifies), the
+six built-ins (sections 18.2 to 18.5, 18.7 for Thym's volumes, which Thym's own text specifies, and 18.9 for Solution
+To Problem), the
 dialectic, the one way any volume asks a person what its source means (section 18.6), and the one grammar for
 arithmetic that formats which keep quantities cite (section 18.8).
 
 ### 18.1 The core and its registry
 
-<!-- atem: the five built-ins, their declarations, and the model they share -->
-**What is built in.** Every reader ships the five manifests of the built-ins, each saying `core: true`, and the file of
+<!-- atem: the six built-ins, their declarations, and the model they share -->
+**What is built in.** Every reader ships the six manifests of the built-ins, each saying `core: true`, and the file of
 modules that holds the dialectic's module D (section 13.4). They are read like any other manifest. Being built in means
 that a reader always has them, and that reading their volumes needs no specification beyond this one and Thym's.
 
@@ -1349,6 +1359,7 @@ that a reader always has them, and that reading their volumes needs no specifica
 | `fabula` | `oes: fabula/1`; old spelling `oes: emf/1` | one input decompiled, a text, a poem, a folder of code, a formal proof or a continuity's canon: everything found in it or derived from it, item by item | one file, beside its input | `<text>.fabulan.cosm`, `<text>.fabulap.cosm`, `<folder>.fabulac.cosm`, `<name>.fabulam.cosm`, `<name>.fabulaw.cosm`; an older twin's `<text>.cosm` | I L E K N C R P T X | 18.4 |
 | `doc` | `oes: doc/1` | one document: its sections, terms, examples and decisions, joined to the reference | one file per telling, built at runtime | `<doc>.<lang>.doc.cosm` | S T R B | 18.5 |
 | `thym` | `oes: thym/1` | Thym's programs, morphs, contexts, plans, traces and packages, and a run's snapshots of the folders it took | one file, one of seven kinds | `<name>.thym.cosm`, `<name>.morph.cosm` … | P M C R K | 18.7 |
+| `stp` | `oes: stp/1` | one problem carried from its map to its solution: its options, quantities, estimates, links and passmarks, its runs over shared trials, and the decision a person settles | one file, beside its map and its library | `<slug>.stp.cosm` | O E R S | 18.9 |
 
 Every format, built in or not, has the dialectic's module D: the core's, merged in where its manifest does not
 declare it (sections 13.4 and 18.6).
@@ -5753,10 +5764,10 @@ nodes:
 
 ### 18.8 Formulas
 
-<!-- atem: the one grammar for arithmetic a rule can run, which the fabula and Solution To Problem both cite -->
+<!-- atem: one grammar for arithmetic, which the fabula and Solution To Problem cite -->
 The core holds one grammar for arithmetic, so that numbers a volume states can be recomputed by rule and checked, not
 trusted. Two formats use it: the fabula, for a fabulaw's laws and the worked cases that test them (section 18.4.12),
-and `stp/1`, Solution To Problem, for its options, quantities and targets. Each says which of its fields hold
+and `stp/1`, Solution To Problem, for its options, quantities and passmarks (section 18.9). Each says which of its fields hold
 formulas, what a name in a formula stands for, and where an order comes from; this section says what a formula is and
 how one runs.
 
@@ -5843,7 +5854,7 @@ stand side by side in what was meant as a formula, the sentence says so.
   it, instead of failing.
 
 Either way, a condition that does not hold, or a constraint whose two sides differ, is an error. An expression
-alone, such as a target's test, is evaluated over the values given in the same way. Which way a format
+alone, such as a passmark's test, is evaluated over the values given in the same way. Which way a format
 runs its statements, and where an order comes from, is the format's.
 
 **Refusals.** Each is an error, said in a sentence that names where in the formula it arose, by its character when
@@ -5857,6 +5868,537 @@ it is a fault of parsing:
 - a condition that does not hold, and a constraint whose two sides differ;
 - in settle, a name nothing gives a value to, two statements that set one name, and statements that wait on one
   another.
+
+### 18.9 stp: Solution To Problem
+
+<!-- atem: one problem carried from its map to its solution -->
+**What it enumerates.** One problem, carried from its map to its solution.
+
+<!-- term: STP -->
+An **STP**, spoken *Solution To Problem*, is one problem worked through in the open: the map of what is at issue, the
+options that could be taken, what is known and not known about the numbers that matter, a run that tries every option
+in the same futures (a thousand trials, unless the file says otherwise), and the decision a person makes with that in front of them. It is for a problem that is
+argued about more than it is measured. It does not choose: it shows each option's chance of passing what the person
+says passing is, what moves that chance most, and what would change the answer. The person gives the numbers, and the
+person decides.
+
+**Its declaration.** `oes: stp/1`. There is no legacy form, and a catalog without the key is refused.
+
+**Its volume.** One file, `<slug>.stp.cosm` (`volume.single-file: true`), its items under `nodes:`. Two files sit
+beside it, and neither is a volume of this format:
+
+- the **map**, `<slug>.girraph`: the problem mapped as issues, positions, arguments for and against, and notes, each
+  node with an id of its own (`q1`, `p2`, `a4`). The map is written in Girraph's own format, and nothing in this
+  format changes it. A field that names a node of the map writes `map#<node id>` (`map#p2`): a value checked against
+  the map, never a reference to an item;
+- the **library**, `<slug>.SIPmath`: the estimates as the SIPmath standard stores them, so that any reader of that
+  standard makes the same trials (section 18.9.3). The library is derived from the file and made again from it. The
+  file is the source; the library is not.
+
+A file read and written back with nothing changed is the same bytes. An item that changed is written again whole, and
+every other item, comment and blank line stays as it was.
+
+**The pipeline.** An STP moves through six stages, in order, and the header's `stage` says which one it has reached.
+
+<!-- term: solution -->
+A **solution** is the option a settled decision chose: where the pipeline ends.
+
+| Stage | The file holds | Where |
+|---|---|---|
+| `map` | the map, beside the file, and nothing more | the header's `map` |
+| `options` | the ways through the map, one of which changes nothing | module O |
+| `estimates` | the quantities, the person's ranges for the uncertain ones, the links between them, and the passmarks | module E |
+| `run` | every option tried over the same trials, and what came of each | module R |
+| `decision` | a decision recorded on a run, not yet settled | module S |
+| `solved` | a settled decision, and its option written as the header's `solution` | the header's `solution` |
+
+**Words on screen.** A person sees plain words: range, chance, trial, run, "moves it most", "worth asking next". The
+files, this section and the library keep the terms (estimate, stream, SIP, metalog); the word passmark is the same on
+screen and in the file.
+
+**Formulas.** An option's `sets`, a quantity's `formula` and a passmark's `test` are formulas, in the grammar of
+section 18.8. A name in a formula is a quantity's `symbol`. A draw is never a function: what chance decides is a
+quantity with an estimate, and the run gives the formula the value each draw took.
+
+#### 18.9.1 The catalog
+
+<!-- atem: the header's keys, and the stage a file holds -->
+
+| Key | Required | Holds |
+|---|---|---|
+| `oes` | yes | `stp/1` |
+| `macrocosm` | no | reserved (section 5.6) |
+| `id` | yes | `stp/<slug>` |
+| `name` | yes | the problem, in a line |
+| `summary` | no | a sentence or two |
+| `sample` | no | `true` on a published sample, not a person's own problem; `true` or `false` |
+| `company` | no | in Comprise only: `{atom: atom/<slug>, holotype: holotype/<slug>}`, the company the problem is linked to, `holotype` optional (section 18.9.6) |
+| `map` | yes | `{path, issue, confirmed}`: the map beside the file; `issue`, its root issue (`q1`); and `confirmed: {at, by, sha256}`, when the person confirmed the map, who did, and the sha256 of the map's bytes then |
+| `library` | from the first estimate | `{path, entity, trials}`: the library beside the file; `entity`, a whole number from 0, the SIPmath entity every stream draws under (0 is free for anyone); `trials`, a whole number from 1, 1,000 when absent |
+| `horizon` | no | `{from: YYYY-MM, months}`: the span the problem is weighed over |
+| `stage` | yes | `map`, `options`, `estimates`, `run`, `decision` or `solved` |
+| `solution` | once solved | *ref* the `O:option` the settled decision chose; absent before |
+| `next-var` | from the first estimate | the stream high-water mark: a whole number above every stream an estimate has ever held, as a map's `next:` is |
+| `nodes` | | the items |
+
+**The stage a file holds.** `solved` when the header names a solution or any decision is settled; else `decision`
+when it holds a decision; else `run` when it holds a run; else `estimates` when it holds a quantity, an estimate, a link
+or a passmark; else `options` when it holds an option; else `map`. The header's `stage` says the same (`stage-agrees`).
+
+#### 18.9.2 The modules and their kinds
+
+<!-- atem: options, estimates, runs and the decision, kind by kind -->
+
+| Letter | Module | What it holds | Kinds |
+|---|---|---|---|
+| O | Options | what could be done, each a way through the map | `option` |
+| E | Estimates | the quantities, what is known of each, how they move together, and what passing means | `quantity`, `estimate`, `link`, `passmark` |
+| R | Runs | every option over the same trials, and what came of each | `run` |
+| S | Solution | what was decided, on which run, and the solution it settled | `decision` |
+| D | Dialectic, the core's | the questions an estimate answers, and the sessions they were asked in (section 18.6) | `question`, `session` |
+
+Ids are `<letter>:<kind>/<slug>` (`E:estimate/demand`), and paths `<module>/<kind>/<slug>#<field>`.
+
+**Envelope.** Required: `id` and `type`; each kind names its own required fields below. Every item may carry `name`,
+`summary`, `status`, `visibility`, `provenance`, `pending`, `links` (relations `see` and `depends-on`), `stance` and
+`says`, a plain sentence or two a person reads beside the item. Unknown fields are allowed and kept.
+
+**Stance.** How the file knows a figure, a closed list of four, this format's own (the fabula's six are for claims,
+section 18.4.3):
+
+| Stance | The figure is |
+|---|---|
+| `observed` | read from a company or a published source, and cited |
+| `given` | given by the person |
+| `assumed` | proposed and not yet accepted by the person; a run says which it used |
+| `derived` | worked out by a formula from other quantities, the formula shown |
+
+The person gives the numbers. A readvisor (enough's probability-manager) may propose a range; its proposal is written
+`stance: assumed`, with `given.by` naming it, and stays assumed until the person accepts it, when it becomes `given`.
+
+| Kind | Module | What it is | Required |
+|---|---|---|---|
+| `option` | O | a way through the map: the positions it takes, and what it sets | `id type name summary` |
+| `quantity` | E | a number the problem turns on, with the one name formulas use for it | `id type name symbol` |
+| `estimate` | E | what is known of a quantity: a range, or data, under one option or every option | `id type of var stance` |
+| `link` | E | two estimates that move together or apart, and how strongly | `id type between strength` |
+| `passmark` | E | what passing means: one condition on one quantity | `id type name of test` |
+| `run` | R | every option over the same trials, what it pinned, and what came of each | `id type at trials same-trials read results` |
+| `decision` | S | the option chosen, over which, why, on which run, and what would change it | `id type chose over because run by on` |
+
+**`O:option`.**
+
+| Field | Holds |
+|---|---|
+| `baseline` | `true` on the option that changes nothing. A file with options has exactly one; it cannot be dropped, and every chance is read against it |
+| `takes` | positions of the map, `map#p2`; one at most on any issue: two positions on one issue are two options |
+| `leaves` | issues of the map the option does not answer, and objections it leaves standing, `map#q3`, `map#a4` |
+| `sets` | a formula setting declared quantities under this option (`cost = oven_price / 8 + oven_power`); every name it sets is a quantity's symbol |
+
+**`E:quantity`.**
+
+| Field | Holds |
+|---|---|
+| `symbol` | the plain name formulas use (`turned_away`): letters, digits and underscores, starting with a letter; unique in the file; not a word or a function of the grammar |
+| `unit` | `count`, `share`, `USD`, `USD/month` …; a `count` is kept in the file as computed and rounded on screen only |
+| `value` | a fixed figure |
+| `formula` | a formula that sets this symbol and nothing else; or the id of the item that gives it; or `{prose: …}`, which cannot be run |
+| `from` | a cited figure: `{ref: 'ref:atom/<slug>//<id>', field}`, a company's (section 18.9.6), with `read`; or `{source, where}`, a published one, with `value` |
+| `read` | with a company's `from`: `{value, etag, at}`, as Comprise's lookup returned it |
+| `outcome` | `true`: a run gives its range |
+| `answers` | the open issue of the map its estimate answers, `map#q2`: where a question of the map becomes a range |
+
+Under each option a quantity takes its value from exactly one place: its `value`, its `formula`, its `from`, the
+option's estimate of it (`under` that option), the estimate under no option, or the option's `sets`. An estimate
+`under` an option takes the place of the estimate under none, for that option only. A quantity needs a value under an
+option only where that option's run reads it, so a quantity one option alone uses (a second baker's wages) is
+estimated under that option and nowhere else.
+
+**`E:estimate`.**
+
+| Field | Holds |
+|---|---|
+| `of` | *ref* the quantity |
+| `under` | *ref* the option it holds for; absent, every option without an estimate of its own |
+| `var` | its **stream**: a whole number from 1, below the header's `next-var`, never reused, not even after the estimate is gone, so that adding an estimate changes no other estimate's draws and no earlier run |
+| `low`, `mid`, `high` | the three-figure form: rising, at `percentiles` |
+| `percentiles` | `[p, 50, 100 - p]`, `p` between 0 and 50; `[10, 50, 90]` when absent |
+| `floor`, `ceiling` | natural bounds, outside the three figures (a count cannot go below 0) |
+| `data`, `terms` | the data form: at least three observations, and the metalog's terms, a whole number from 2 to 16, 5 when absent |
+| `given` | `{by, on}`: who gave or proposed the figures, and on what day |
+| `question` | *ref* the `D:question` it answers, when it was asked |
+
+**`E:link`.**
+
+| Field | Holds |
+|---|---|
+| `between` | *refs* two different estimates |
+| `strength` | `weak`, `medium` or `strong` (0.3, 0.5, 0.8), or a figure between 0 and 1 |
+| `moves` | `together` (when absent) or `apart`, which makes the figure negative |
+
+<!-- term: passmark -->
+A **passmark** is what passing means for a problem: one condition, on one quantity, that a trial passes or fails. A
+run gives each option's chance of passing it.
+
+| Field | Holds |
+|---|---|
+| `of` | *ref* the quantity it measures |
+| `test` | one condition over declared symbols that reads `of`'s symbol (`turned_away <= 20`) |
+
+A passmark is not scored for the baseline when the baseline fixes its measure: under the baseline, the measure comes
+out the same with every estimate at its low figure as at its high figure. A gain over changing nothing is always
+nothing for changing nothing, and a chance of passing it would say nothing.
+
+**`R:run`.**
+
+| Field | Holds |
+|---|---|
+| `at` | when, from the clock: `YYYY-MM-DDTHH:MM:SSZ` |
+| `trials` | how many trials, a whole number from 1 (the library's `trials`) |
+| `same-trials` | `true`: every option was run on the same trials, so trial 37 is the same future for each |
+| `engine` | what made it (`enough.stp 1`) |
+| `read` | what it pinned: `model`, the sha256 of the file's options, quantities, estimates, links and passmarks; `map` and `library`, each `{path, sha256}`; `company`, each company figure's `{value, etag, at}` by quantity; `streams`, each estimate's stream |
+| `assumed` | *refs* the assumed estimates it used |
+| `results` | one per option: `{option, chances, ranges, moved-by}` (section 18.9.4) |
+
+**`S:decision`.** The fabula's `N:decision` (section 18.4.2), `chose`, `over` and `because`, with the run it rests on
+and what would change it. Here `chose` is a reference and `over` a list of references, the options not chosen.
+
+| Field | Holds |
+|---|---|
+| `chose` | *ref* the option chosen |
+| `over` | *refs* the other options it was chosen over |
+| `because` | why, in the person's words; a figure written in digits must be one its run shows (section 18.9.5) |
+| `run` | *ref* the run it rests on |
+| `would-change` | a list of `{quantity, says}`: a quantity that, coming out otherwise, would change the decision, and what to find out |
+| `review` | when to look again: a date or a span |
+| `by`, `on` | who decided, and on what day; `on` is written quoted, `'on'`, for readers that keep YAML 1.1's booleans (section 4.3) |
+| `settled` | `{by, at, proposal}`: who settled it and when; `proposal`, in Comprise, the decision proposal it came from |
+
+#### 18.9.3 The library and the SIPmath standard
+
+<!-- atem: the estimates kept as trials anyone can make again -->
+The numbers are kept in the SIPmath™ 3.x Standard of ProbabilityManagement.org, an open standard for passing
+uncertainty between programs as trials anyone can make again: SIPmath 3.0 (2021-10-28,
+https://www.probabilitymanagement.org/s/SIPmath-30-Standard-10-28.pdf), the current SIPmath 3.1 (2025-01-31,
+https://probabilitymanagement.org/s/SIPmath-31-Standard-2025-01-31.pdf), its JSON schema
+(https://www.probabilitymanagement.org/s/multi-lib-schema-2021-08-19.json) and its canonical libraries
+(https://www.probabilitymanagement.org/canonical-libraries). Its terms are used here in its own senses, and the
+words SIP and SLURP only for data that conforms to the standard. An implementation's code for it is its own; this
+format claims no certification and no endorsement.
+
+<!-- term: SIP -->
+A **SIP** is one uncertain quantity kept as its trials, or as the recipe that makes them.
+
+<!-- term: SLURP -->
+A **SLURP** is a library of SIPs kept together, so that the trials of each stay coherent with the trials of the
+others.
+
+<!-- term: metalog -->
+A **metalog** is a smooth distribution given by a few coefficients, fitted to three figures or to data, whose value at
+any chance a rule computes directly (the standard's `Metalog_1_0`).
+
+**What is written.** The library is written in the 3.0 shape (`libraryType: "SIPmath_3_0"`, `objectType:
+"sipModel"`), which 3.1 also reads, and holds, for each estimate:
+
+- one SIP, named by the estimate's slug with its hyphens made underscores (`E:estimate/extra-second` is
+  `extra_second`), whose function is `Metalog_1_0`: its coefficients fitted from the three figures or the data, with
+  the floor and the ceiling as its bounds;
+- its generator, `hdr_<name>`: the standard's portable generator `HDR_2_0`, counting by `PM_Index` from trial 1, its
+  entity the header's `library.entity` and its variable id the estimate's stream (`var`), its other two seeds 0;
+- in its `metadata`, the quantity's `unit` (the standard has no key for units), three calibration trials (`Trial1`,
+  `Trial2`, `Trial3`) and the `p10`, `p50`, `p90` and `mean` of the library's trials.
+
+Linked estimates draw through one Gaussian copula (`GaussianCopula`), whose correlation matrix is the library's
+global variable `links`, built from the links' figures. The links must be able to hold together: when they cannot, the
+weakest is named.
+
+**What is read.** A reader reads 3.0 and 3.1 libraries that use only `HDR_2_0`, `Index`, `GaussianCopula`,
+`Metalog_1_0` and `SIP_Array`. Everything else is refused by name in a sentence a person can act on: `Metalog_2_0`
+and `Lookup_Table` until the standard defines them at their source, the generalized metalog, and a DIST string of the
+1.x standard. Nothing read from a library is run as code.
+
+**A range that cannot be fitted.** Three figures with no bound fit only when the middle one sits well inside the
+range: at 10, 50 and 90, between 17% and 83% of the way from low to high (at 1, 50 and 99, between 9% and 91%); a
+floor or a ceiling changes what fits. A range outside that is refused with a sentence that says where the middle
+figure sits and asks for a bound, or a figure moved.
+
+#### 18.9.4 The run
+
+<!-- atem: every option over the same trials, what it pinned, and when it goes stale -->
+**How a run is made.** For each option, in the file's order, and for each trial from 1 to `trials`: each quantity's
+`value`, or its company figure's `read.value`, is given; each quantity with an estimate under the option (or under
+none) takes the draw of that estimate's SIP for the trial; and the option's `sets` and every quantity's `formula` are
+settled together (section 18.8), so the order they are written in never matters. Every option uses the same draws:
+what differs between two options is the options, not the dice.
+
+**The results.** One per option:
+
+| Field | Holds |
+|---|---|
+| `chances` | for each passmark the option is scored on, the share of trials whose values pass its test, to 4 decimals |
+| `ranges` | for each quantity marked `outcome: true` and each passmark's measure: `p10`, `p50` and `p90`, interpolated between the sorted trials, and `mean`, the plain mean; each to 6 significant digits, as computed (a count is not rounded in the file) |
+| `moved-by` | for each of those measures, a list of `{quantity, pull}`: the estimated quantities whose draws have the strongest rank correlation with it, at most three, none weaker than 0.1 either way, strongest first; `pull` to 2 decimals, negative when they move apart. Empty when the measure does not vary |
+
+**What a run pins.** `read.model` is the sha256 of the file's options, quantities, estimates, links and passmarks, in
+file order, written as JSON with its keys sorted, no spaces, and every character as itself. With it, a change to any of
+them is one comparison. The run also pins the map's and the library's sha256, each company figure's value and etag, and
+each estimate's stream, so that a stream reused after its estimate was deleted is caught.
+
+**A run goes out of date** when the model's digest differs from `read.model`; when a company figure's value or etag
+differs from the one pinned; or, when they are at hand, when the map's or the library's bytes differ from the sha256
+pinned. Nothing else makes it stale. An out-of-date run is a warning (`run-current`), not a refusal, and so is a
+decision resting on one (`decision-current`). The figures of a current run must recompute from the file and the
+library to the same figures (`run-recomputes`): the same file and library give the same run on any machine.
+
+#### 18.9.5 The decision and the solution
+
+<!-- atem: what a person decided, how it is settled, and the solution -->
+**Only the person decides.** A decision records which option the person chose, over which, why, on which run, what
+would change it and when to look again. It may go against the higher chance; its `because` then says why.
+
+**Figures in `because`.** A figure written in digits must be one its run shows: a percentage (`81%`), read against the
+run's chances at the decimals written; `n in 10`, `n in 100` or `n in 1,000` (also `n chances in 10`), against the
+chances rounded the same way; and a decimal (`0.71`) or a number with a thousands comma (`17,890`), against any chance
+or range figure of the run, its sign set aside. A whole number without a comma (twenty days, 2027) and a figure in
+words are prose, and are not read. Each `would-change` names a quantity; one that the run shows moving no result is a
+warning.
+
+**Settling.** A decision is settled when it carries `settled: {by, at}`. In enough the person settles it by
+confirming it; in Comprise a steward settles it by accepting the decision proposal it was offered as, which `proposal`
+names. When a decision is settled, the header's `solution` is written as its `chose`, and `stage` reads `solved`.
+Before that a problem has a decision and no solution. When more than one decision is settled, the latest, by
+`settled.at`, gives the solution.
+
+#### 18.9.6 In Comprise
+
+<!-- atem: a problem linked to one company, its figures read live -->
+In Comprise a problem is linked to one company: the header's `company` names its atom and Holotype, and the file is
+kept beside the Holotype, not inside it. A quantity cites the company's figure by reference, `from: {ref:
+'ref:atom/<slug>//<id>', field}`, naming an item of that company, and Comprise reads it live: it resolves the reference
+through its own lookup and writes what it returned as `read: {value, etag, at}`. A run pins each value and etag it used,
+so a figure that changes makes the run out of date. The checks hold the reference's form and its company here; only
+Comprise resolves it. A figure Comprise's lookup cannot resolve is not cited: the person gives it, as theirs. A
+decision may be offered to the company's steward as a decision proposal, and the steward's acceptance settles it. The
+company's admins can open the problem.
+
+#### 18.9.7 Its own checks
+
+<!-- atem: the thirty-three checks a Solution To Problem is held to -->
+
+The generic checks run as in every format: `load`, `duplicate-id`, `id-grammar`, `id-module`, `type`, `type-prefix`,
+`identity-min`, `status`, `visibility`, `ref-grammar`, `ref-unresolved`, `closed-list`, `pending-shape` and
+`catalog-key`. Thirty-three are its own; enough runs them (`python -m enough.stp lint`), and a generic reader lists
+them as not run. A check that needs the map or the library says so when they are not at hand. A file whose shape no
+check foresaw is reported as `load`, never a crash.
+
+| Check | Default severity | Refuses |
+|---|---|---|
+| `header-shape` | error | a missing `id`, `name`, `map` or `stage`; a `map` without `path` and `issue`; a `map.confirmed` without `at`, `by` and a sha256 of 64 hex characters; a missing or malformed `library` or `next-var` once there is an estimate; an `entity` or `trials` that is not a whole number in range; a malformed `horizon` or `company` |
+| `stage-agrees` | error | a `stage` other than the one the file holds |
+| `symbol-unique` | error | a symbol two quantities hold; one that is not a plain name; one that is a word or a function of the grammar |
+| `formula-names` | error | a formula the grammar refuses; a quantity's formula that sets anything but its own symbol |
+| `sets-declared` | error | an option's `sets` naming what no quantity declares |
+| `one-source` | error | a quantity given a value by two sources under one option; from the `run` stage on, a quantity a run reads under an option that nothing gives a value |
+| `no-cycle` | error | a quantity that depends on itself under an option, the chain named |
+| `derived-shown` | error | a quantity marked `derived` with no formula and no option's `sets` to show how |
+| `count-unrounded` | warning | a `count` whose formula rounds: the file keeps the fraction |
+| `figure-cited` | error | a `from` that is neither `{ref, field}` nor `{source, where}`; a published figure without its `value` |
+| `company-ref` | error | a reference not written `ref:atom/<slug>//<id>`; one when the header names no company, or another company; a company figure without `read: {value, etag, at}` |
+| `option-baseline` | error | options with no baseline, or with two |
+| `option-takes` | error | a `takes` that is not a position of the map, or two positions on one issue; a `leaves` that is not an issue or an objection; an `answers` that is not an issue; any of them not written `map#<node id>`; a map that cannot be read |
+| `map-confirmed` | error | options in a file whose map is not confirmed |
+| `map-moved` | warning | a map whose bytes changed since it was confirmed |
+| `estimate-of` | error | an estimate of what is not a quantity, or under what is not an option; two estimates of one quantity under one option, or under none |
+| `estimate-range` | error | three figures that do not rise, or that cross the floor or the ceiling; percentiles not `[p, 50, 100 - p]`; data of fewer than three numbers; terms outside 2 to 16; an estimate with neither form |
+| `estimate-fits` | error | a range the metalog cannot fit, in the SIPmath reader's sentence (section 18.9.3) |
+| `stream-unique` | error | a stream that is not a whole number from 1; two estimates on one stream; a stream at or above `next-var`; a stream a run pinned for another estimate |
+| `link-shape` | error | a link not between two different estimates; a strength out of its list or range; links that cannot all hold together, the weakest named |
+| `passmark-of` | error | a passmark of what is not a quantity; a test that is not one condition, or that does not read its quantity's symbol |
+| `passmark-baseline` | error | a run that scores a passmark for the baseline when the baseline fixes its measure; a current run that leaves a passmark unscored for an option |
+| `run-pinned` | error | a run without the model's sha256, the map's and the library's path and sha256, the streams, or each company figure's value and etag |
+| `run-same-trials` | error | a run that does not say `same-trials: true`; a `trials` that is not a whole number from 1; two results for one option; and, in a current run, no result for one |
+| `run-current` | warning | a run out of date, with what changed (section 18.9.4) |
+| `run-recomputes` | error | a current run whose figures do not recompute from the file and the library (at most five named per run), or that cannot be recomputed, with why |
+| `library-derived` | error | a library without a SIP for an estimate, or whose SIP or link does not match the file; a library that does not read, or whose calibration trials do not recompute |
+| `decision-shape` | error | a decision whose `chose` is not an option, whose `over` names what is not another option, with no `because` in words, or resting on what is not a run; a `settled` without `by` and `at` |
+| `because-from-run` | error | a figure in `because` that its run does not show (section 18.9.5) |
+| `would-change-quantity` | error | a `would-change` that names what is not a quantity |
+| `would-change-moved` | warning | a `would-change` naming a quantity the run shows moving no result |
+| `decision-current` | warning | a decision resting on a run that is out of date |
+| `solution-settled` | error | a `solution` no settled decision chose; a settled decision with no `solution`; a `solution` other than the latest settled decision's `chose` |
+
+#### 18.9.8 An example
+
+<!-- atem: a village bakery that sells out of bread by ten -->
+A village bakery sells out of bread by ten, and the people who come later go home without any. Every figure is made
+up; the example shows the format, not a finding. The map beside it, `bakery.girraph`:
+
+```text
+%girraph 0.1
+title: What should the bakery do about selling out of bread by ten?
+next: a7 n3 p4 q4
+
+q1 ? What should the bakery do about selling out of bread by ten?
+n1 . The one oven bakes 200 loaves a day, all of them before 6am < q1
+p1 ! Change nothing: bake what the oven bakes now < q1
+a1 + No new cost and no new work < p1
+a2 - Everyone who comes after ten goes away without bread < p1
+p2 ! Bake a second batch at 9am, with a baker on a later shift < q1
+a3 + The oven is free after six, and a batch takes two hours < p2
+a4 - A second baker's wages, every day of the year < p2
+p3 ! Buy a bigger oven < q1
+a5 + One bake makes enough for the day < p3
+a6 - A large price to pay now, and more power every day < p3
+q2 ? How many loaves would people buy if there were enough? < q1
+n2 . Nobody counts the people who leave without bread < q2
+q3 ? How many more loaves could each option bake? < q1
+```
+
+The problem, `bakery.stp.cosm`, carried to its solution. The wages are the readvisor's proposal, still assumed; the
+baker gave every other figure. The run was made by the reference implementation, and it recomputes from the library
+made from these estimates:
+
+```cosm
+oes: stp/1
+macrocosm: 0.9.3
+id: stp/bakery
+name: Selling out of bread by ten
+summary: What the bakery should do about the people who come after ten and find no bread, weighed over 2027.
+map: {path: bakery.girraph, issue: q1, confirmed: {at: '2026-12-17T18:00:00Z', by: the baker, sha256: 6f4aa6f88846298b428c89b565fb145cd8bcb493943213f788308bdc430630c1}}
+library: {path: bakery.SIPmath, entity: 1, trials: 1000}
+horizon: {from: 2027-01, months: 12}
+stage: solved
+next-var: 7
+solution: O:option/second-batch
+nodes:
+- {id: O:option/change-nothing, type: option, name: Change nothing, summary: 'Bake what the one oven bakes now, before six.',
+   baseline: true, takes: [map#p1], leaves: [map#a2], sets: extra = 0; cost = 0}
+- {id: O:option/second-batch, type: option, name: Bake a second batch at nine, summary: A baker on a later shift bakes a
+   second batch while the oven is free., takes: [map#p2], leaves: [map#a4], sets: cost = wages}
+- {id: O:option/bigger-oven, type: option, name: Buy a bigger oven, summary: 'One bake makes enough for the day; the oven
+   is kept eight years.', takes: [map#p3], leaves: [map#a6], sets: cost = oven_price / 8 + oven_power}
+- {id: E:quantity/demand, type: quantity, symbol: demand, name: Loaves people would buy in a day if there were enough,
+   unit: count, answers: map#q2}
+- {id: E:quantity/capacity, type: quantity, symbol: capacity, name: Loaves the oven bakes in a day now, unit: count,
+   stance: given, value: 200}
+- {id: E:quantity/price, type: quantity, symbol: price, name: Price of a loaf, unit: USD, stance: given, value: 4.5}
+- {id: E:quantity/margin, type: quantity, symbol: margin, name: 'Share of a loaf''s price kept after flour, power and
+   wrapping', unit: share, stance: given, value: 0.4}
+- {id: E:quantity/extra, type: quantity, symbol: extra, name: Loaves an option adds to a day's baking, unit: count,
+   answers: map#q3}
+- {id: E:quantity/wages, type: quantity, symbol: wages, name: A second baker's wages for the year, unit: USD}
+- {id: E:quantity/oven-price, type: quantity, symbol: oven_price, name: Price of the bigger oven, unit: USD}
+- {id: E:quantity/oven-power, type: quantity, symbol: oven_power, name: Extra power the bigger oven uses in a year,
+   unit: USD}
+- {id: E:quantity/cost, type: quantity, symbol: cost, name: What the option costs in the year, unit: USD,
+   stance: derived, says: 'Each option sets it; changing nothing sets it to zero.'}
+- {id: E:quantity/sold, type: quantity, symbol: sold, name: Loaves sold in a day, unit: count, stance: derived,
+   formula: 'sold = min(demand, capacity + extra)'}
+- {id: E:quantity/turned-away, type: quantity, symbol: turned_away, name: People turned away without bread in a day,
+   unit: count, stance: derived, outcome: true, formula: turned_away = demand - sold}
+- {id: E:quantity/gain, type: quantity, symbol: gain, name: 'Gain over changing nothing, in the year', unit: USD,
+   stance: derived, outcome: true, says: The bakery opens 360 days a year.,
+   formula: 'gain = (sold - min(demand, capacity)) * price * margin * 360 - cost'}
+- {id: E:estimate/demand, type: estimate, of: E:quantity/demand, var: 1, low: 190, mid: 250, high: 340, floor: 0,
+   stance: given, given: {by: the baker, on: '2026-12-17'}}
+- {id: E:estimate/extra-second, type: estimate, of: E:quantity/extra, under: O:option/second-batch, var: 2, low: 50,
+   mid: 80, high: 100, floor: 0, ceiling: 120, stance: given, given: {by: the baker, on: '2026-12-17'}}
+- {id: E:estimate/extra-oven, type: estimate, of: E:quantity/extra, under: O:option/bigger-oven, var: 3, low: 90,
+   mid: 130, high: 160, floor: 0, ceiling: 200, stance: given, given: {by: the baker, on: '2026-12-17'}}
+- {id: E:estimate/wages, type: estimate, of: E:quantity/wages, under: O:option/second-batch, var: 4, low: 14000,
+   mid: 18000, high: 24000, floor: 0, stance: assumed, given: {by: probability-manager, on: '2026-12-17'}}
+- {id: E:estimate/oven-price, type: estimate, of: E:quantity/oven-price, under: O:option/bigger-oven, var: 5,
+   low: 18000, mid: 25000, high: 40000, floor: 0, stance: given, given: {by: the baker, on: '2026-12-17'}}
+- {id: E:estimate/oven-power, type: estimate, of: E:quantity/oven-power, under: O:option/bigger-oven, var: 6,
+   low: 700, mid: 1200, high: 2000, floor: 0, stance: given, given: {by: the baker, on: '2026-12-17'}}
+- {id: E:link/oven-price-and-power, type: link, between: [E:estimate/oven-price, E:estimate/oven-power],
+   strength: medium, says: A bigger oven costs more to buy and more to run.}
+- {id: E:passmark/pays, type: passmark, name: The option pays for itself within the year, of: E:quantity/gain,
+   test: gain >= 0}
+- {id: E:passmark/few-away, type: passmark, name: No more than twenty people a day go away without bread,
+   of: E:quantity/turned-away, test: turned_away <= 20}
+- id: R:run/1
+  type: run
+  at: '2026-12-17T18:30:00Z'
+  trials: 1000
+  same-trials: true
+  engine: enough.stp 1
+  read:
+    model: 0670cc1b1cce0265028bc91225180adbefd0971476162a48d10d5a247b252196
+    map: {path: bakery.girraph, sha256: 6f4aa6f88846298b428c89b565fb145cd8bcb493943213f788308bdc430630c1}
+    library: {path: bakery.SIPmath, sha256: 28aba1404dbf2ef3dcb827b231f2b8af9f99c46a458b460d01bad5565d24ac30}
+    company: {}
+    streams:
+      E:estimate/demand: 1
+      E:estimate/extra-second: 2
+      E:estimate/extra-oven: 3
+      E:estimate/wages: 4
+      E:estimate/oven-price: 5
+      E:estimate/oven-power: 6
+  assumed: [E:estimate/wages]
+  results:
+  - option: O:option/change-nothing
+    chances: {E:passmark/few-away: 0.269}
+    ranges:
+      E:quantity/turned-away: {p10: 0.0, p50: 52.6323, p90: 133.693, mean: 62.8004}
+      E:quantity/gain: {p10: 0.0, p50: 0.0, p90: 0.0, mean: 0.0}
+    moved-by: {E:quantity/turned-away: [{quantity: E:quantity/demand, pull: 1.0}], E:quantity/gain: []}
+  - option: O:option/second-batch
+    chances: {E:passmark/pays: 0.656, E:passmark/few-away: 0.765}
+    ranges:
+      E:quantity/turned-away: {p10: 0.0, p50: 0.0, p90: 56.7878, mean: 17.5067}
+      E:quantity/gain: {p10: -17828.2, p50: 12185.9, p90: 39483.4, mean: 10818.0}
+    moved-by:
+      E:quantity/turned-away: [{quantity: E:quantity/demand, pull: 0.78}, {quantity: E:quantity/extra, pull: -0.16}]
+      E:quantity/gain:
+      - quantity: E:quantity/demand
+        pull: 0.91
+      - quantity: E:quantity/extra
+        pull: 0.29
+      - quantity: E:quantity/wages
+        pull: -0.18
+  - option: O:option/bigger-oven
+    chances: {E:passmark/pays: 0.808, E:passmark/few-away: 0.912}
+    ranges:
+      E:quantity/turned-away: {p10: 0.0, p50: 0.0, p90: 14.218, mean: 7.6289}
+      E:quantity/gain: {p10: -4092.4, p50: 28446.1, p90: 71255.5, mean: 31060.3}
+    moved-by:
+      E:quantity/turned-away: [{quantity: E:quantity/demand, pull: 0.55}, {quantity: E:quantity/extra, pull: -0.22}]
+      E:quantity/gain: [{quantity: E:quantity/demand, pull: 0.98}, {quantity: E:quantity/oven-price, pull: -0.11}]
+- id: S:decision/1
+  type: decision
+  name: Bake a second batch
+  chose: O:option/second-batch
+  over: [O:option/change-nothing, O:option/bigger-oven]
+  because: >-
+    The bigger oven is likelier to pass both marks (81% and 91%), but it is a large sum to find now. A second batch
+    keeps the people turned away to twenty or fewer about 8 in 10 days and pays for itself 66% of the time, and it
+    can stop after a month if it does not work.
+  run: R:run/1
+  would-change:
+  - quantity: E:quantity/wages
+    says: The wages are a proposal nobody has checked; ask what a later shift pays.
+  - quantity: E:quantity/demand
+    says: Count the people who leave without bread for two weeks first.
+  review: '2027-03'
+  by: the baker
+  'on': '2026-12-17'
+  settled: {by: the baker, at: '2026-12-17T19:00:00Z'}
+```
+
+What the run shows, rounded to whole percentages and whole dollars:
+
+| Option | Pays for itself in the year | Twenty or fewer turned away | Gain over changing nothing, low / middle / high (USD) |
+|---|---|---|---|
+| Change nothing | (not scored: it fixes the gain at 0) | 27% | 0 / 0 / 0 |
+| Bake a second batch at nine | 66% | 77% | -17,828 / 12,186 / 39,483 |
+| Buy a bigger oven | 81% | 91% | -4,092 / 28,446 / 71,256 |
+
+Demand moves every result that varies more than anything else does. The baker chose the second batch over the oven that was likelier to pass both
+passmarks, and said why; every figure the `because` writes in digits (81%, 91%, 8 in 10, 66%) is one the run shows.
+The decision is settled, so the header's `solution` is the second batch and its `stage` reads `solved`. Its
+`would-change` says what to find out first: what a later shift really pays, and how many people leave without bread.
 
 ---
 
@@ -6099,6 +6641,9 @@ A reader conforms to MacroCOSM OES when:
 - the fabulaw the reference implementation's corpus carries, beside the canon it was read from, loads and passes the
   same way, its fourteen checks with it, and its rulebook told by rule from it is the one the corpus carries
   (section 18.4.11);
+- the Solution To Problem the reference implementation's corpus carries, beside its map and its library, loads and
+  passes the same way, its own checks with it: its library reproduces its own calibration trials, and its run
+  recomputes to the figures it records (section 18.9);
 - every path in the table of section 11.2 resolves to the id beside it;
 - each refusal case of section 5 (an unknown format, an unknown major, a misspelled value such as `comprise/01` or
   `' emf/1 '`, an empty `oes:`, a catalog with no declaration at a name no default claims) is refused, and each legacy
@@ -6148,6 +6693,18 @@ disagreed and one was corrected, the entry says which.
    (`applies`); the checker runs those laws in step order, and settles a case that names no procedure without one.
    `symbol` on a quantity, `on` on a law, and the checks `formula-names` and `case-recomputed`.
 6. **The conformance corpus** (section 20.3) carries a fabulaw and its rulebook.
+7. **Solution To Problem** (sections 18.1 and 18.9, new; sections 5.2, 5.4, 6.1, 7.2, 8.2, 8.3, 11.2, 13.6, 14.5, 16,
+   18.8 and 20.3; new terms). A sixth built-in, `stp/1`, `<slug>.stp.cosm`: one problem carried from its map (a
+   `.girraph` beside it, unchanged) through its options, estimates and a run to a decision, and to its solution, the
+   option a settled decision chose. Modules O (`option`), E (`quantity`, `estimate`, `link`, `passmark`), R (`run`)
+   and S (`decision`, the shape of the fabula's `N:decision` with `run`, `would-change`, `review` and `settled`), with
+   the core's D. A closed list of four stances, `observed`, `given`, `assumed` and `derived`. Every option is run on the
+   same trials; a run pins the model's, the map's and the library's sha256 and each company figure's value and etag,
+   and is out of date when any of them moves. The estimates are kept in a library beside the file in the SIPmath 3.x
+   Standard's 3.0 shape; 3.0 and 3.1 are read, and `Metalog_2_0` and `Lookup_Table` are refused by name. Thirty-three
+   checks of its own. In Comprise a problem is linked to one company, cites its figures by reference and reads them
+   live, and a steward's acceptance of the decision proposal settles the decision. Section 18.8 says passmark where it
+   said target. The conformance corpus carries a Solution To Problem.
 
 **Edition 0.9.3 · 2026-12-13.** A web app is read and an authored service is served on its person's yes, the fabulam is mended after its first long runs, and Comprise's words follow its hub and wheel.
 
@@ -6542,7 +7099,7 @@ tree; a decision is a numbered item of its Changes appendix.
 | 17 MicroCOSMs | the map; the manifest's `extension` | unchanged; reserved for a later edition |
 | 18.1 The core and its registry | none | the core's built-ins, their declarations and the model they share |
 | 18.2 cosm | chapter P, P.7; COSM 0.2 | a built-in for trees outside a Holotype |
-| 18.3 canon, 18.4 fabula, 18.5 doc, 18.6 the dialectic, 18.7 thym, 18.8 formulas | none | the core, written in the grammar |
+| 18.3 canon, 18.4 fabula, 18.5 doc, 18.6 the dialectic, 18.7 thym, 18.8 formulas, 18.9 stp | none | the core, written in the grammar |
 | 19.1 comprise | the whole of Comprise OES | how it sits in MacroCOSM |
 | 19.2 ascribe | none | how Ascribe sits in MacroCOSM |
 | 20 Conformance | 13 | the corpus named; where an implementation and this text disagree, one is in error |
