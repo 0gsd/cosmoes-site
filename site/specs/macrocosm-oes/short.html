@@ -10058,7 +10058,7 @@ or a <a class="docs-term" href="#docs-item-t-term-passmark" data-term="T:term/pa
 <tbody>
 <tr>
 <td><code>observed</code></td>
-<td>read from a company or a published source, and cited</td>
+<td>read from a company or a published source, and cited. An estimate is <code>observed</code> only when its range is fitted from cited data, in the data form; a range a person gives is <code>given</code></td>
 </tr>
 <tr>
 <td><code>given</code></td>
@@ -10379,7 +10379,7 @@ and what would change it. Here <code>chose</code> is a <a class="docs-term" href
 </tr>
 <tr>
 <td><code>over</code></td>
-<td><em>refs</em> the other options it was chosen over</td>
+<td><em>refs</em> the other options it was chosen over: the options of this file it was compared with. It does not say the person rejected them</td>
 </tr>
 <tr>
 <td><code>because</code></td>
@@ -10399,15 +10399,17 @@ and what would change it. Here <code>chose</code> is a <a class="docs-term" href
 </tr>
 <tr>
 <td><code>by</code>, <code>on</code></td>
-<td>who decided, <code>the person</code> when no name is given, and on what day; <code>on</code> is written quoted, <code>'on'</code>, for readers that keep YAML 1.1's booleans (<a class="ref-xref" href="#docs-sec-4-3">section 4.3</a>)</td>
+<td>who decided, <code>the person</code> when no name is given, and on what day: <code>YYYY-MM-DD</code>, or <code>YYYY-MM</code> when only the month is known; <code>on</code> is written quoted, <code>'on'</code>, for readers that keep YAML 1.1's booleans (<a class="ref-xref" href="#docs-sec-4-3">section 4.3</a>)</td>
 </tr>
 <tr>
 <td><code>settled</code></td>
-<td><code>{by, at, proposal}</code>: who settled it, <code>the person</code> when no name is given, and when; <code>proposal</code>, in Comprise, the decision proposal it came from</td>
+<td><code>{by, at, proposal}</code>: who settled it, <code>the person</code> when no name is given, and when, <code>at</code> in the clock's form <code>YYYY-MM-DDTHH:MM:SSZ</code>, or a day or a month as <code>on</code> is; <code>proposal</code>, in Comprise, the decision proposal it came from</td>
 </tr>
 </tbody>
 </table>
 </div>
+<p>A decision's <code>on</code> and a settling's <code>at</code> may be given by the person, for a decision made before it was written down.
+Neither is ever after today, and a settling is never before its decision. With none given, the clock stamps them.</p>
 </section>
 <section class="docs-sec" data-key="S:section/18.9.3" data-scope="">
 <h4 id="docs-sec-18-9-3">18.9.3 The library and the SIPmath standard</h4>
@@ -10434,6 +10436,14 @@ entity the header's <code>library.entity</code> and its variable id the estimate
 <li>in its <code>metadata</code>, the quantity's <code>unit</code> (the standard has no key for units), three calibration trials (<code>Trial1</code>,
 <code>Trial2</code>, <code>Trial3</code>) and the <code>p10</code>, <code>p50</code>, <code>p90</code> and <code>mean</code> of the library's trials.</li>
 </ul>
+<p><strong>Its figures.</strong> Every figure the library computes is written to 12 significant digits: a SIP's coefficients to 12
+digits of its largest coefficient, so that a remainder of the last bits is written 0, and every other figure to 12
+digits of itself. The person's own figures, the bounds, a link's figure and the seeds, are written as given. The
+trials, the calibration trials among them, are drawn from the coefficients as written, so a library recomputes from
+itself. A reader that makes the library again compares it with the one beside the file, treating two figures as equal
+when they differ by no more than 2e-11 of the larger (of a SIP's largest coefficient, for a coefficient); when they
+agree, the library beside the file is kept byte for byte. A last digit that differs between two systems therefore
+never makes a run or a decision out of date.</p>
 <p>Linked estimates draw through one Gaussian copula (<code>GaussianCopula</code>), whose correlation matrix is the library's
 global variable <code>links</code>, built from the links' figures. The links must be able to hold together: when they cannot, the
 weakest is named.</p>
@@ -10473,14 +10483,16 @@ what differs between two options is the options, not the dice.</p>
 </tr>
 <tr>
 <td><code>moved-by</code></td>
-<td>for each of those measures, a list of <code>{quantity, pull}</code>: the estimated quantities whose draws have the strongest <a class="docs-term" href="#docs-item-t-term-rank" data-term="T:term/rank" title="A rank, in a fabulaw, is a level of authority, a C:rank">rank</a> correlation with it, at most three, none weaker than 0.1 either way, strongest first; <code>pull</code> to 2 decimals, negative when they move apart. Empty when the measure does not vary</td>
+<td>for each of those measures, a list of <code>{quantity, pull}</code>: of the estimated quantities the measure is computed from under that option (through its <a class="docs-term" href="#docs-item-t-term-formula" data-term="T:term/formula" title="A formula is arithmetic a rule can run, written in the grammar of this section">formulas</a> and the option's <code>sets</code>, step by step; an estimated measure is computed from itself), those whose draws have the strongest <a class="docs-term" href="#docs-item-t-term-rank" data-term="T:term/rank" title="A rank, in a fabulaw, is a level of authority, a C:rank">rank</a> correlation with it, at most three, none weaker than 0.1 either way, strongest first; <code>pull</code> to 2 decimals, negative when they move apart. Empty when the measure does not vary. A quantity only linked with one of those is not named, though its draws move with it</td>
 </tr>
 </tbody>
 </table>
 </div>
 <p><strong>Worth asking next.</strong> A run also records <code>worth-asking</code>, worked per estimate by the method it names, <code>tenths 1</code>: the
 option with the highest chance of passing leads; the trials, sorted by one estimate's draws, are cut into tenths, and
-an estimate's <code>share</code> is the share of the trials lying in tenths where another option passes more often, to 2 decimals.</p>
+an estimate's <code>share</code> is the share of the trials lying in tenths where another option passes more often, to 2 decimals.
+Where the leading option ties with another in a tenth, it still leads there: a tie is not a change. At most three
+estimates are listed for a passmark, largest share first, and none whose share is nothing.</p>
 <p><strong>An option added after a run.</strong> An option added after the latest run is let in, and shown as &quot;Not run yet&quot;. Until
 its estimates are given, a quantity that run would read under it has no value, and the check says so as a warning, not
 an error; a new run is refused until the estimates are given.</p>
@@ -10490,7 +10502,8 @@ them is one comparison. The run also pins the map's and the library's sha256, ea
 each estimate's stream, so that a stream reused after its estimate was deleted is caught.</p>
 <p><strong>A run goes out of date</strong> when the model's digest differs from <code>read.model</code>; when a company figure's value or etag
 differs from the one pinned; or, when they are at hand, when the map's or the library's bytes differ from the sha256
-pinned. Nothing else makes it stale. An out-of-date run is a warning (<code>run-current</code>), not a refusal, and so is a
+pinned. Nothing else makes it stale: a library made again that agrees with the one pinned is kept as it is
+(<a class="ref-xref" href="#docs-sec-18-9-3">section 18.9.3</a>), so its sha256 still holds. An out-of-date run is a warning (<code>run-current</code>), not a refusal, and so is a
 decision resting on one (<code>decision-current</code>). The figures of a current run must recompute from the file and the
 library to the same figures (<code>run-recomputes</code>): the same file and library give the same run on any machine.</p>
 </section>
@@ -10660,7 +10673,7 @@ check foresaw is reported as <code>load</code>, never a crash.</p>
 <tr>
 <td><code>run-current</code></td>
 <td>warning</td>
-<td>a run out of date, with what changed (<a class="ref-xref" href="#docs-sec-18-9-4">section 18.9.4</a>)</td>
+<td>a run out of date, with what changed (<a class="ref-xref" href="#docs-sec-18-9-4">section 18.9.4</a>); a library that differs from what would be written only within 2e-11 is not a change (<a class="ref-xref" href="#docs-sec-18-9-3">section 18.9.3</a>)</td>
 </tr>
 <tr>
 <td><code>run-recomputes</code></td>
@@ -10799,7 +10812,7 @@ nodes:
   read:
     model: a6e631afd861e321cc37c734a938adf030179f88d8931cb3d75b39636473957d
     map: {path: bakery.girraph, sha256: 8d198e9b66a239511dfa35796991d792c7695ee9845e0c614374d32577183175}
-    library: {path: bakery.SIPmath, sha256: 28aba1404dbf2ef3dcb827b231f2b8af9f99c46a458b460d01bad5565d24ac30}
+    library: {path: bakery.SIPmath, sha256: 1490afb4b2b3cead283522bbf7fdd5bc02fe2fec5ce3eac3a0d560f70cbbe7ef}
     company: {}
     streams:
       E:estimate/demand: 1
@@ -10838,11 +10851,7 @@ nodes:
     moved-by:
       E:quantity/turned-away: [{quantity: E:quantity/demand, pull: 0.55}, {quantity: E:quantity/extra, pull: -0.22}]
       E:quantity/gain: [{quantity: E:quantity/demand, pull: 0.98}, {quantity: E:quantity/oven-price, pull: -0.11}]
-  worth-asking:
-    method: tenths 1
-    passmarks:
-      E:passmark/pays: [{estimate: E:estimate/demand, share: 0.1}]
-      E:passmark/few-away: [{estimate: E:estimate/demand, share: 0.3}]
+  worth-asking: {method: tenths 1, passmarks: {E:passmark/pays: [], E:passmark/few-away: []}}
 - id: S:decision/1
   type: decision
   name: Bake a second batch
@@ -10896,8 +10905,9 @@ nodes:
 </tbody>
 </table>
 </div>
-<p>Demand moves every result that varies more than anything else does, and the run's <code>worth-asking</code> names it as the
-estimate worth asking about next for both <a class="docs-term" href="#docs-item-t-term-passmark" data-term="T:term/passmark" title="A passmark is what passing means for a problem">passmarks</a>. The baker chose the second batch over the oven that was likelier to pass both
+<p>Demand moves every result that varies more than anything else does. The run's <code>worth-asking</code> names nothing for
+either <a class="docs-term" href="#docs-item-t-term-passmark" data-term="T:term/passmark" title="A passmark is what passing means for a problem">passmark</a>: in every tenth of every estimate's draws the bigger oven passes at least as often as any other
+option, so knowing more would not change which option leads. The baker chose the second batch over the oven that was likelier to pass both
 passmarks, and said why; every figure the <code>because</code> writes in digits (81%, 91%, 8 in 10, 66%) is one the run shows.
 The decision is settled, so the header's <code>solution</code> is the second batch and its <code>stage</code> reads <code>solved</code>. Its
 <code>would-change</code> says what to find out first: what a later shift really pays, and how many people leave without bread.</p>
@@ -11327,7 +11337,9 @@ Standard's 3.0 shape; 3.0 and 3.1 are read, and <code>Metalog_2_0</code> and <co
 checks of its own. The baseline option is &quot;as it is&quot;, and an option may carry a <code>short</code> name. A run records the
 estimates worth asking about next, by the method <code>tenths 1</code>; an option added after a run is let in as &quot;Not run yet&quot;,
 and a new run waits for its estimates. Figures in a decision's <code>because</code> are checked where they are written in
-digits. Yes-or-no events and short tables are left to a later minor edition. In Comprise a problem is linked to one
+digits, and a decision's day and its settling's may be given, never after today. A library's computed figures are
+written to 12 significant digits, and a library made again that agrees within 2e-11 is kept byte for byte, so a
+run does not go out of date between systems. Yes-or-no events and short tables are left to a later minor edition. In Comprise a problem is linked to one
 company, cites its figures by <a class="docs-term" href="#docs-item-t-term-reference" data-term="T:term/reference" title="an id written in a reference field: a foreign key">reference</a> and reads them live, and a steward's acceptance of the decision proposal
 settles the decision. <a class="ref-xref" href="#docs-sec-18-8">Section 18.8</a> says <a class="docs-term" href="#docs-item-t-term-passmark" data-term="T:term/passmark" title="A passmark is what passing means for a problem">passmark</a> where it said target. The conformance corpus carries a Solution To
 Problem.</li>

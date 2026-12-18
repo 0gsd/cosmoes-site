@@ -5987,7 +5987,7 @@ section 18.4.3):
 
 | Stance | The figure is |
 |---|---|
-| `observed` | read from a company or a published source, and cited |
+| `observed` | read from a company or a published source, and cited. An estimate is `observed` only when its range is fitted from cited data, in the data form; a range a person gives is `given` |
 | `given` | given by the person |
 | `assumed` | proposed and not yet accepted by the person; a run says which it used |
 | `derived` | worked out by a formula from other quantities, the formula shown |
@@ -6091,13 +6091,16 @@ and what would change it. Here `chose` is a reference and `over` a list of refer
 | Field | Holds |
 |---|---|
 | `chose` | *ref* the option chosen |
-| `over` | *refs* the other options it was chosen over |
+| `over` | *refs* the other options it was chosen over: the options of this file it was compared with. It does not say the person rejected them |
 | `because` | why, in the person's words; a figure written in digits must be one its run shows (section 18.9.5) |
 | `run` | *ref* the run it rests on |
 | `would-change` | a list of `{quantity, says}`: a quantity that, coming out otherwise, would change the decision, and what to find out |
 | `review` | when to look again: a date or a span |
-| `by`, `on` | who decided, `the person` when no name is given, and on what day; `on` is written quoted, `'on'`, for readers that keep YAML 1.1's booleans (section 4.3) |
-| `settled` | `{by, at, proposal}`: who settled it, `the person` when no name is given, and when; `proposal`, in Comprise, the decision proposal it came from |
+| `by`, `on` | who decided, `the person` when no name is given, and on what day: `YYYY-MM-DD`, or `YYYY-MM` when only the month is known; `on` is written quoted, `'on'`, for readers that keep YAML 1.1's booleans (section 4.3) |
+| `settled` | `{by, at, proposal}`: who settled it, `the person` when no name is given, and when, `at` in the clock's form `YYYY-MM-DDTHH:MM:SSZ`, or a day or a month as `on` is; `proposal`, in Comprise, the decision proposal it came from |
+
+A decision's `on` and a settling's `at` may be given by the person, for a decision made before it was written down.
+Neither is ever after today, and a settling is never before its decision. With none given, the clock stamps them.
 
 #### 18.9.3 The library and the SIPmath standard
 
@@ -6133,6 +6136,15 @@ any chance a rule computes directly (the standard's `Metalog_1_0`).
 - in its `metadata`, the quantity's `unit` (the standard has no key for units), three calibration trials (`Trial1`,
   `Trial2`, `Trial3`) and the `p10`, `p50`, `p90` and `mean` of the library's trials.
 
+**Its figures.** Every figure the library computes is written to 12 significant digits: a SIP's coefficients to 12
+digits of its largest coefficient, so that a remainder of the last bits is written 0, and every other figure to 12
+digits of itself. The person's own figures, the bounds, a link's figure and the seeds, are written as given. The
+trials, the calibration trials among them, are drawn from the coefficients as written, so a library recomputes from
+itself. A reader that makes the library again compares it with the one beside the file, treating two figures as equal
+when they differ by no more than 2e-11 of the larger (of a SIP's largest coefficient, for a coefficient); when they
+agree, the library beside the file is kept byte for byte. A last digit that differs between two systems therefore
+never makes a run or a decision out of date.
+
 Linked estimates draw through one Gaussian copula (`GaussianCopula`), whose correlation matrix is the library's
 global variable `links`, built from the links' figures. The links must be able to hold together: when they cannot, the
 weakest is named.
@@ -6162,11 +6174,13 @@ what differs between two options is the options, not the dice.
 |---|---|
 | `chances` | for each passmark the option is scored on, the share of trials whose values pass its test, to 4 decimals |
 | `ranges` | for each quantity marked `outcome: true` and each passmark's measure: `p10`, `p50` and `p90`, interpolated between the sorted trials, and `mean`, the plain mean; each to 6 significant digits, as computed (a count is not rounded in the file) |
-| `moved-by` | for each of those measures, a list of `{quantity, pull}`: the estimated quantities whose draws have the strongest rank correlation with it, at most three, none weaker than 0.1 either way, strongest first; `pull` to 2 decimals, negative when they move apart. Empty when the measure does not vary |
+| `moved-by` | for each of those measures, a list of `{quantity, pull}`: of the estimated quantities the measure is computed from under that option (through its formulas and the option's `sets`, step by step; an estimated measure is computed from itself), those whose draws have the strongest rank correlation with it, at most three, none weaker than 0.1 either way, strongest first; `pull` to 2 decimals, negative when they move apart. Empty when the measure does not vary. A quantity only linked with one of those is not named, though its draws move with it |
 
 **Worth asking next.** A run also records `worth-asking`, worked per estimate by the method it names, `tenths 1`: the
 option with the highest chance of passing leads; the trials, sorted by one estimate's draws, are cut into tenths, and
 an estimate's `share` is the share of the trials lying in tenths where another option passes more often, to 2 decimals.
+Where the leading option ties with another in a tenth, it still leads there: a tie is not a change. At most three
+estimates are listed for a passmark, largest share first, and none whose share is nothing.
 
 **An option added after a run.** An option added after the latest run is let in, and shown as "Not run yet". Until
 its estimates are given, a quantity that run would read under it has no value, and the check says so as a warning, not
@@ -6179,7 +6193,8 @@ each estimate's stream, so that a stream reused after its estimate was deleted i
 
 **A run goes out of date** when the model's digest differs from `read.model`; when a company figure's value or etag
 differs from the one pinned; or, when they are at hand, when the map's or the library's bytes differ from the sha256
-pinned. Nothing else makes it stale. An out-of-date run is a warning (`run-current`), not a refusal, and so is a
+pinned. Nothing else makes it stale: a library made again that agrees with the one pinned is kept as it is
+(section 18.9.3), so its sha256 still holds. An out-of-date run is a warning (`run-current`), not a refusal, and so is a
 decision resting on one (`decision-current`). The figures of a current run must recompute from the file and the
 library to the same figures (`run-recomputes`): the same file and library give the same run on any machine.
 
@@ -6250,7 +6265,7 @@ check foresaw is reported as `load`, never a crash.
 | `passmark-baseline` | error | a run that scores a passmark for the baseline when the baseline fixes its measure; a current run that leaves a passmark unscored for an option |
 | `run-pinned` | error | a run without the model's sha256, the map's and the library's path and sha256, the streams, or each company figure's value and etag |
 | `run-same-trials` | error | a run that does not say `same-trials: true`; a `trials` that is not a whole number from 1; two results for one option; and, in a current run, no result for one |
-| `run-current` | warning | a run out of date, with what changed (section 18.9.4) |
+| `run-current` | warning | a run out of date, with what changed (section 18.9.4); a library that differs from what would be written only within 2e-11 is not a change (section 18.9.3) |
 | `run-recomputes` | error | a current run whose figures do not recompute from the file and the library (at most five named per run), or that cannot be recomputed, with why |
 | `library-derived` | error | a library without a SIP for an estimate, or whose SIP or link does not match the file; a library that does not read, or whose calibration trials do not recompute |
 | `decision-shape` | error | a decision whose `chose` is not an option, whose `over` names what is not another option, with no `because` in words, or resting on what is not a run; a `settled` without `by` and `at` |
@@ -6359,7 +6374,7 @@ nodes:
   read:
     model: a6e631afd861e321cc37c734a938adf030179f88d8931cb3d75b39636473957d
     map: {path: bakery.girraph, sha256: 8d198e9b66a239511dfa35796991d792c7695ee9845e0c614374d32577183175}
-    library: {path: bakery.SIPmath, sha256: 28aba1404dbf2ef3dcb827b231f2b8af9f99c46a458b460d01bad5565d24ac30}
+    library: {path: bakery.SIPmath, sha256: 1490afb4b2b3cead283522bbf7fdd5bc02fe2fec5ce3eac3a0d560f70cbbe7ef}
     company: {}
     streams:
       E:estimate/demand: 1
@@ -6398,11 +6413,7 @@ nodes:
     moved-by:
       E:quantity/turned-away: [{quantity: E:quantity/demand, pull: 0.55}, {quantity: E:quantity/extra, pull: -0.22}]
       E:quantity/gain: [{quantity: E:quantity/demand, pull: 0.98}, {quantity: E:quantity/oven-price, pull: -0.11}]
-  worth-asking:
-    method: tenths 1
-    passmarks:
-      E:passmark/pays: [{estimate: E:estimate/demand, share: 0.1}]
-      E:passmark/few-away: [{estimate: E:estimate/demand, share: 0.3}]
+  worth-asking: {method: tenths 1, passmarks: {E:passmark/pays: [], E:passmark/few-away: []}}
 - id: S:decision/1
   type: decision
   name: Bake a second batch
@@ -6432,8 +6443,9 @@ What the run shows, rounded to whole percentages and whole dollars:
 | Bake a second batch at nine | 66% | 77% | -17,828 / 12,186 / 39,483 |
 | Buy a bigger oven | 81% | 91% | -4,092 / 28,446 / 71,256 |
 
-Demand moves every result that varies more than anything else does, and the run's `worth-asking` names it as the
-estimate worth asking about next for both passmarks. The baker chose the second batch over the oven that was likelier to pass both
+Demand moves every result that varies more than anything else does. The run's `worth-asking` names nothing for
+either passmark: in every tenth of every estimate's draws the bigger oven passes at least as often as any other
+option, so knowing more would not change which option leads. The baker chose the second batch over the oven that was likelier to pass both
 passmarks, and said why; every figure the `because` writes in digits (81%, 91%, 8 in 10, 66%) is one the run shows.
 The decision is settled, so the header's `solution` is the second batch and its `stage` reads `solved`. Its
 `would-change` says what to find out first: what a later shift really pays, and how many people leave without bread.
@@ -6747,7 +6759,9 @@ disagreed and one was corrected, the entry says which.
    checks of its own. The baseline option is "as it is", and an option may carry a `short` name. A run records the
    estimates worth asking about next, by the method `tenths 1`; an option added after a run is let in as "Not run yet",
    and a new run waits for its estimates. Figures in a decision's `because` are checked where they are written in
-   digits. Yes-or-no events and short tables are left to a later minor edition. In Comprise a problem is linked to one
+   digits, and a decision's day and its settling's may be given, never after today. A library's computed figures are
+   written to 12 significant digits, and a library made again that agrees within 2e-11 is kept byte for byte, so a
+   run does not go out of date between systems. Yes-or-no events and short tables are left to a later minor edition. In Comprise a problem is linked to one
    company, cites its figures by reference and reads them live, and a steward's acceptance of the decision proposal
    settles the decision. Section 18.8 says passmark where it said target. The conformance corpus carries a Solution To
    Problem.
