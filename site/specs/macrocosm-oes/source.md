@@ -5987,7 +5987,7 @@ section 18.4.3):
 
 | Stance | The figure is |
 |---|---|
-| `observed` | read from a company or a published source, and cited. An estimate is `observed` only when its range is fitted from cited data, in the data form; a range a person gives is `given` |
+| `observed` | read from a company or a published source, and cited. An estimate is `observed` only when it is fitted from data that its `from` cites; a range a person gives is `given` |
 | `given` | given by the person |
 | `assumed` | proposed and not yet accepted by the person; a run says which it used |
 | `derived` | worked out by a formula from other quantities, the formula shown |
@@ -6045,6 +6045,7 @@ estimated under that option and nowhere else.
 | `percentiles` | `[p, 50, 100 - p]`, `p` between 0 and 50; `[10, 50, 90]` when absent |
 | `floor`, `ceiling` | natural bounds, outside the three figures (a count cannot go below 0) |
 | `data`, `terms` | the data form: at least three observations, and the metalog's terms, a whole number from 2 to 16, 5 when absent |
+| `from` | with data only: where the observations come from, written as a quantity's `from` is, `{source, where}` (a published source) or `{ref, field}` (a company's); it is what makes an `observed` estimate cited |
 | `given` | `{by, on}`: who gave or proposed the figures, and on what day; `by` is `the person` when no name is given |
 | `question` | *ref* the `D:question` it answers, when it was asked |
 
@@ -6101,6 +6102,8 @@ and what would change it. Here `chose` is a reference and `over` a list of refer
 
 A decision's `on` and a settling's `at` may be given by the person, for a decision made before it was written down.
 Neither is ever after today, and a settling is never before its decision. With none given, the clock stamps them.
+A settled decision is not settled again, and nothing un-settles it: the way back is removing the decision, after which
+the solution is found again from the decisions left.
 
 #### 18.9.3 The library and the SIPmath standard
 
@@ -6136,11 +6139,11 @@ any chance a rule computes directly (the standard's `Metalog_1_0`).
 - in its `metadata`, the quantity's `unit` (the standard has no key for units), three calibration trials (`Trial1`,
   `Trial2`, `Trial3`) and the `p10`, `p50`, `p90` and `mean` of the library's trials.
 
-**Its figures.** Every figure the library computes is written to 12 significant digits: a SIP's coefficients to 12
-digits of its largest coefficient, so that a remainder of the last bits is written 0, and every other figure to 12
-digits of itself. The person's own figures, the bounds, a link's figure and the seeds, are written as given. The
+**Its figures.** Every figure the library computes is written to 12 significant digits of itself, but a SIP's
+coefficient never to a finer place than 14 digits of its largest coefficient, so that a coefficient that is only a
+remainder of the last bits is written 0. The person's own figures, the bounds, a link's figure and the seeds, are written as given. The
 trials, the calibration trials among them, are drawn from the coefficients as written, so a library recomputes from
-itself. A reader that makes the library again compares it with the one beside the file, treating two figures as equal
+itself. A reader that makes the library again, rounded the same way, compares it with the one beside the file, treating two figures as equal
 when they differ by no more than 2e-11 of the larger (of a SIP's largest coefficient, for a coefficient); when they
 agree, the library beside the file is kept byte for byte. A last digit that differs between two systems therefore
 never makes a run or a decision out of date.
@@ -6250,7 +6253,7 @@ check foresaw is reported as `load`, never a crash.
 | `no-cycle` | error | a quantity that depends on itself under an option, the chain named |
 | `derived-shown` | error | a quantity marked `derived` with no formula and no option's `sets` to show how |
 | `count-unrounded` | warning | a `count` whose formula rounds: the file keeps the fraction |
-| `figure-cited` | error | a `from` that is neither `{ref, field}` nor `{source, where}`; a published figure without its `value` |
+| `figure-cited` | error | a quantity's or an estimate's `from` that is neither `{ref, field}` nor `{source, where}`; a published figure without its `value`. A warning: an estimate marked `observed` that is a range, or that is data with no `from` ("mark it given, or cite the data it is fitted from") |
 | `company-ref` | error | a reference not written `ref:atom/<slug>//<id>`; one when the header names no company, or another company; a company figure without `read: {value, etag, at}` |
 | `option-baseline` | error | options with no baseline, or with two |
 | `option-takes` | error | a `takes` that is not a position of the map, or two positions on one issue; a `leaves` that is not an issue or an objection; an `answers` that is not an issue; any of them not written `map#<node id>`; a map that cannot be read |
@@ -6268,7 +6271,7 @@ check foresaw is reported as `load`, never a crash.
 | `run-current` | warning | a run out of date, with what changed (section 18.9.4); a library that differs from what would be written only within 2e-11 is not a change (section 18.9.3) |
 | `run-recomputes` | error | a current run whose figures do not recompute from the file and the library (at most five named per run), or that cannot be recomputed, with why |
 | `library-derived` | error | a library without a SIP for an estimate, or whose SIP or link does not match the file; a library that does not read, or whose calibration trials do not recompute |
-| `decision-shape` | error | a decision whose `chose` is not an option, whose `over` names what is not another option, with no `because` in words, or resting on what is not a run; a `settled` without `by` and `at` |
+| `decision-shape` | error | a decision whose `chose` is not an option, whose `over` names what is not another option, with no `because` in words, or resting on what is not a run; a `settled` without `by` and `at`; an `on` or a `settled.at` that is not a date of the forms above; a settling before its decision. A warning: a date after today, since a file should not turn wrong with the day or the time zone it is read in (the tools refuse to write one) |
 | `because-from-run` | error | a figure in `because` that its run does not show (section 18.9.5) |
 | `would-change-quantity` | error | a `would-change` that names what is not a quantity |
 | `would-change-moved` | warning | a `would-change` naming a quantity the run shows moving no result |
@@ -6374,7 +6377,7 @@ nodes:
   read:
     model: a6e631afd861e321cc37c734a938adf030179f88d8931cb3d75b39636473957d
     map: {path: bakery.girraph, sha256: 8d198e9b66a239511dfa35796991d792c7695ee9845e0c614374d32577183175}
-    library: {path: bakery.SIPmath, sha256: 1490afb4b2b3cead283522bbf7fdd5bc02fe2fec5ce3eac3a0d560f70cbbe7ef}
+    library: {path: bakery.SIPmath, sha256: 9a7be142bb692c5ed18b05cdb3eb53b037c418e26508fc218583a99e6cc55450}
     company: {}
     streams:
       E:estimate/demand: 1
@@ -6759,8 +6762,9 @@ disagreed and one was corrected, the entry says which.
    checks of its own. The baseline option is "as it is", and an option may carry a `short` name. A run records the
    estimates worth asking about next, by the method `tenths 1`; an option added after a run is let in as "Not run yet",
    and a new run waits for its estimates. Figures in a decision's `because` are checked where they are written in
-   digits, and a decision's day and its settling's may be given, never after today. A library's computed figures are
-   written to 12 significant digits, and a library made again that agrees within 2e-11 is kept byte for byte, so a
+   digits, and a decision's day and its settling's may be given, never after today; a settled decision is not settled
+   again. An estimate fitted from data cites them in `from`. A library's computed figures are written to 12
+   significant digits of themselves, and a library made again that agrees within 2e-11 is kept byte for byte, so a
    run does not go out of date between systems. Yes-or-no events and short tables are left to a later minor edition. In Comprise a problem is linked to one
    company, cites its figures by reference and reads them live, and a steward's acceptance of the decision proposal
    settles the decision. Section 18.8 says passmark where it said target. The conformance corpus carries a Solution To

@@ -10058,7 +10058,7 @@ or a <a class="docs-term" href="#docs-item-t-term-passmark" data-term="T:term/pa
 <tbody>
 <tr>
 <td><code>observed</code></td>
-<td>read from a company or a published source, and cited. An estimate is <code>observed</code> only when its range is fitted from cited data, in the data form; a range a person gives is <code>given</code></td>
+<td>read from a company or a published source, and cited. An estimate is <code>observed</code> only when it is fitted from data that its <code>from</code> cites; a range a person gives is <code>given</code></td>
 </tr>
 <tr>
 <td><code>given</code></td>
@@ -10255,6 +10255,10 @@ estimated under that option and nowhere else.</p>
 <td>the data form: at least three observations, and the <a class="docs-term" href="#docs-item-t-term-metalog" data-term="T:term/metalog" title="A metalog is a smooth distribution given by a few coefficients">metalog</a>'s terms, a whole number from 2 to 16, 5 when absent</td>
 </tr>
 <tr>
+<td><code>from</code></td>
+<td>with data only: where the observations come from, written as a quantity's <code>from</code> is, <code>{source, where}</code> (a published source) or <code>{ref, field}</code> (a company's); it is what makes an <code>observed</code> estimate cited</td>
+</tr>
+<tr>
 <td><code>given</code></td>
 <td><code>{by, on}</code>: who gave or proposed the figures, and on what day; <code>by</code> is <code>the person</code> when no name is given</td>
 </tr>
@@ -10409,7 +10413,9 @@ and what would change it. Here <code>chose</code> is a <a class="docs-term" href
 </table>
 </div>
 <p>A decision's <code>on</code> and a settling's <code>at</code> may be given by the person, for a decision made before it was written down.
-Neither is ever after today, and a settling is never before its decision. With none given, the clock stamps them.</p>
+Neither is ever after today, and a settling is never before its decision. With none given, the clock stamps them.
+A settled decision is not settled again, and nothing un-settles it: the way back is removing the decision, after which
+the solution is found again from the decisions left.</p>
 </section>
 <section class="docs-sec" data-key="S:section/18.9.3" data-scope="">
 <h4 id="docs-sec-18-9-3">18.9.3 The library and the SIPmath standard</h4>
@@ -10436,11 +10442,11 @@ entity the header's <code>library.entity</code> and its variable id the estimate
 <li>in its <code>metadata</code>, the quantity's <code>unit</code> (the standard has no key for units), three calibration trials (<code>Trial1</code>,
 <code>Trial2</code>, <code>Trial3</code>) and the <code>p10</code>, <code>p50</code>, <code>p90</code> and <code>mean</code> of the library's trials.</li>
 </ul>
-<p><strong>Its figures.</strong> Every figure the library computes is written to 12 significant digits: a SIP's coefficients to 12
-digits of its largest coefficient, so that a remainder of the last bits is written 0, and every other figure to 12
-digits of itself. The person's own figures, the bounds, a link's figure and the seeds, are written as given. The
+<p><strong>Its figures.</strong> Every figure the library computes is written to 12 significant digits of itself, but a SIP's
+coefficient never to a finer place than 14 digits of its largest coefficient, so that a coefficient that is only a
+remainder of the last bits is written 0. The person's own figures, the bounds, a link's figure and the seeds, are written as given. The
 trials, the calibration trials among them, are drawn from the coefficients as written, so a library recomputes from
-itself. A reader that makes the library again compares it with the one beside the file, treating two figures as equal
+itself. A reader that makes the library again, rounded the same way, compares it with the one beside the file, treating two figures as equal
 when they differ by no more than 2e-11 of the larger (of a SIP's largest coefficient, for a coefficient); when they
 agree, the library beside the file is kept byte for byte. A last digit that differs between two systems therefore
 never makes a run or a decision out of date.</p>
@@ -10598,7 +10604,7 @@ check foresaw is reported as <code>load</code>, never a crash.</p>
 <tr>
 <td><code>figure-cited</code></td>
 <td>error</td>
-<td>a <code>from</code> that is neither <code>{ref, field}</code> nor <code>{source, where}</code>; a published figure without its <code>value</code></td>
+<td>a quantity's or an estimate's <code>from</code> that is neither <code>{ref, field}</code> nor <code>{source, where}</code>; a published figure without its <code>value</code>. A warning: an estimate marked <code>observed</code> that is a range, or that is data with no <code>from</code> (&quot;mark it given, or cite the data it is fitted from&quot;)</td>
 </tr>
 <tr>
 <td><code>company-ref</code></td>
@@ -10688,7 +10694,7 @@ check foresaw is reported as <code>load</code>, never a crash.</p>
 <tr>
 <td><code>decision-shape</code></td>
 <td>error</td>
-<td>a decision whose <code>chose</code> is not an option, whose <code>over</code> names what is not another option, with no <code>because</code> in words, or resting on what is not a run; a <code>settled</code> without <code>by</code> and <code>at</code></td>
+<td>a decision whose <code>chose</code> is not an option, whose <code>over</code> names what is not another option, with no <code>because</code> in words, or resting on what is not a run; a <code>settled</code> without <code>by</code> and <code>at</code>; an <code>on</code> or a <code>settled.at</code> that is not a date of the forms above; a settling before its decision. A warning: a date after today, since a file should not turn wrong with the day or the time zone it is read in (the tools refuse to write one)</td>
 </tr>
 <tr>
 <td><code>because-from-run</code></td>
@@ -10812,7 +10818,7 @@ nodes:
   read:
     model: a6e631afd861e321cc37c734a938adf030179f88d8931cb3d75b39636473957d
     map: {path: bakery.girraph, sha256: 8d198e9b66a239511dfa35796991d792c7695ee9845e0c614374d32577183175}
-    library: {path: bakery.SIPmath, sha256: 1490afb4b2b3cead283522bbf7fdd5bc02fe2fec5ce3eac3a0d560f70cbbe7ef}
+    library: {path: bakery.SIPmath, sha256: 9a7be142bb692c5ed18b05cdb3eb53b037c418e26508fc218583a99e6cc55450}
     company: {}
     streams:
       E:estimate/demand: 1
@@ -11337,8 +11343,9 @@ Standard's 3.0 shape; 3.0 and 3.1 are read, and <code>Metalog_2_0</code> and <co
 checks of its own. The baseline option is &quot;as it is&quot;, and an option may carry a <code>short</code> name. A run records the
 estimates worth asking about next, by the method <code>tenths 1</code>; an option added after a run is let in as &quot;Not run yet&quot;,
 and a new run waits for its estimates. Figures in a decision's <code>because</code> are checked where they are written in
-digits, and a decision's day and its settling's may be given, never after today. A library's computed figures are
-written to 12 significant digits, and a library made again that agrees within 2e-11 is kept byte for byte, so a
+digits, and a decision's day and its settling's may be given, never after today; a settled decision is not settled
+again. An estimate fitted from data cites them in <code>from</code>. A library's computed figures are written to 12
+significant digits of themselves, and a library made again that agrees within 2e-11 is kept byte for byte, so a
 run does not go out of date between systems. Yes-or-no events and short tables are left to a later minor edition. In Comprise a problem is linked to one
 company, cites its figures by <a class="docs-term" href="#docs-item-t-term-reference" data-term="T:term/reference" title="an id written in a reference field: a foreign key">reference</a> and reads them live, and a steward's acceptance of the decision proposal
 settles the decision. <a class="ref-xref" href="#docs-sec-18-8">Section 18.8</a> says <a class="docs-term" href="#docs-item-t-term-passmark" data-term="T:term/passmark" title="A passmark is what passing means for a problem">passmark</a> where it said target. The conformance corpus carries a Solution To

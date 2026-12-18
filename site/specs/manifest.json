@@ -1,9 +1,9 @@
 {
   "format": "docoes-export/1",
-  "exported": "2026-12-18T02:11:31Z",
+  "exported": "2026-12-18T03:23:18Z",
   "by": "enough/0.9.3",
   "source": {
-    "commit": "1418f2f",
+    "commit": "b6fb8e5",
     "dirty": true
   },
   "css": "docs.css",
@@ -77,7 +77,7 @@
       "lead": "MacroCOSM OES is an OES: a shared grammar and the core built into it",
       "source": {
         "path": "specs/macrocosm-oes.md",
-        "sha256": "37763aac06faac4241157e42f96e2cc437765b756383e7e29f815dd3ac179f48"
+        "sha256": "17915f7d105a43c594cba91228c2f0648000b308202700affe4e674cb17927f4"
       },
       "chapters": [],
       "counts": {
@@ -90,8 +90,8 @@
       "files": {
         "short": {
           "path": "macrocosm-oes/short.html",
-          "sha256": "944c000b1f83061f7ee07361f7697c76e3f3eb0df833b796defba067ea12a3bd",
-          "bytes": 974049
+          "sha256": "5af7f92bbac32fbe9ed27adcdfc4c4e219d31d82366f92321705d5fdff374b97",
+          "bytes": 975141
         },
         "atem": {
           "path": "macrocosm-oes/atem.html",
@@ -100,13 +100,13 @@
         },
         "fabula": {
           "path": "macrocosm-oes/fabula.html",
-          "sha256": "9532310cec78be009b745fc6ead15a6ef89ee7276e5ada078eccb723dee37de5",
-          "bytes": 1237604
+          "sha256": "48ee5f0a225a56d60079394c3ce548f658767103c3ceb25412fde6eca29fd99e",
+          "bytes": 1237748
         },
         "source": {
           "path": "macrocosm-oes/source.md",
-          "sha256": "37763aac06faac4241157e42f96e2cc437765b756383e7e29f815dd3ac179f48",
-          "bytes": 542243
+          "sha256": "17915f7d105a43c594cba91228c2f0648000b308202700affe4e674cb17927f4",
+          "bytes": 543184
         }
       },
       "edition": "0.9.3",
