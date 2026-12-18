@@ -1,9 +1,9 @@
 {
   "format": "docoes-export/1",
-  "exported": "2026-12-17T18:34:59Z",
+  "exported": "2026-12-18T00:05:09Z",
   "by": "enough/0.9.3",
   "source": {
-    "commit": "2b53945",
+    "commit": "d3aa350",
     "dirty": true
   },
   "css": "docs.css",
@@ -77,7 +77,7 @@
       "lead": "MacroCOSM OES is an OES: a shared grammar and the core built into it",
       "source": {
         "path": "specs/macrocosm-oes.md",
-        "sha256": "c6e7688ce3f674a01597b40071ccebcd83cb9302ba4ee77b3a56079e41a506c0"
+        "sha256": "f0c85f4df30e3b23fbc385f27169fa16d3758d214d5ec23359885cd4d4c4ef0c"
       },
       "chapters": [],
       "counts": {
@@ -85,28 +85,28 @@
         "terms": 92,
         "examples": 12,
         "decisions": 99,
-        "reference": 394
+        "reference": 442
       },
       "files": {
         "short": {
           "path": "macrocosm-oes/short.html",
-          "sha256": "e15f597f77f349f7e3181bee424f4b762ad46b8a8e431f91655fa009526acad6",
-          "bytes": 964913
+          "sha256": "8866188891206e45c9831b887c929a09ba8270db4c96a311c3b43c475ffaf46f",
+          "bytes": 967879
         },
         "atem": {
           "path": "macrocosm-oes/atem.html",
-          "sha256": "8437657b088a7334228988492f34437ebfed0ae83010fd922b29e90fb3a3c21d",
-          "bytes": 117521
+          "sha256": "2ba0be2205521731bbd318485546b038a473d1588834867180f4e7ad3d9b987d",
+          "bytes": 125600
         },
         "fabula": {
           "path": "macrocosm-oes/fabula.html",
-          "sha256": "7693b08b160d682b35dd2b2f94cb5b0521ee9d20f25ea14f6f791caca118ff08",
-          "bytes": 1163002
+          "sha256": "cf18298d442fefa14bec5d18a14e533237bb3a32bd9dfc215034316b4ab6a454",
+          "bytes": 1236487
         },
         "source": {
           "path": "macrocosm-oes/source.md",
-          "sha256": "c6e7688ce3f674a01597b40071ccebcd83cb9302ba4ee77b3a56079e41a506c0",
-          "bytes": 534985
+          "sha256": "f0c85f4df30e3b23fbc385f27169fa16d3758d214d5ec23359885cd4d4c4ef0c",
+          "bytes": 537282
         }
       },
       "edition": "0.9.3",
@@ -132,36 +132,36 @@
       "lead": "Thym is the transcognition language that connects OESes, with its compiler and its runtime",
       "source": {
         "path": "specs/thym.md",
-        "sha256": "59875d4095badcac19983956ac08a996aa4fc7abe29615a8da8f042f4ab0070b"
+        "sha256": "df2a2c9f6bd1761923c49db3839f81dd3e90159b65850db215b8abf38d77b702"
       },
       "chapters": [],
       "counts": {
-        "sections": 116,
+        "sections": 117,
         "terms": 21,
         "examples": 1,
-        "decisions": 82,
+        "decisions": 83,
         "reference": 0
       },
       "files": {
         "short": {
           "path": "thym/short.html",
-          "sha256": "087ed693e1ba3a7bd93234afbeab937a05a953f050bb0777c0982b42b7d6243d",
-          "bytes": 461411
+          "sha256": "f262120585f0c0d70d5a0c7f8b936e9119ac873bbb7bff69cc1a25c91b670a54",
+          "bytes": 471778
         },
         "atem": {
           "path": "thym/atem.html",
-          "sha256": "89c43710fe63830a520d0fa1a365c4bd567da17f77e84e8c4b035685332534aa",
-          "bytes": 35744
+          "sha256": "e9102a3c5561d7f67f822fde6cfb7dacf2ca19b6d618b69dfeb02bda2e2a391e",
+          "bytes": 36010
         },
         "fabula": {
           "path": "thym/fabula.html",
-          "sha256": "ce529da16efa2d9950ce5d2f6b946f5b71220f292b712a5a2aacfd5589d9b137",
-          "bytes": 293102
+          "sha256": "6b65ffecb49263ce1e4d7acc4868ef1c065213c67e45b0ff09e2c5ef4aed2ca1",
+          "bytes": 296208
         },
         "source": {
           "path": "thym/source.md",
-          "sha256": "59875d4095badcac19983956ac08a996aa4fc7abe29615a8da8f042f4ab0070b",
-          "bytes": 301813
+          "sha256": "df2a2c9f6bd1761923c49db3839f81dd3e90159b65850db215b8abf38d77b702",
+          "bytes": 310028
         }
       },
       "edition": "0.9.3",
