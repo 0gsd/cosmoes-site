@@ -4637,7 +4637,7 @@ to the passage it was read from, with a residual law for every party that can ac
 A **continuity** is the bounded world a fabulaw is the law of: a fictional setting, a game, a ruleset, an institution,
 or a real body of rules. Its catalog says in one sentence what is inside it.
 
-<!-- term: canon -->
+<!-- term: canon of a continuity -->
 A continuity's **canon** is the texts its law is read from, each named in the fabulaw's `source` as it was read. The
 word here names a continuity's texts; Canon, the home file system, is another thing (section 18.3).
 
@@ -6730,8 +6730,8 @@ disagreed and one was corrected, the entry says which.
    `C:procedure`, `C:law`, `P:gap` and `P:conflict`; `C:structure`, `T:event` and `P:case` take a fabulaw's fields,
    and `P:case` gains `bears`. `force` on a law is a closed list of nine; an `N:requirement` keeps its three.
    A fabulaw is decompiled in stages, by the words the fabula's manifest declares for them: `survey … as law`,
-   `derive … as law`, and `construe … as cast`, `as rank`, `as closure`, `as collide` and `as supply` (Thym, its
-   section 20.14).
+   `derive … as law`, and `construe … as cast`, `as rank`, `as closure`, `as collide` and `as supply`
+   (Thym, its section 20.14).
 2. **Gaps, supplied laws, rulings and conflicts** (section 18.4.11). What the canon leaves unsaid is a gap, open,
    supplied or ruled; a supplied law is a default made where the canon is silent, marked, sourced to its gap, and made
    only when the person asks; the owner's rulings are held by the dialectic's module D with no new field; a conflict
