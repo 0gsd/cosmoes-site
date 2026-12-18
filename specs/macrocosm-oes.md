@@ -3726,7 +3726,7 @@ class, while each field of a class the head states has the head's type and plain
 | `no-judgement` | warning | no difference a `P:fit` lists holds a word of judgement: "trivial", "easy", "intended", "obvious", "famous" |
 | `plain-words` | warning | a stage's `plain`, a stage's `job` and a hinge's `plain` hold no symbol and no one-letter name |
 | `spine-rule-differs` | warning | a candidate of the rule (section 18.4.10) was judged `bookkeeping`, or a lemma with `carries: 0` at depth 3 or more was judged `spine`; a question is raised about each |
-| `closure-whole` | error | in a fabulaw, every party that appears in an act's `by` names a `residual` law, and that law has `residual: true` and binds the party |
+| `closure-whole` | error | in a fabulaw, every party that appears in an act's `by` has a residual law, its own `residual` or, where it names none, its nearest kin's through `is` (section 18.4.11); a residual law a party names has `residual: true` and binds the party |
 | `law-ranked` | error | every law has a rank that is a `C:rank` of the fabulaw, a `force` of the nine and a `says`; no two ranks share a `number` |
 | `breach-said` | error | a duty (`must` or `must-not`) of a breakable rank has `breach`: what follows, `none`, or `{pending: "…"}` |
 | `quantity-moved` | error | every quantity has `starts`; a quantity that is not `fixed` is written by some law; a `floor` or a `ceiling` says what happens `then`. A quantity no law reads or writes is a note |
@@ -3735,7 +3735,7 @@ class, while each field of a class the head states has the head's type and plain
 | `discretion-held` | error | a `left-to` names `who` |
 | `procedure-whole` | error | a procedure's steps are numbered from 1 with no gap, each step is a step `of` that procedure and has an `agent`; the procedure has `starts` and `ends` |
 | `conflict-settled` | error | a conflict names a law and has two sides, two laws or two passages of one law; settled by `nothing`, it names the question that asks; settled otherwise, it says what prevails in `wins` |
-| `counts-agree` | error | in a fabulaw, the catalog's `counts` and `closure` agree with the items, recounted by rule |
+| `counts-agree` | error | in a fabulaw, the catalog holds `counts` and `closure`, and both agree with the items, recounted by rule; a fabulaw with no `counts` is an error |
 | `exception-points` | error | every `unless` has `when` and `then`; the law it names is not of a lower rank than the law it excepts |
 | `case-bears` | error | every case has `given`, `expect` and at least one law in `bears` |
 | `supplied-said` | error | every supplied law is named by a gap's `closed-by` and names that gap in its sources; a gap is `open` exactly when nothing closes it |
@@ -3753,7 +3753,8 @@ writes, every statement's yield, the stages and the teaching order, the worked e
 reached lemma's role, the fit, holds it only once the fabulam says it is whole, `derived.completeness: full`, or once
 that layer has begun: one yield, one stage, one verdict, one role or one fit is there. What is there is always held to
 its shape. `hinge-whole`, `fields-whole` and `counts-agree` ask nothing of a fabulam that lacks what they read: a
-fabulam with no hinge is whole, and one with no `counts`, as an earlier edition built it, passes. The four warnings
+fabulam with no hinge is whole, and one with no `counts`, as an earlier edition built it, passes; a fabulaw with no
+`counts` does not, since no edition built one without them. The four warnings
 prompt a person, and are never a gate. None of the checks judges whether the mathematics
 is right. A fabulam is held to its source, and a pshort to its fabulam, by named checks of Thym
 (https://thym.cosmoes.org/), its section 7.3, which the moves of its section 20.13 keep.
@@ -4799,7 +4800,9 @@ in the continuity is left with no law that speaks to it.
 A **residual law** is the law that holds for a party when no other law speaks: a `C:law` with `residual: true` that
 binds the party, named in the party's `residual`.
 
-A party that appears in any act's `by` names its residual law, and the catalog's `closure` lists them all. A residual
+A party that appears in any act's `by` has a residual law, and the catalog's `closure` lists them all. A party names
+its own in `residual`; a party that names none inherits the residual law of its nearest kin through `is`, the
+parties it is, nearest first: a dealer who names none falls to the player's. A residual
 law is short, and as often deduced as stated: in a card game "on a turn, a player either plays a card or passes" for
 the player whose turn it is, and "where no written rule speaks, the players may do what they agree" for everyone else.
 Closure is what lets a world run: no state can be reached in which nothing says what happens.
@@ -4819,7 +4822,7 @@ The **bearing** on a party, in some reaches, is every law that can come to bear 
    the alley, and asking about the city alone does not bring in a law of the alley alone;
 4. ordered by rank, then in the order of the file; with each law, its `unless`, its `breach`, the conflicts that name
    it, the gaps `near` it and the cases that exercise it;
-5. and the party's residual law, last.
+5. and the party's residual law, its own or its nearest kin's, last.
 
 A caller may narrow further by state, a quantity near a threshold or a suit pending. That is the caller's matter; a
 fabulaw's part ends at reaches.
@@ -4887,8 +4890,12 @@ table in `values` and its rows' fields in `fields`; `T:event` a step of a proced
 **The rulebook.** Told by rule, a fabulaw gives its rulebook, in this order: the continuity and its counts; the ranks;
 the parties and their residual laws; the laws, rank by rank, each with its exceptions, its breach and its source; the
 quantities; the procedures, step by step; the acts; the things; the gaps, by state; the conflicts; the cases; the open
-questions; the rulings, with the session's answers; and the terms. A rulebook for one party is the same, narrowed by
-bearing: what a player, a judge or a newcomer needs. Every rulebook opens with this line, word for word:
+questions; the rulings, with the session's answers; and the terms. Four of its headings are these, word for word:
+"Laws with no rank", "What the canon leaves unsaid", "Where laws or passages collide" and "Worked cases". Under the
+rulings, each session is told in a line that opens "Session". A rulebook for one party is the same, narrowed by bearing:
+what a player, a judge or a newcomer needs. The laws that bind no one bear on every party, and a party's rulebook
+prints them in full under their ranks, as it prints the laws that bind the party. Its residual law comes last, under
+the heading "When no other law speaks". Every rulebook opens with this line, word for word:
 
 > Compiled by rule from the fabulaw. A reading of the law, not legal advice, and it settles nothing.
 
@@ -4914,15 +4921,21 @@ for a later edition.
 | 2 cast | each part | terms, entities, parties, reaches, things, quantities | a model, one part at a time |
 | 3 laws | each part, with the cast | acts, procedures and their steps, laws with their spans | a model, one part at a time |
 | 4 rank | all the laws | the ranks; each law's rank; the `unless` links | a model, once; then the checks |
-| 5 closure | the parties and the acts | residual laws; gaps from every `{pending: "…"}` and every act no law governs | rule finds them, a model words them |
+| 5 closure | the parties and the acts | residual laws, each a new law or a law already read; gaps from every `{pending: "…"}` and every act no law governs | rule finds them, a model words them |
 | 6 collide | laws that share an `of`, a `reads` or a `writes` | conflicts | rule proposes pairs, a model judges each |
 | 7 supply | the open gaps | supplied laws, only when the person asks for `supply: defaults` | a model, one gap at a time |
 | 8 cases | the laws with formulas | worked cases | a model proposes `given`; the numbers are computed by rule (section 18.4.12) |
 | 9 ask | the gaps and the conflicts | questions | rule |
 | 10 settle | a session's answers | laws given by ruling, the gaps' states, the conflicts' `wins`, the session | rule (section 18.6); a model only to word a law an answer makes new |
 
-The moves that run the stages are Thym's (https://thym.cosmoes.org/). A fabulaw is made only when a person asks for
-one, from texts already on their disk, as every fabula is (section 18.4.3).
+The moves that run the stages are Thym's (https://thym.cosmoes.org/), its section 20.14, and the manifest declares
+their words: stage 1 is `survey … as law`, stage 3 `derive … as law`, stages 2, 4, 5, 6 and 7 are `construe … as
+cast`, `as rank`, `as closure`, `as collide` and `as supply`, and stage 9 is `question` of the fabulaw. Each stage is
+one program of `decompile-fabulaw`: `survey-the-canon`, `cast-the-continuity`, `read-the-laws`, `rank-the-laws`,
+`close-the-laws`, `collide-the-laws`, `supply-the-defaults` and `raise-the-questions`. Stages 8 and 10 have no program
+in this edition: a person writes the cases, and a session is settled as section 18.6 says. At stage 5 a party's
+residual law may be a law already read, so that two laws never say one thing. A fabulaw is made only when a person
+asks for one, from texts already on their disk, as every fabula is (section 18.4.3).
 
 #### 18.4.12 Formulas
 
@@ -5022,6 +5035,10 @@ the case follows.
 |---|---|
 | `formula-names` | every `formula` field is one of the three things above; every name in a formula is a quantity's symbol, a name the formula sets, or a function; a law's `reads` and `writes` are exactly the symbols its formula reads and sets. The `{prose: …}` formulas are counted, in a note |
 | `case-recomputed` | for every case with a number in `expect`, the formulas of the laws it `bears` and of the laws its procedure's steps apply, run over its `given` in its procedure's order, or with no order when it names none (above), give each expected number to the places the case states. A mismatch is an error; an expected value no formula reaches is a note |
+
+A case recomputes **whole** when every key of its `expect` is reached by a formula and agrees. A key that is not a name,
+one written with spaces, is never reached, so a case that holds one is not whole; when a host counts its cases, it
+counts as whole only these.
 
 ### 18.5 doc: documents (DocOES)
 
@@ -6078,17 +6095,21 @@ disagreed and one was corrected, the entry says which.
 1. **The fabulaw** (sections 18.1, 18.4, 18.4.1, 18.4.2, 18.4.4 and 18.4.11, new terms). A fifth flavour of the
    fabula, for the laws of a continuity: a fictional world, a game, a ruleset or an institution, read from its canon
    and enumerated as laws, each with its force, its rank, the parties it binds, where it applies, its exceptions and
-   what follows a breach. Every party that acts names a residual law, so the laws that bear on a party in some reaches
-   can be listed whole, by rule. The catalog gains `continuity` and `closure`, `counts` nineteen keys of a fabulaw's,
+   what follows a breach. Every party that acts has a residual law, its own or its nearest kin's through `is`, so the
+   laws that bear on a party in some reaches can be listed whole, by rule. The catalog gains `continuity` and `closure`, `counts` nineteen keys of a fabulaw's,
    and `source` a fifth form, the canon. New kinds `C:rank`, `C:party`, `C:reach`, `C:quantity`, `C:act`,
    `C:procedure`, `C:law`, `P:gap` and `P:conflict`; `C:structure`, `T:event` and `P:case` take a fabulaw's fields,
    and `P:case` gains `bears`. `force` on a law is a closed list of nine; an `N:requirement` keeps its three.
+   A fabulaw is decompiled in stages, by the words the fabula's manifest declares for them: `survey … as law`,
+   `derive … as law`, and `construe … as cast`, `as rank`, `as closure`, `as collide` and `as supply` (Thym, its
+   section 20.14).
 2. **Gaps, supplied laws, rulings and conflicts** (section 18.4.11). What the canon leaves unsaid is a gap, open,
    supplied or ruled; a supplied law is a default made where the canon is silent, marked, sourced to its gap, and made
    only when the person asks; the owner's rulings are held by the dialectic's module D with no new field; a conflict
    between two laws, or between two passages that state one law, says how it is settled and what prevails.
 3. **The rulebook** (sections 18.4.1, 18.4.4 and 18.4.11, a new term). A fabulaw's short, the law told by rule for
-   reading, whole or narrowed to one party by bearing, recorded in `shorts`. No model writes it.
+   reading, whole or narrowed to one party by bearing, recorded in `shorts`. No model writes it. A party's rulebook
+   prints in full the laws that bind no one, under their ranks.
 4. **The fabulaw's checks** (section 18.4.8). New checks `closure-whole`, `law-ranked`, `breach-said`,
    `quantity-moved`, `act-governed` (a note), `power-held`, `discretion-held`, `procedure-whole`, `conflict-settled`,
    `counts-agree`, `exception-points`, `case-bears`, `supplied-said` and `ruling-said`. `flavour` takes five values.

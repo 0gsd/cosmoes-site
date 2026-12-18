@@ -6379,12 +6379,12 @@ them passing with no error; its old name, <code>emf-checks</code>, is read where
 <tr>
 <td><code>closure-whole</code></td>
 <td>error</td>
-<td>in a <a class="docs-term" href="#docs-item-t-term-fabulaw" data-term="T:term/fabulaw" title="A fabulaw is the fabula of a continuity's laws">fabulaw</a>, every <a class="docs-term" href="#docs-item-t-term-party" data-term="T:term/party" title="A party, in a fabulaw, is whoever can be bound by a law or can…">party</a> that appears in an <a class="docs-term" href="#docs-item-t-term-act" data-term="T:term/act" title="An act, in a fabulaw, is something a party can do, a C:act">act</a>'s <code>by</code> names a <code>residual</code> <a class="docs-term" href="#docs-item-t-term-law" data-term="T:term/law" title="A law, in a fabulaw, is one rule of the continuity, a C:law">law</a>, and that law has <code>residual: true</code> and binds the party</td>
+<td>in a <a class="docs-term" href="#docs-item-t-term-fabulaw" data-term="T:term/fabulaw" title="A fabulaw is the fabula of a continuity's laws">fabulaw</a>, every <a class="docs-term" href="#docs-item-t-term-party" data-term="T:term/party" title="A party, in a fabulaw, is whoever can be bound by a law or can…">party</a> that appears in an <a class="docs-term" href="#docs-item-t-term-act" data-term="T:term/act" title="An act, in a fabulaw, is something a party can do, a C:act">act</a>'s <code>by</code> has a <a class="docs-term" href="#docs-item-t-term-residual-law" data-term="T:term/residual-law" title="A residual law is the law that holds for a party when no other law…">residual law</a>, its own <code>residual</code> or, where it names none, its nearest kin's through <code>is</code> (<a class="ref-xref" href="#docs-sec-18-4-11">section 18.4.11</a>); a residual law a party names has <code>residual: true</code> and binds the party</td>
 </tr>
 <tr>
 <td><code>law-ranked</code></td>
 <td>error</td>
-<td>every law has a <a class="docs-term" href="#docs-item-t-term-rank" data-term="T:term/rank" title="A rank, in a fabulaw, is a level of authority, a C:rank">rank</a> that is a <code>C:rank</code> of the fabulaw, a <code>force</code> of the nine and a <code>says</code>; no two ranks share a <code>number</code></td>
+<td>every <a class="docs-term" href="#docs-item-t-term-law" data-term="T:term/law" title="A law, in a fabulaw, is one rule of the continuity, a C:law">law</a> has a <a class="docs-term" href="#docs-item-t-term-rank" data-term="T:term/rank" title="A rank, in a fabulaw, is a level of authority, a C:rank">rank</a> that is a <code>C:rank</code> of the fabulaw, a <code>force</code> of the nine and a <code>says</code>; no two ranks share a <code>number</code></td>
 </tr>
 <tr>
 <td><code>breach-said</code></td>
@@ -6399,7 +6399,7 @@ them passing with no error; its old name, <code>emf-checks</code>, is read where
 <tr>
 <td><code>act-governed</code></td>
 <td>note</td>
-<td>an act no law names in <code>of</code> falls to its parties' <a class="docs-term" href="#docs-item-t-term-residual-law" data-term="T:term/residual-law" title="A residual law is the law that holds for a party when no other law…">residual laws</a></td>
+<td>an act no law names in <code>of</code> falls to its parties' residual laws</td>
 </tr>
 <tr>
 <td><code>power-held</code></td>
@@ -6424,7 +6424,7 @@ them passing with no error; its old name, <code>emf-checks</code>, is read where
 <tr>
 <td><code>counts-agree</code></td>
 <td>error</td>
-<td>in a fabulaw, the catalog's <code>counts</code> and <code>closure</code> agree with the items, recounted by rule</td>
+<td>in a fabulaw, the catalog holds <code>counts</code> and <code>closure</code>, and both agree with the items, recounted by rule; a fabulaw with no <code>counts</code> is an error</td>
 </tr>
 <tr>
 <td><code>exception-points</code></td>
@@ -6465,7 +6465,8 @@ writes, every statement's yield, the stages and the teaching order, the worked e
 reached lemma's role, the fit, holds it only once the fabulam says it is whole, <code>derived.completeness: full</code>, or once
 that layer has begun: one yield, one stage, one verdict, one role or one fit is there. What is there is always held to
 its shape. <code>hinge-whole</code>, <code>fields-whole</code> and <code>counts-agree</code> ask nothing of a fabulam that lacks what they read: a
-fabulam with no hinge is whole, and one with no <code>counts</code>, as an earlier edition built it, passes. The four warnings
+fabulam with no hinge is whole, and one with no <code>counts</code>, as an earlier edition built it, passes; a fabulaw with no
+<code>counts</code> does not, since no edition built one without them. The four warnings
 prompt a person, and are never a gate. None of the checks judges whether the mathematics
 is right. A fabulam is held to its source, and a <a class="docs-term" href="#docs-item-t-term-pshort" data-term="T:term/pshort" title="A pshort is a fabulam's short">pshort</a> to its fabulam, by named checks of Thym
 (https://thym.cosmoes.org/), its section 7.3, which the moves of its section 20.13 keep.</p>
@@ -8210,7 +8211,9 @@ one of <code>source.texts</code>. Provenance sources are locators in the same te
 in the continuity is left with no law that speaks to it.</p>
 <p>A <strong>residual law</strong> is the law that holds for a party when no other law speaks: a <code>C:law</code> with <code>residual: true</code> that
 binds the party, named in the party's <code>residual</code>.</p>
-<p>A party that appears in any act's <code>by</code> names its residual law, and the catalog's <code>closure</code> lists them all. A residual
+<p>A party that appears in any act's <code>by</code> has a residual law, and the catalog's <code>closure</code> lists them all. A party names
+its own in <code>residual</code>; a party that names none inherits the residual law of its nearest kin through <code>is</code>, the
+parties it is, nearest first: a dealer who names none falls to the player's. A residual
 law is short, and as often deduced as stated: in a card game &quot;on a turn, a player either plays a card or passes&quot; for
 the player whose turn it is, and &quot;where no written rule speaks, the players may do what they agree&quot; for everyone else.
 Closure is what lets a world run: no state can be reached in which nothing says what happens.</p>
@@ -8226,7 +8229,7 @@ holds when that reach is given, or when a given reach lies <code>within</code> i
 the alley, and asking about the city alone does not bring in a law of the alley alone;</li>
 <li>ordered by rank, then in the order of the file; with each law, its <code>unless</code>, its <code>breach</code>, the conflicts that name
 it, the gaps <code>near</code> it and the cases that exercise it;</li>
-<li>and the party's residual law, last.</li>
+<li>and the party's residual law, its own or its nearest kin's, last.</li>
 </ol>
 <p>A caller may narrow further by state, a quantity near a threshold or a suit pending. That is the caller's matter; a
 fabulaw's <a class="docs-term" href="#docs-item-t-term-part" data-term="T:term/part" title="a top-level division of a volume (Comprise: concern, atom)">part</a> ends at reaches.</p>
@@ -8323,8 +8326,12 @@ table in <code>values</code> and its rows' fields in <code>fields</code>; <code>
 <p><strong>The rulebook.</strong> Told by rule, a fabulaw gives its rulebook, in this order: the continuity and its counts; the ranks;
 the parties and their residual laws; the laws, rank by rank, each with its exceptions, its breach and its source; the
 quantities; the procedures, step by step; the acts; the things; the gaps, by state; the conflicts; the cases; the <a class="docs-term" href="#docs-item-t-term-open-question" data-term="T:term/open-question" title="a value nobody has yet given, written where the value would go">open
-questions</a>; the rulings, with the session's answers; and the terms. A rulebook for one party is the same, narrowed by
-bearing: what a player, a judge or a newcomer needs. Every rulebook opens with this line, word for word:</p>
+questions</a>; the rulings, with the session's answers; and the terms. Four of its headings are these, word for word:
+&quot;Laws with no rank&quot;, &quot;What the canon leaves unsaid&quot;, &quot;Where laws or passages collide&quot; and &quot;Worked cases&quot;. Under the
+rulings, each session is told in a line that opens &quot;Session&quot;. A rulebook for one party is the same, narrowed by bearing:
+what a player, a judge or a newcomer needs. The laws that bind no one bear on every party, and a party's rulebook
+prints them in full under their ranks, as it prints the laws that bind the party. Its residual law comes last, under
+the heading &quot;When no other law speaks&quot;. Every rulebook opens with this line, word for word:</p>
 <blockquote>
 <p>Compiled by rule from the fabulaw. A reading of the law, not legal advice, and it settles nothing.</p>
 </blockquote>
@@ -8380,7 +8387,7 @@ any stage.</li>
 <tr>
 <td>5 closure</td>
 <td>the parties and the acts</td>
-<td>residual laws; gaps from every <code>{pending: &quot;…&quot;}</code> and every act no law governs</td>
+<td>residual laws, each a new law or a law already read; gaps from every <code>{pending: &quot;…&quot;}</code> and every act no law governs</td>
 <td>rule finds them, a model words them</td>
 </tr>
 <tr>
@@ -8416,8 +8423,13 @@ any stage.</li>
 </tbody>
 </table>
 </div>
-<p>The moves that run the stages are Thym's (https://thym.cosmoes.org/). A fabulaw is made only when a person asks for
-one, from texts already on their disk, as every fabula is (<a class="ref-xref" href="#docs-sec-18-4-3">section 18.4.3</a>).</p>
+<p>The moves that run the stages are Thym's (https://thym.cosmoes.org/), its section 20.14, and the <a class="docs-term" href="#docs-item-t-term-manifest" data-term="T:term/manifest" title="the machine-readable declaration of a format, a built-in or a MiniCOSM">manifest</a> declares
+their words: stage 1 is <code>survey … as law</code>, stage 3 <code>derive … as law</code>, stages 2, 4, 5, 6 and 7 are <code>construe … as cast</code>, <code>as rank</code>, <code>as closure</code>, <code>as collide</code> and <code>as supply</code>, and stage 9 is <code>question</code> of the fabulaw. Each stage is
+one program of <code>decompile-fabulaw</code>: <code>survey-the-canon</code>, <code>cast-the-continuity</code>, <code>read-the-laws</code>, <code>rank-the-laws</code>,
+<code>close-the-laws</code>, <code>collide-the-laws</code>, <code>supply-the-defaults</code> and <code>raise-the-questions</code>. Stages 8 and 10 have no program
+in this edition: a person writes the cases, and a session is settled as <a class="ref-xref" href="#docs-sec-18-6">section 18.6</a> says. At stage 5 a party's
+residual law may be a law already read, so that two laws never say one thing. A fabulaw is made only when a person
+asks for one, from texts already on their disk, as every fabula is (<a class="ref-xref" href="#docs-sec-18-4-3">section 18.4.3</a>).</p>
 </section>
 <section class="docs-sec" data-key="S:section/18.4.12" data-scope="">
 <h4 id="docs-sec-18-4-12">18.4.12 Formulas</h4>
@@ -8545,6 +8557,9 @@ the case follows.</p>
 </tbody>
 </table>
 </div>
+<p>A case recomputes <strong>whole</strong> when every key of its <code>expect</code> is reached by a formula and agrees. A key that is not a name,
+one written with spaces, is never reached, so a case that holds one is not whole; when a host counts its cases, it
+counts as whole only these.</p>
 </section>
 <section class="docs-sec" data-key="S:section/18.5" data-scope="">
 <h3 id="docs-sec-18-5" data-toc="3">18.5 doc: documents (DocOES)</h3>
@@ -10114,17 +10129,21 @@ disagreed and one was corrected, the entry says which.</p>
 <li><strong>The <a class="docs-term" href="#docs-item-t-term-fabulaw" data-term="T:term/fabulaw" title="A fabulaw is the fabula of a continuity's laws">fabulaw</a></strong> (<a class="ref-xref" href="#docs-sec-18-1">sections 18.1</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-18-4">18.4</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-1">18.4.1</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-2">18.4.2</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-4">18.4.4</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-11">18.4.11</a>, new terms). A fifth <a class="docs-term" href="#docs-item-t-term-flavour" data-term="T:term/flavour" title="A fabula's flavour is the kind of input it is the fabula of">flavour</a> of the
 <a class="docs-term" href="#docs-item-t-term-fabula" data-term="T:term/fabula" title="A fabula enumerates all the inspiration, meaning, intent, construction">fabula</a>, for the <a class="docs-term" href="#docs-item-t-term-law" data-term="T:term/law" title="A law, in a fabulaw, is one rule of the continuity, a C:law">laws</a> of a <a class="docs-term" href="#docs-item-t-term-continuity" data-term="T:term/continuity" title="A continuity is the bounded world a fabulaw is the law of">continuity</a>: a fictional world, a game, a ruleset or an institution, read from its <a class="docs-term" href="#docs-item-t-term-canon" data-term="T:term/canon" title="Canon is MacroCOSM's home file system">canon</a>
 and enumerated as laws, each with its <a class="docs-term" href="#docs-item-t-term-force" data-term="T:term/force" title="A law's force is what kind of law it is">force</a>, its <a class="docs-term" href="#docs-item-t-term-rank" data-term="T:term/rank" title="A rank, in a fabulaw, is a level of authority, a C:rank">rank</a>, the parties it binds, where it applies, its exceptions and
-what follows a <a class="docs-term" href="#docs-item-t-term-breach" data-term="T:term/breach" title="A breach is a party's acting against a duty">breach</a>. Every <a class="docs-term" href="#docs-item-t-term-party" data-term="T:term/party" title="A party, in a fabulaw, is whoever can be bound by a law or can…">party</a> that <a class="docs-term" href="#docs-item-t-term-act" data-term="T:term/act" title="An act, in a fabulaw, is something a party can do, a C:act">acts</a> names a <a class="docs-term" href="#docs-item-t-term-residual-law" data-term="T:term/residual-law" title="A residual law is the law that holds for a party when no other law…">residual law</a>, so the laws that bear on a party in some <a class="docs-term" href="#docs-item-t-term-reach" data-term="T:term/reach" title="A reach, in a fabulaw, is a place, a time, a phase">reaches</a>
-can be listed whole, by rule. The <a class="docs-term" href="#docs-item-t-term-catalog" data-term="T:term/catalog" title="the file at the root of a volume that declares the format and says what…">catalog</a> gains <code>continuity</code> and <code>closure</code>, <code>counts</code> nineteen keys of a fabulaw's,
+what follows a <a class="docs-term" href="#docs-item-t-term-breach" data-term="T:term/breach" title="A breach is a party's acting against a duty">breach</a>. Every <a class="docs-term" href="#docs-item-t-term-party" data-term="T:term/party" title="A party, in a fabulaw, is whoever can be bound by a law or can…">party</a> that <a class="docs-term" href="#docs-item-t-term-act" data-term="T:term/act" title="An act, in a fabulaw, is something a party can do, a C:act">acts</a> has a <a class="docs-term" href="#docs-item-t-term-residual-law" data-term="T:term/residual-law" title="A residual law is the law that holds for a party when no other law…">residual law</a>, its own or its nearest kin's through <code>is</code>, so the
+laws that bear on a party in some <a class="docs-term" href="#docs-item-t-term-reach" data-term="T:term/reach" title="A reach, in a fabulaw, is a place, a time, a phase">reaches</a> can be listed whole, by rule. The <a class="docs-term" href="#docs-item-t-term-catalog" data-term="T:term/catalog" title="the file at the root of a volume that declares the format and says what…">catalog</a> gains <code>continuity</code> and <code>closure</code>, <code>counts</code> nineteen keys of a fabulaw's,
 and <code>source</code> a fifth form, the canon. New <a class="docs-term" href="#docs-item-t-term-kind" data-term="T:term/kind" title="a table">kinds</a> <code>C:rank</code>, <code>C:party</code>, <code>C:reach</code>, <code>C:quantity</code>, <code>C:act</code>,
 <code>C:procedure</code>, <code>C:law</code>, <code>P:gap</code> and <code>P:conflict</code>; <code>C:structure</code>, <code>T:event</code> and <code>P:case</code> take a fabulaw's <a class="docs-term" href="#docs-item-t-term-field" data-term="T:term/field" title="a column">fields</a>,
-and <code>P:case</code> gains <code>bears</code>. <code>force</code> on a law is a closed list of nine; an <code>N:requirement</code> keeps its three.</li>
+and <code>P:case</code> gains <code>bears</code>. <code>force</code> on a law is a closed list of nine; an <code>N:requirement</code> keeps its three.
+A fabulaw is decompiled in stages, by the words the fabula's <a class="docs-term" href="#docs-item-t-term-manifest" data-term="T:term/manifest" title="the machine-readable declaration of a format, a built-in or a MiniCOSM">manifest</a> declares for them: <code>survey … as law</code>,
+<code>derive … as law</code>, and <code>construe … as cast</code>, <code>as rank</code>, <code>as closure</code>, <code>as collide</code> and <code>as supply</code> (Thym, its
+section 20.14).</li>
 <li><strong><a class="docs-term" href="#docs-item-t-term-gap" data-term="T:term/gap" title="A gap is what the canon leaves unsaid, a P:gap">Gaps</a>, <a class="docs-term" href="#docs-item-t-term-supplied-law" data-term="T:term/supplied-law" title="A supplied law is a default made where the canon is silent">supplied laws</a>, <a class="docs-term" href="#docs-item-t-term-ruling" data-term="T:term/ruling" title="A ruling says what an entailment must keep of one thing the program does">rulings</a> and <a class="docs-term" href="#docs-item-t-term-conflict" data-term="T:term/conflict" title="A conflict is a collision, a P:conflict">conflicts</a></strong> (<a class="ref-xref" href="#docs-sec-18-4-11">section 18.4.11</a>). What the canon leaves unsaid is a gap, open,
 supplied or ruled; a supplied law is a default made where the canon is silent, marked, sourced to its gap, and made
 only when the person asks; the owner's rulings are held by the <a class="docs-term" href="#docs-item-t-term-dialectic" data-term="T:term/dialectic" title="The dialectic is the core's one primitive for asking a person what a source means…">dialectic</a>'s <a class="docs-term" href="#docs-item-t-term-module" data-term="T:term/module" title="a group of kinds: a group of tables">module</a> D with no new field; a conflict
 between two laws, or between two passages that state one law, says how it is settled and what prevails.</li>
 <li><strong>The <a class="docs-term" href="#docs-item-t-term-rulebook" data-term="T:term/rulebook" title="A rulebook is a fabulaw's short">rulebook</a></strong> (<a class="ref-xref" href="#docs-sec-18-4-1">sections 18.4.1</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-4">18.4.4</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-18-4-11">18.4.11</a>, a new term). A fabulaw's <a class="docs-term" href="#docs-item-t-term-short" data-term="T:term/short" title="A short of a text is an entailment of the text's fabula, compiled from it">short</a>, the law told by rule for
-reading, whole or narrowed to one party by <a class="docs-term" href="#docs-item-t-term-bearing" data-term="T:term/bearing" title="The bearing on a party, in some reaches">bearing</a>, recorded in <code>shorts</code>. No model writes it.</li>
+reading, whole or narrowed to one party by <a class="docs-term" href="#docs-item-t-term-bearing" data-term="T:term/bearing" title="The bearing on a party, in some reaches">bearing</a>, recorded in <code>shorts</code>. No model writes it. A party's rulebook
+prints in full the laws that bind no one, under their ranks.</li>
 <li><strong>The fabulaw's <a class="docs-term" href="#docs-item-t-term-checks" data-term="T:term/checks" title="the constraints of the database, run over the whole volume">checks</a></strong> (<a class="ref-xref" href="#docs-sec-18-4-8">section 18.4.8</a>). New checks <code>closure-whole</code>, <code>law-ranked</code>, <code>breach-said</code>,
 <code>quantity-moved</code>, <code>act-governed</code> (a note), <code>power-held</code>, <code>discretion-held</code>, <code>procedure-whole</code>, <code>conflict-settled</code>,
 <code>counts-agree</code>, <code>exception-points</code>, <code>case-bears</code>, <code>supplied-said</code> and <code>ruling-said</code>. <code>flavour</code> takes five values.</li>
@@ -10160,7 +10179,7 @@ aside, and the audit says each comment in words of its own. What an instance at 
 A head does not copy a reliance whose <code>lean</code> names a declaration the head holds.</li>
 <li><strong>Comprise's words</strong> (<a class="ref-xref" href="#docs-sec-12-1">sections 12.1</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-12-6">12.6</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-13-3">13.3</a>, <a class="ref-xref ref-xref-num" href="#docs-sec-18-2">18.2</a> and <a class="ref-xref ref-xref-num" href="#docs-sec-19-1">19.1</a>, and the appendix). Comprise <a class="docs-term" href="#docs-item-t-term-oes" data-term="T:term/oes" title="stands for organizational enumeration system">OES</a> no longer says
 <em>equilibrium</em>: its product tree holds together, by six hub conditions, and its flows keep up, by flow-continuity;
-it has fifteen rules and two verdicts. This text follows, and the <a class="docs-term" href="#docs-item-t-term-manifest" data-term="T:term/manifest" title="the machine-readable declaration of a format, a built-in or a MiniCOSM">manifest</a>'s <code>checks</code> row names <code>hub-conditions</code>
+it has fifteen rules and two verdicts. This text follows, and the manifest's <code>checks</code> row names <code>hub-conditions</code>
 where it named <code>equilibrium</code>.</li>
 </ol>
 <p><strong>Edition 0.9.2 · 2026-12-03.</strong> The fabulam is revised: it can tell a trade, a head tells the proof, and what was read is counted.</p>
