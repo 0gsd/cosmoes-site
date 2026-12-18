@@ -6013,7 +6013,7 @@ The person gives the numbers. A readvisor (enough's probability-manager) may pro
 | `takes` | positions of the map, `map#p2`; one at most on any issue: two positions on one issue are two options |
 | `leaves` | issues of the map the option does not answer, and objections it leaves standing, `map#q3`, `map#a4` |
 | `sets` | a formula setting declared quantities under this option (`cost = oven_price / 8 + oven_power`); every name it sets is a quantity's symbol |
-| `short` | optional: a short name for the option, for a screen with little room; with none, a screen cuts the full `name` and ends it with an ellipsis |
+| `short` | optional: a short name for the option, for a screen with little room, on one line and shorter than its `name` (`identity-min` reports one that is not); with none, a screen cuts the full `name` and ends it with an ellipsis |
 
 **`E:quantity`.**
 
