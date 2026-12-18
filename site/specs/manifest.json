@@ -1,9 +1,9 @@
 {
   "format": "docoes-export/1",
-  "exported": "2026-12-18T15:43:36Z",
-  "by": "enough/0.9.3",
+  "exported": "2026-12-18T19:07:42Z",
+  "by": "enough/0.9.4",
   "source": {
-    "commit": "217b8e5",
+    "commit": "02df36d",
     "dirty": false
   },
   "css": "docs.css",
@@ -17,28 +17,28 @@
     {
       "slug": "oes",
       "name": "The OES specifications",
-      "version": "0.9.3",
+      "version": "0.9.4",
       "lang": "en",
       "id": "doc/oes",
       "oes": "doc/1",
       "lead": "An OES, an organizational enumeration system, describes a domain by enumerating everything in it",
       "source": {
         "path": "specs/oes.md",
-        "sha256": "ec5bc1129019ef64def0ad7bad750c48b22f24051137ed93a7092d5a26f72e60"
+        "sha256": "24ae0a5c0385a4c90cd3e5deac3ab3249eafdca8d4c5b00fa52d3bfa2460172c"
       },
       "chapters": [],
       "counts": {
         "sections": 15,
         "terms": 21,
         "examples": 0,
-        "decisions": 8,
+        "decisions": 9,
         "reference": 0
       },
       "files": {
         "short": {
           "path": "oes/short.html",
-          "sha256": "2ceca7a744b570956182e1db5c9183c35aec162e21ac53569230bd1efc05f97e",
-          "bytes": 38413
+          "sha256": "5559fe150d3c61cd5a7b6dc3a817e994bd968fa52bf6c7c21cb93069e5e80e26",
+          "bytes": 38790
         },
         "atem": {
           "path": "oes/atem.html",
@@ -47,19 +47,19 @@
         },
         "fabula": {
           "path": "oes/fabula.html",
-          "sha256": "38dcfd1e2412630760dd3338ea5dc592259b9f4baee6ab6e25b3ed1af1d27fab",
-          "bytes": 50557
+          "sha256": "519c941866711bd47868266099c932429396e4ac6bbb7c48855b0c87e2aad621",
+          "bytes": 52153
         },
         "source": {
           "path": "oes/source.md",
-          "sha256": "ec5bc1129019ef64def0ad7bad750c48b22f24051137ed93a7092d5a26f72e60",
-          "bytes": 19573
+          "sha256": "24ae0a5c0385a4c90cd3e5deac3ab3249eafdca8d4c5b00fa52d3bfa2460172c",
+          "bytes": 19872
         }
       },
-      "edition": "0.9.3",
+      "edition": "0.9.4",
       "describes": {},
       "host": "cosmoes.org",
-      "revised": "2026-12-13",
+      "revised": "2026-12-18",
       "raw": {
         "source": "/raw/source.md",
         "short": "/raw/short.html",
@@ -70,14 +70,14 @@
     {
       "slug": "macrocosm-oes",
       "name": "MacroCOSM OES",
-      "version": "0.9.3",
+      "version": "0.9.4",
       "lang": "en",
       "id": "doc/macrocosm-oes",
       "oes": "doc/1",
       "lead": "MacroCOSM OES is an OES: a shared grammar and the core built into it",
       "source": {
         "path": "specs/macrocosm-oes.md",
-        "sha256": "61e869cdcc8abf75179f718b001d899ee65fffa3bbb875e80e4981895946543e"
+        "sha256": "14b4a24199892fb3a722543f83918aaeb7687d045095be34d5d6880f5b0d1390"
       },
       "chapters": [],
       "counts": {
@@ -90,31 +90,31 @@
       "files": {
         "short": {
           "path": "macrocosm-oes/short.html",
-          "sha256": "2c6ca2c45f75ad81056361cc6fd9c5385bc063fd1ba5c3ac8d5f880ccc48205f",
-          "bytes": 978722
+          "sha256": "c8915ed3bf44cc4a58c1406b91c7c2e4869a2eb609a30efcc72e624a06df725a",
+          "bytes": 981787
         },
         "atem": {
           "path": "macrocosm-oes/atem.html",
-          "sha256": "92024e3a6b19fa2a180da46f5727858fbec65b81af1cdb249cfb23c90733761b",
+          "sha256": "a5c48e819742d2fafbe153f711f1f9626e01209fe1950a4591b51309ac7d5b1e",
           "bytes": 126092
         },
         "fabula": {
           "path": "macrocosm-oes/fabula.html",
-          "sha256": "6ee44460dd6252be77acae3d7a822c4a39297ac952f49cb0fa2e1839451d4866",
-          "bytes": 1239907
+          "sha256": "d5d5d364c147e8637241fc4b8234afc884e1de0e6de2ccd478d5b298aaf2c251",
+          "bytes": 1240837
         },
         "source": {
           "path": "macrocosm-oes/source.md",
-          "sha256": "61e869cdcc8abf75179f718b001d899ee65fffa3bbb875e80e4981895946543e",
-          "bytes": 545571
+          "sha256": "14b4a24199892fb3a722543f83918aaeb7687d045095be34d5d6880f5b0d1390",
+          "bytes": 546857
         }
       },
-      "edition": "0.9.3",
+      "edition": "0.9.4",
       "describes": {
-        "macrocosm": "0.9.3"
+        "macrocosm": "0.9.4"
       },
       "host": "macro.cosmoes.org",
-      "revised": "2026-12-13",
+      "revised": "2026-12-18",
       "raw": {
         "source": "/raw/source.md",
         "short": "/raw/short.html",
@@ -125,14 +125,14 @@
     {
       "slug": "thym",
       "name": "Thym",
-      "version": "0.9.3",
+      "version": "0.9.4",
       "lang": "en",
       "id": "doc/thym",
       "oes": "doc/1",
       "lead": "Thym is the transcognition language that connects OESes, with its compiler and its runtime",
       "source": {
         "path": "specs/thym.md",
-        "sha256": "df2a2c9f6bd1761923c49db3839f81dd3e90159b65850db215b8abf38d77b702"
+        "sha256": "6ecb2b9a518871a905b39655b66792e4aa6cf37d81de667df0ea7cf99f186091"
       },
       "chapters": [],
       "counts": {
@@ -145,8 +145,8 @@
       "files": {
         "short": {
           "path": "thym/short.html",
-          "sha256": "f262120585f0c0d70d5a0c7f8b936e9119ac873bbb7bff69cc1a25c91b670a54",
-          "bytes": 471778
+          "sha256": "c1a0f887aeb7cacd90295da8e02be8239bbc57fbb4ee7a9c5f30248db38a1b3d",
+          "bytes": 471872
         },
         "atem": {
           "path": "thym/atem.html",
@@ -155,21 +155,21 @@
         },
         "fabula": {
           "path": "thym/fabula.html",
-          "sha256": "6b65ffecb49263ce1e4d7acc4868ef1c065213c67e45b0ff09e2c5ef4aed2ca1",
-          "bytes": 296208
+          "sha256": "98def5f9e2fbf92355cb28f96f002a67a80c1628d56c227bf50b5c68ea056d19",
+          "bytes": 296197
         },
         "source": {
           "path": "thym/source.md",
-          "sha256": "df2a2c9f6bd1761923c49db3839f81dd3e90159b65850db215b8abf38d77b702",
-          "bytes": 310028
+          "sha256": "6ecb2b9a518871a905b39655b66792e4aa6cf37d81de667df0ea7cf99f186091",
+          "bytes": 310122
         }
       },
-      "edition": "0.9.3",
+      "edition": "0.9.4",
       "describes": {
         "thym": "1"
       },
       "host": "thym.cosmoes.org",
-      "revised": "2026-12-13",
+      "revised": "2026-12-18",
       "raw": {
         "source": "/raw/source.md",
         "short": "/raw/short.html",
@@ -180,28 +180,28 @@
     {
       "slug": "ascribe",
       "name": "Ascribe",
-      "version": "0.9.3",
+      "version": "0.9.4",
       "lang": "en",
       "id": "doc/ascribe",
       "oes": "doc/1",
       "lead": "A person, described without a name",
       "source": {
         "path": "specs/ascribe.md",
-        "sha256": "081b571e1331968c5973c97fa6b3a3ffd4ea5e32645e668b269530e2130967ab"
+        "sha256": "de94eaee3c5af9e1a9ca396713d33da9feeaa824b36668b9b1199d22ce8fbaf5"
       },
       "chapters": [],
       "counts": {
         "sections": 55,
         "terms": 24,
         "examples": 1,
-        "decisions": 38,
+        "decisions": 39,
         "reference": 0
       },
       "files": {
         "short": {
           "path": "ascribe/short.html",
-          "sha256": "60cbad14be52215864c306d58a5844da051a3b7efcde7bb650410ff7faae19e8",
-          "bytes": 193705
+          "sha256": "649b2fb2ea1b773a3b4003af39bff95a82f70bc4b54a5a55779e1fce4a9ecacc",
+          "bytes": 193919
         },
         "atem": {
           "path": "ascribe/atem.html",
@@ -210,21 +210,21 @@
         },
         "fabula": {
           "path": "ascribe/fabula.html",
-          "sha256": "024251421255162ca49693cfa2abf3c5c56a34addb29a0b8158840437d7fb28f",
-          "bytes": 154612
+          "sha256": "17522b49cd277faabd135cffb5ce137f7889a5100b6c94833aa8deb4fe5ce7c2",
+          "bytes": 155764
         },
         "source": {
           "path": "ascribe/source.md",
-          "sha256": "081b571e1331968c5973c97fa6b3a3ffd4ea5e32645e668b269530e2130967ab",
-          "bytes": 112567
+          "sha256": "de94eaee3c5af9e1a9ca396713d33da9feeaa824b36668b9b1199d22ce8fbaf5",
+          "bytes": 112751
         }
       },
-      "edition": "0.9.3",
+      "edition": "0.9.4",
       "describes": {
         "ascribe": "1"
       },
       "host": "ascribe.cosmoes.org",
-      "revised": "2026-12-13",
+      "revised": "2026-12-18",
       "raw": {
         "source": "/raw/source.md",
         "short": "/raw/short.html",
@@ -235,28 +235,28 @@
     {
       "slug": "comprise-oes",
       "name": "Comprise OES",
-      "version": "0.9.3",
+      "version": "0.9.4",
       "lang": "en",
       "id": "doc/comprise-oes",
       "oes": "doc/1",
       "lead": "Comprise OES is the MiniCOSM for companies",
       "source": {
         "path": "specs/comprise-oes.md",
-        "sha256": "c86a5434164db29c8069982eab493c6e83e87aa83a150aedf718ee24b6ef7e09"
+        "sha256": "e370574c185f11b1237367f306f1de011ea4df6ce30898d0e0a0cfcd31ffa8e9"
       },
       "chapters": [],
       "counts": {
         "sections": 106,
         "terms": 25,
         "examples": 0,
-        "decisions": 53,
+        "decisions": 54,
         "reference": 0
       },
       "files": {
         "short": {
           "path": "comprise-oes/short.html",
-          "sha256": "2e40b41da52fc4562befbd861642af781f945c0afe1dacf592e7e98d9a6083bd",
-          "bytes": 283362
+          "sha256": "72342e3b4ef427a59bab3ca103a15208435c08afe8bc4012cc0d9fd79d1496a9",
+          "bytes": 283515
         },
         "atem": {
           "path": "comprise-oes/atem.html",
@@ -265,21 +265,21 @@
         },
         "fabula": {
           "path": "comprise-oes/fabula.html",
-          "sha256": "65219cdb3b43e677f1210cbeb71cf8fb2b6eebfd86be562124b5f222ce41dd52",
-          "bytes": 227508
+          "sha256": "14782613ce2a80de0722fc83d6f6ec9db1c58f10c597811379e9c1f564ccfb01",
+          "bytes": 228537
         },
         "source": {
           "path": "comprise-oes/source.md",
-          "sha256": "c86a5434164db29c8069982eab493c6e83e87aa83a150aedf718ee24b6ef7e09",
-          "bytes": 160437
+          "sha256": "e370574c185f11b1237367f306f1de011ea4df6ce30898d0e0a0cfcd31ffa8e9",
+          "bytes": 160560
         }
       },
-      "edition": "0.9.3",
+      "edition": "0.9.4",
       "describes": {
         "comprise": "1"
       },
       "host": "comprise.cosmoes.org",
-      "revised": "2026-12-13",
+      "revised": "2026-12-18",
       "raw": {
         "source": "/raw/source.md",
         "short": "/raw/short.html",
