@@ -6192,7 +6192,8 @@ an error; a new run is refused until the estimates are given.
 **What a run pins.** `read.model` is the sha256 of the file's options, quantities, estimates, links and passmarks, in
 file order, written as JSON with its keys sorted, no spaces, and every character as itself. With it, a change to any of
 them is one comparison. The run also pins the map's and the library's sha256, each company figure's value and etag, and
-each estimate's stream, so that a stream reused after its estimate was deleted is caught.
+each estimate's stream, so that a stream reused after its estimate was deleted is caught. Only a current run is held to
+the company figures: a run made before a figure was cited is out of date, not unpinned.
 
 **A run goes out of date** when the model's digest differs from `read.model`; when a company figure's value or etag
 differs from the one pinned; or, when they are at hand, when the map's or the library's bytes differ from the sha256
@@ -6227,8 +6228,8 @@ In Comprise a problem is linked to one company: the header's `company` names its
 kept beside the Holotype, not inside it. A quantity cites the company's figure by reference, `from: {ref:
 'ref:atom/<slug>//<id>', field}`, naming an item of that company, and Comprise reads it live: it resolves the reference
 through its own lookup and writes what it returned as `read: {value, etag, at}`. A run pins each value and etag it used,
-so a figure that changes makes the run out of date. The checks hold the reference's form and its company here; only
-Comprise resolves it. A figure Comprise's lookup cannot resolve is not cited: the person gives it, as theirs. A
+so a figure that changes makes the run out of date. The checks hold the reference's form and its company here, an
+estimate's as a quantity's; only Comprise resolves it. A figure Comprise's lookup cannot resolve is not cited: the person gives it, as theirs. A
 decision may be offered to the company's steward as a decision proposal, and the steward's acceptance settles it. The
 company's admins can open the problem.
 
@@ -6254,7 +6255,7 @@ check foresaw is reported as `load`, never a crash.
 | `derived-shown` | error | a quantity marked `derived` with no formula and no option's `sets` to show how |
 | `count-unrounded` | warning | a `count` whose formula rounds: the file keeps the fraction |
 | `figure-cited` | error | a quantity's or an estimate's `from` that is neither `{ref, field}` nor `{source, where}`; a published figure without its `value`. A warning: an estimate marked `observed` that is a range, or that is data with no `from` ("mark it given, or cite the data it is fitted from") |
-| `company-ref` | error | a reference not written `ref:atom/<slug>//<id>`; one when the header names no company, or another company; a company figure without `read: {value, etag, at}` |
+| `company-ref` | error | a quantity's or an estimate's reference not written `ref:atom/<slug>//<id>`; one when the header names no company, or another company; a quantity's company figure without `read: {value, etag, at}` |
 | `option-baseline` | error | options with no baseline, or with two |
 | `option-takes` | error | a `takes` that is not a position of the map, or two positions on one issue; a `leaves` that is not an issue or an objection; an `answers` that is not an issue; any of them not written `map#<node id>`; a map that cannot be read |
 | `map-confirmed` | error | options in a file whose map is not confirmed |
@@ -6266,7 +6267,7 @@ check foresaw is reported as `load`, never a crash.
 | `link-shape` | error | a link not between two different estimates; a strength out of its list or range; links that cannot all hold together, the weakest named |
 | `passmark-of` | error | a passmark of what is not a quantity; a test that is not one condition, or that does not read its quantity's symbol |
 | `passmark-baseline` | error | a run that scores a passmark for the baseline when the baseline fixes its measure; a current run that leaves a passmark unscored for an option |
-| `run-pinned` | error | a run without the model's sha256, the map's and the library's path and sha256, the streams, or each company figure's value and etag |
+| `run-pinned` | error | a run without the model's sha256, the map's and the library's path and sha256, or the streams; a current run without each company figure's value and etag |
 | `run-same-trials` | error | a run that does not say `same-trials: true`; a `trials` that is not a whole number from 1; two results for one option; and, in a current run, no result for one |
 | `run-current` | warning | a run out of date, with what changed (section 18.9.4); a library that differs from what would be written only within 2e-11 is not a change (section 18.9.3) |
 | `run-recomputes` | error | a current run whose figures do not recompute from the file and the library (at most five named per run), or that cannot be recomputed, with why |

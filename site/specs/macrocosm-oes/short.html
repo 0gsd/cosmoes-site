@@ -10505,7 +10505,8 @@ an error; a new run is refused until the estimates are given.</p>
 <p><strong>What a run pins.</strong> <code>read.model</code> is the sha256 of the file's options, quantities, estimates, links and passmarks, in
 file order, written as JSON with its keys sorted, no spaces, and every character as itself. With it, a change to any of
 them is one comparison. The run also pins the map's and the library's sha256, each company figure's value and etag, and
-each estimate's stream, so that a stream reused after its estimate was deleted is caught.</p>
+each estimate's stream, so that a stream reused after its estimate was deleted is caught. Only a current run is held to
+the company figures: a run made before a figure was cited is out of date, not unpinned.</p>
 <p><strong>A run goes out of date</strong> when the model's digest differs from <code>read.model</code>; when a company figure's value or etag
 differs from the one pinned; or, when they are at hand, when the map's or the library's bytes differ from the sha256
 pinned. Nothing else makes it stale: a library made again that agrees with the one pinned is kept as it is
@@ -10534,8 +10535,8 @@ Before that a problem has a decision and no <a class="docs-term" href="#docs-ite
 <p>In Comprise a problem is linked to one company: the header's <code>company</code> names its atom and <a class="docs-term" href="#docs-item-t-term-holotype" data-term="T:term/holotype" title="the complete, private description of one subject, kept by the subject, on the subject's machine">Holotype</a>, and the file is
 kept beside the Holotype, not inside it. A <a class="docs-term" href="#docs-item-t-term-quantity" data-term="T:term/quantity" title="A quantity, in a fabulaw, is a number the continuity keeps, a C:quantity">quantity</a> cites the company's figure by <a class="docs-term" href="#docs-item-t-term-reference" data-term="T:term/reference" title="an id written in a reference field: a foreign key">reference</a>, <code>from: {ref: 'ref:atom/&lt;slug&gt;//&lt;id&gt;', field}</code>, naming an <a class="docs-term" href="#docs-item-t-term-item" data-term="T:term/item" title="a row: a mapping with a string id and a type">item</a> of that company, and Comprise reads it live: it resolves the reference
 through its own lookup and writes what it returned as <code>read: {value, etag, at}</code>. A run pins each value and etag it used,
-so a figure that changes makes the run out of date. The <a class="docs-term" href="#docs-item-t-term-checks" data-term="T:term/checks" title="the constraints of the database, run over the whole volume">checks</a> hold the reference's form and its company here; only
-Comprise resolves it. A figure Comprise's lookup cannot resolve is not cited: the person gives it, as theirs. A
+so a figure that changes makes the run out of date. The <a class="docs-term" href="#docs-item-t-term-checks" data-term="T:term/checks" title="the constraints of the database, run over the whole volume">checks</a> hold the reference's form and its company here, an
+estimate's as a quantity's; only Comprise resolves it. A figure Comprise's lookup cannot resolve is not cited: the person gives it, as theirs. A
 decision may be offered to the company's steward as a decision proposal, and the steward's acceptance settles it. The
 company's admins can open the problem.</p>
 </section>
@@ -10609,7 +10610,7 @@ check foresaw is reported as <code>load</code>, never a crash.</p>
 <tr>
 <td><code>company-ref</code></td>
 <td>error</td>
-<td>a <a class="docs-term" href="#docs-item-t-term-reference" data-term="T:term/reference" title="an id written in a reference field: a foreign key">reference</a> not written <code>ref:atom/&lt;slug&gt;//&lt;id&gt;</code>; one when the header names no company, or another company; a company figure without <code>read: {value, etag, at}</code></td>
+<td>a quantity's or an estimate's <a class="docs-term" href="#docs-item-t-term-reference" data-term="T:term/reference" title="an id written in a reference field: a foreign key">reference</a> not written <code>ref:atom/&lt;slug&gt;//&lt;id&gt;</code>; one when the header names no company, or another company; a quantity's company figure without <code>read: {value, etag, at}</code></td>
 </tr>
 <tr>
 <td><code>option-baseline</code></td>
@@ -10669,7 +10670,7 @@ check foresaw is reported as <code>load</code>, never a crash.</p>
 <tr>
 <td><code>run-pinned</code></td>
 <td>error</td>
-<td>a run without the model's sha256, the map's and the library's path and sha256, the streams, or each company figure's value and etag</td>
+<td>a run without the model's sha256, the map's and the library's path and sha256, or the streams; a current run without each company figure's value and etag</td>
 </tr>
 <tr>
 <td><code>run-same-trials</code></td>
