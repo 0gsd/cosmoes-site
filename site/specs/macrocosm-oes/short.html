@@ -9871,7 +9871,7 @@ every other item, comment and blank <a class="docs-term" href="#docs-item-t-term
 </tr>
 <tr>
 <td><code>options</code></td>
-<td>the ways through the map, one of which changes nothing</td>
+<td>the ways through the map, one of which, &quot;as it is&quot;, leaves things as they are</td>
 <td><a class="docs-term" href="#docs-item-t-term-module" data-term="T:term/module" title="a group of kinds: a group of tables">module</a> O</td>
 </tr>
 <tr>
@@ -9897,9 +9897,11 @@ every other item, comment and blank <a class="docs-term" href="#docs-item-t-term
 </tbody>
 </table>
 </div>
-<p><strong>Words on screen.</strong> A person sees plain words: range, chance, trial, run, &quot;moves it most&quot;, &quot;worth asking next&quot;. The
-files, this section and the library keep the terms (estimate, stream, <a class="docs-term" href="#docs-item-t-term-sip" data-term="T:term/sip" title="A SIP is one uncertain quantity kept as its trials">SIP</a>, <a class="docs-term" href="#docs-item-t-term-metalog" data-term="T:term/metalog" title="A metalog is a smooth distribution given by a few coefficients">metalog</a>); the word passmark is the same on
-screen and in the file.</p>
+<p><strong>Words on screen.</strong> A person sees plain words: range, chance, trial, run; low, middle and high for the three
+figures; bound for a floor or a ceiling; given and assumed; &quot;moved most by&quot;, &quot;worth asking next&quot; and &quot;Not run yet&quot;. An
+unnamed person is &quot;you&quot; on screen and &quot;the person&quot; in the file, and a field this format does not read is shown as
+&quot;kept, not read&quot;. The files, this section and the library keep the terms (estimate, stream, <a class="docs-term" href="#docs-item-t-term-sip" data-term="T:term/sip" title="A SIP is one uncertain quantity kept as its trials">SIP</a>, <a class="docs-term" href="#docs-item-t-term-metalog" data-term="T:term/metalog" title="A metalog is a smooth distribution given by a few coefficients">metalog</a>); the words
+passmark, decision and solution are the same on screen and in the file.</p>
 <p><strong><a class="docs-term" href="#docs-item-t-term-formula" data-term="T:term/formula" title="A formula is arithmetic a rule can run, written in the grammar of this section">Formulas</a>.</strong> An option's <code>sets</code>, a <a class="docs-term" href="#docs-item-t-term-quantity" data-term="T:term/quantity" title="A quantity, in a fabulaw, is a number the continuity keeps, a C:quantity">quantity</a>'s <code>formula</code> and a passmark's <code>test</code> are formulas, in the grammar of
 <a class="ref-xref" href="#docs-sec-18-8">section 18.8</a>. A name in a formula is a quantity's <code>symbol</code>. A draw is never a function: what chance decides is a
 quantity with an estimate, and the run gives the formula the value each draw took.</p>
@@ -9954,7 +9956,7 @@ quantity with an estimate, and the run gives the formula the value each draw too
 <tr>
 <td><code>map</code></td>
 <td>yes</td>
-<td><code>{path, issue, confirmed}</code>: the map beside the file; <code>issue</code>, its root issue (<code>q1</code>); and <code>confirmed: {at, by, sha256}</code>, when the person confirmed the map, who did, and the sha256 of the map's bytes then</td>
+<td><code>{path, issue, confirmed}</code>: the map beside the file; <code>issue</code>, its root issue (<code>q1</code>); and <code>confirmed: {at, by, sha256}</code>, when the person confirmed the map, who did (<code>the person</code> when no name is given), and the sha256 of the map's bytes then</td>
 </tr>
 <tr>
 <td><code>library</code></td>
@@ -10143,7 +10145,7 @@ or a <a class="docs-term" href="#docs-item-t-term-passmark" data-term="T:term/pa
 <tbody>
 <tr>
 <td><code>baseline</code></td>
-<td><code>true</code> on the option that changes nothing. A file with options has exactly one; it cannot be dropped, and every chance is read against it</td>
+<td><code>true</code> on the option that leaves things as they are, named &quot;as it is&quot;. A file with options has exactly one; it cannot be dropped, and every chance is read against it</td>
 </tr>
 <tr>
 <td><code>takes</code></td>
@@ -10156,6 +10158,10 @@ or a <a class="docs-term" href="#docs-item-t-term-passmark" data-term="T:term/pa
 <tr>
 <td><code>sets</code></td>
 <td>a formula setting declared quantities under this option (<code>cost = oven_price / 8 + oven_power</code>); every name it sets is a quantity's symbol</td>
+</tr>
+<tr>
+<td><code>short</code></td>
+<td>optional: a <a class="docs-term" href="#docs-item-t-term-short" data-term="T:term/short" title="A short of a text is an entailment of the text's fabula, compiled from it">short</a> name for the option, for a screen with little room; with none, a screen cuts the full <code>name</code> and ends it with an ellipsis</td>
 </tr>
 </tbody>
 </table>
@@ -10250,7 +10256,7 @@ estimated under that option and nowhere else.</p>
 </tr>
 <tr>
 <td><code>given</code></td>
-<td><code>{by, on}</code>: who gave or proposed the figures, and on what day</td>
+<td><code>{by, on}</code>: who gave or proposed the figures, and on what day; <code>by</code> is <code>the person</code> when no name is given</td>
 </tr>
 <tr>
 <td><code>question</code></td>
@@ -10259,6 +10265,8 @@ estimated under that option and nowhere else.</p>
 </tbody>
 </table>
 </div>
+<p>An estimate is a range or data, fitted by a metalog; a yes-or-no event and a short table of values are left to a later
+minor edition.</p>
 <p><strong><code>E:link</code>.</strong></p>
 <div class="docs-table">
 <table>
@@ -10307,8 +10315,8 @@ run gives each option's chance of passing it.</p>
 </table>
 </div>
 <p>A passmark is not scored for the baseline when the baseline fixes its measure: under the baseline, the measure comes
-out the same with every estimate at its low figure as at its high figure. A gain over changing nothing is always
-nothing for changing nothing, and a chance of passing it would say nothing.</p>
+out the same with every estimate at its low figure as at its high figure. A gain over leaving things as they are is
+always nothing for &quot;as it is&quot;, and a chance of passing it would say nothing.</p>
 <p><strong><code>R:run</code>.</strong></p>
 <div class="docs-table">
 <table>
@@ -10346,6 +10354,10 @@ nothing for changing nothing, and a chance of passing it would say nothing.</p>
 <tr>
 <td><code>results</code></td>
 <td>one per option: <code>{option, chances, ranges, moved-by}</code> (<a class="ref-xref" href="#docs-sec-18-9-4">section 18.9.4</a>)</td>
+</tr>
+<tr>
+<td><code>worth-asking</code></td>
+<td><code>{method, passmarks}</code>: for each passmark two or more options are scored on, the estimates worth asking about next, <code>{estimate, share}</code>, at most three, largest first (<a class="ref-xref" href="#docs-sec-18-9-4">section 18.9.4</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -10387,11 +10399,11 @@ and what would change it. Here <code>chose</code> is a <a class="docs-term" href
 </tr>
 <tr>
 <td><code>by</code>, <code>on</code></td>
-<td>who decided, and on what day; <code>on</code> is written quoted, <code>'on'</code>, for readers that keep YAML 1.1's booleans (<a class="ref-xref" href="#docs-sec-4-3">section 4.3</a>)</td>
+<td>who decided, <code>the person</code> when no name is given, and on what day; <code>on</code> is written quoted, <code>'on'</code>, for readers that keep YAML 1.1's booleans (<a class="ref-xref" href="#docs-sec-4-3">section 4.3</a>)</td>
 </tr>
 <tr>
 <td><code>settled</code></td>
-<td><code>{by, at, proposal}</code>: who settled it and when; <code>proposal</code>, in Comprise, the decision proposal it came from</td>
+<td><code>{by, at, proposal}</code>: who settled it, <code>the person</code> when no name is given, and when; <code>proposal</code>, in Comprise, the decision proposal it came from</td>
 </tr>
 </tbody>
 </table>
@@ -10466,6 +10478,12 @@ what differs between two options is the options, not the dice.</p>
 </tbody>
 </table>
 </div>
+<p><strong>Worth asking next.</strong> A run also records <code>worth-asking</code>, worked per estimate by the method it names, <code>tenths 1</code>: the
+option with the highest chance of passing leads; the trials, sorted by one estimate's draws, are cut into tenths, and
+an estimate's <code>share</code> is the share of the trials lying in tenths where another option passes more often, to 2 decimals.</p>
+<p><strong>An option added after a run.</strong> An option added after the latest run is let in, and shown as &quot;Not run yet&quot;. Until
+its estimates are given, a quantity that run would read under it has no value, and the check says so as a warning, not
+an error; a new run is refused until the estimates are given.</p>
 <p><strong>What a run pins.</strong> <code>read.model</code> is the sha256 of the file's options, quantities, estimates, links and passmarks, in
 file order, written as JSON with its keys sorted, no spaces, and every character as itself. With it, a change to any of
 them is one comparison. The run also pins the map's and the library's sha256, each company figure's value and etag, and
@@ -10484,7 +10502,7 @@ would change it and when to look again. It may go against the higher chance; its
 run's chances at the decimals written; <code>n in 10</code>, <code>n in 100</code> or <code>n in 1,000</code> (also <code>n chances in 10</code>), against the
 chances rounded the same way; and a decimal (<code>0.71</code>) or a number with a thousands comma (<code>17,890</code>), against any chance
 or range figure of the run, its sign set aside. A whole number without a comma (twenty days, 2027) and a figure in
-words are prose, and are not read. Each <code>would-change</code> names a <a class="docs-term" href="#docs-item-t-term-quantity" data-term="T:term/quantity" title="A quantity, in a fabulaw, is a number the continuity keeps, a C:quantity">quantity</a>; one that the run shows moving no result is a
+words are prose, and are not read. Only the digits are checked: a decision keeps no list of the figures it cites. Each <code>would-change</code> names a <a class="docs-term" href="#docs-item-t-term-quantity" data-term="T:term/quantity" title="A quantity, in a fabulaw, is a number the continuity keeps, a C:quantity">quantity</a>; one that the run shows moving no result is a
 warning.</p>
 <p><strong>Settling.</strong> A decision is settled when it carries <code>settled: {by, at}</code>. In enough the person settles it by
 confirming it; in Comprise a steward settles it by accepting the decision proposal it was offered as, which <code>proposal</code>
@@ -10547,7 +10565,7 @@ check foresaw is reported as <code>load</code>, never a crash.</p>
 <tr>
 <td><code>one-source</code></td>
 <td>error</td>
-<td>a quantity given a value by two sources under one option; from the <code>run</code> stage on, a quantity a run reads under an option that nothing gives a value</td>
+<td>a quantity given a value by two sources under one option; from the <code>run</code> stage on, a quantity a run reads under an option that nothing gives a value. For an option added after the latest run, that second finding is a warning, said as &quot;Not run yet&quot; (<a class="ref-xref" href="#docs-sec-18-9-4">section 18.9.4</a>)</td>
 </tr>
 <tr>
 <td><code>no-cycle</code></td>
@@ -10698,7 +10716,7 @@ next: a7 n3 p4 q4
 
 q1 ? What should the bakery do about selling out of bread by ten?
 n1 . The one oven bakes 200 loaves a day, all of them before 6am &lt; q1
-p1 ! Change nothing: bake what the oven bakes now &lt; q1
+p1 ! As it is: bake what the oven bakes now &lt; q1
 a1 + No new cost and no new work &lt; p1
 a2 - Everyone who comes after ten goes away without bread &lt; p1
 p2 ! Bake a second batch at 9am, with a baker on a later shift &lt; q1
@@ -10719,14 +10737,14 @@ macrocosm: 0.9.3
 id: stp/bakery
 name: Selling out of bread by ten
 summary: What the bakery should do about the people who come after ten and find no bread, weighed over 2027.
-map: {path: bakery.girraph, issue: q1, confirmed: {at: '2026-12-17T18:00:00Z', by: the baker, sha256: 6f4aa6f88846298b428c89b565fb145cd8bcb493943213f788308bdc430630c1}}
+map: {path: bakery.girraph, issue: q1, confirmed: {at: '2026-12-17T18:00:00Z', by: the baker, sha256: 8d198e9b66a239511dfa35796991d792c7695ee9845e0c614374d32577183175}}
 library: {path: bakery.SIPmath, entity: 1, trials: 1000}
 horizon: {from: 2027-01, months: 12}
 stage: solved
 next-var: 7
 solution: O:option/second-batch
 nodes:
-- {id: O:option/change-nothing, type: option, name: Change nothing, summary: 'Bake what the one oven bakes now, before six.',
+- {id: O:option/as-it-is, type: option, name: As it is, summary: 'Bake what the one oven bakes now, before six.',
    baseline: true, takes: [map#p1], leaves: [map#a2], sets: extra = 0; cost = 0}
 - {id: O:option/second-batch, type: option, name: Bake a second batch at nine, summary: A baker on a later shift bakes a
    second batch while the oven is free., takes: [map#p2], leaves: [map#a4], sets: cost = wages}
@@ -10746,12 +10764,12 @@ nodes:
 - {id: E:quantity/oven-power, type: quantity, symbol: oven_power, name: Extra power the bigger oven uses in a year,
    unit: USD}
 - {id: E:quantity/cost, type: quantity, symbol: cost, name: What the option costs in the year, unit: USD,
-   stance: derived, says: 'Each option sets it; changing nothing sets it to zero.'}
+   stance: derived, says: 'Each option sets it; as it is, it is zero.'}
 - {id: E:quantity/sold, type: quantity, symbol: sold, name: Loaves sold in a day, unit: count, stance: derived,
    formula: 'sold = min(demand, capacity + extra)'}
 - {id: E:quantity/turned-away, type: quantity, symbol: turned_away, name: People turned away without bread in a day,
    unit: count, stance: derived, outcome: true, formula: turned_away = demand - sold}
-- {id: E:quantity/gain, type: quantity, symbol: gain, name: 'Gain over changing nothing, in the year', unit: USD,
+- {id: E:quantity/gain, type: quantity, symbol: gain, name: 'Gain over leaving it as it is, in the year', unit: USD,
    stance: derived, outcome: true, says: The bakery opens 360 days a year.,
    formula: 'gain = (sold - min(demand, capacity)) * price * margin * 360 - cost'}
 - {id: E:estimate/demand, type: estimate, of: E:quantity/demand, var: 1, low: 190, mid: 250, high: 340, floor: 0,
@@ -10779,8 +10797,8 @@ nodes:
   same-trials: true
   engine: enough.stp 1
   read:
-    model: 0670cc1b1cce0265028bc91225180adbefd0971476162a48d10d5a247b252196
-    map: {path: bakery.girraph, sha256: 6f4aa6f88846298b428c89b565fb145cd8bcb493943213f788308bdc430630c1}
+    model: a6e631afd861e321cc37c734a938adf030179f88d8931cb3d75b39636473957d
+    map: {path: bakery.girraph, sha256: 8d198e9b66a239511dfa35796991d792c7695ee9845e0c614374d32577183175}
     library: {path: bakery.SIPmath, sha256: 28aba1404dbf2ef3dcb827b231f2b8af9f99c46a458b460d01bad5565d24ac30}
     company: {}
     streams:
@@ -10792,7 +10810,7 @@ nodes:
       E:estimate/oven-power: 6
   assumed: [E:estimate/wages]
   results:
-  - option: O:option/change-nothing
+  - option: O:option/as-it-is
     chances: {E:passmark/few-away: 0.269}
     ranges:
       E:quantity/turned-away: {p10: 0.0, p50: 52.6323, p90: 133.693, mean: 62.8004}
@@ -10820,11 +10838,16 @@ nodes:
     moved-by:
       E:quantity/turned-away: [{quantity: E:quantity/demand, pull: 0.55}, {quantity: E:quantity/extra, pull: -0.22}]
       E:quantity/gain: [{quantity: E:quantity/demand, pull: 0.98}, {quantity: E:quantity/oven-price, pull: -0.11}]
+  worth-asking:
+    method: tenths 1
+    passmarks:
+      E:passmark/pays: [{estimate: E:estimate/demand, share: 0.1}]
+      E:passmark/few-away: [{estimate: E:estimate/demand, share: 0.3}]
 - id: S:decision/1
   type: decision
   name: Bake a second batch
   chose: O:option/second-batch
-  over: [O:option/change-nothing, O:option/bigger-oven]
+  over: [O:option/as-it-is, O:option/bigger-oven]
   because: &gt;-
     The bigger oven is likelier to pass both marks (81% and 91%), but it is a large sum to find now. A second batch
     keeps the people turned away to twenty or fewer about 8 in 10 days and pays for itself 66% of the time, and it
@@ -10848,12 +10871,12 @@ nodes:
 <th>Option</th>
 <th>Pays for itself in the year</th>
 <th>Twenty or fewer turned away</th>
-<th>Gain over changing nothing, low / middle / high (USD)</th>
+<th>Gain over leaving it as it is, low / middle / high (USD)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Change nothing</td>
+<td>As it is</td>
 <td>(not scored: it fixes the gain at 0)</td>
 <td>27%</td>
 <td>0 / 0 / 0</td>
@@ -10873,8 +10896,9 @@ nodes:
 </tbody>
 </table>
 </div>
-<p>Demand moves every result that varies more than anything else does. The baker chose the second batch over the oven that was likelier to pass both
-<a class="docs-term" href="#docs-item-t-term-passmark" data-term="T:term/passmark" title="A passmark is what passing means for a problem">passmarks</a>, and said why; every figure the <code>because</code> writes in digits (81%, 91%, 8 in 10, 66%) is one the run shows.
+<p>Demand moves every result that varies more than anything else does, and the run's <code>worth-asking</code> names it as the
+estimate worth asking about next for both <a class="docs-term" href="#docs-item-t-term-passmark" data-term="T:term/passmark" title="A passmark is what passing means for a problem">passmarks</a>. The baker chose the second batch over the oven that was likelier to pass both
+passmarks, and said why; every figure the <code>because</code> writes in digits (81%, 91%, 8 in 10, 66%) is one the run shows.
 The decision is settled, so the header's <code>solution</code> is the second batch and its <code>stage</code> reads <code>solved</code>. Its
 <code>would-change</code> says what to find out first: what a later shift really pays, and how many people leave without bread.</p>
 <hr />
@@ -11300,9 +11324,13 @@ the core's D. A closed list of four <a class="docs-term" href="#docs-item-t-term
 same trials; a run pins the model's, the map's and the library's sha256 and each company figure's value and etag,
 and is out of date when any of them moves. The estimates are kept in a library beside the file in the SIPmath 3.x
 Standard's 3.0 shape; 3.0 and 3.1 are read, and <code>Metalog_2_0</code> and <code>Lookup_Table</code> are refused by name. Thirty-three
-checks of its own. In Comprise a problem is linked to one company, cites its figures by <a class="docs-term" href="#docs-item-t-term-reference" data-term="T:term/reference" title="an id written in a reference field: a foreign key">reference</a> and reads them
-live, and a steward's acceptance of the decision proposal settles the decision. <a class="ref-xref" href="#docs-sec-18-8">Section 18.8</a> says <a class="docs-term" href="#docs-item-t-term-passmark" data-term="T:term/passmark" title="A passmark is what passing means for a problem">passmark</a> where it
-said target. The conformance corpus carries a Solution To Problem.</li>
+checks of its own. The baseline option is &quot;as it is&quot;, and an option may carry a <code>short</code> name. A run records the
+estimates worth asking about next, by the method <code>tenths 1</code>; an option added after a run is let in as &quot;Not run yet&quot;,
+and a new run waits for its estimates. Figures in a decision's <code>because</code> are checked where they are written in
+digits. Yes-or-no events and short tables are left to a later minor edition. In Comprise a problem is linked to one
+company, cites its figures by <a class="docs-term" href="#docs-item-t-term-reference" data-term="T:term/reference" title="an id written in a reference field: a foreign key">reference</a> and reads them live, and a steward's acceptance of the decision proposal
+settles the decision. <a class="ref-xref" href="#docs-sec-18-8">Section 18.8</a> says <a class="docs-term" href="#docs-item-t-term-passmark" data-term="T:term/passmark" title="A passmark is what passing means for a problem">passmark</a> where it said target. The conformance corpus carries a Solution To
+Problem.</li>
 </ol>
 <p><strong>Edition 0.9.3 · 2026-12-13.</strong> A web app is read and an authored service is served on its person's yes, the <a class="docs-term" href="#docs-item-t-term-fabulam" data-term="T:term/fabulam" title="A fabulam is the fabula of a formal proof">fabulam</a> is mended after its first long runs, and Comprise's words follow its hub and wheel.</p>
 <ol>

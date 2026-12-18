@@ -5923,15 +5923,17 @@ A **solution** is the option a settled decision chose: where the pipeline ends.
 | Stage | The file holds | Where |
 |---|---|---|
 | `map` | the map, beside the file, and nothing more | the header's `map` |
-| `options` | the ways through the map, one of which changes nothing | module O |
+| `options` | the ways through the map, one of which, "as it is", leaves things as they are | module O |
 | `estimates` | the quantities, the person's ranges for the uncertain ones, the links between them, and the passmarks | module E |
 | `run` | every option tried over the same trials, and what came of each | module R |
 | `decision` | a decision recorded on a run, not yet settled | module S |
 | `solved` | a settled decision, and its option written as the header's `solution` | the header's `solution` |
 
-**Words on screen.** A person sees plain words: range, chance, trial, run, "moves it most", "worth asking next". The
-files, this section and the library keep the terms (estimate, stream, SIP, metalog); the word passmark is the same on
-screen and in the file.
+**Words on screen.** A person sees plain words: range, chance, trial, run; low, middle and high for the three
+figures; bound for a floor or a ceiling; given and assumed; "moved most by", "worth asking next" and "Not run yet". An
+unnamed person is "you" on screen and "the person" in the file, and a field this format does not read is shown as
+"kept, not read". The files, this section and the library keep the terms (estimate, stream, SIP, metalog); the words
+passmark, decision and solution are the same on screen and in the file.
 
 **Formulas.** An option's `sets`, a quantity's `formula` and a passmark's `test` are formulas, in the grammar of
 section 18.8. A name in a formula is a quantity's `symbol`. A draw is never a function: what chance decides is a
@@ -5950,7 +5952,7 @@ quantity with an estimate, and the run gives the formula the value each draw too
 | `summary` | no | a sentence or two |
 | `sample` | no | `true` on a published sample, not a person's own problem; `true` or `false` |
 | `company` | no | in Comprise only: `{atom: atom/<slug>, holotype: holotype/<slug>}`, the company the problem is linked to, `holotype` optional (section 18.9.6) |
-| `map` | yes | `{path, issue, confirmed}`: the map beside the file; `issue`, its root issue (`q1`); and `confirmed: {at, by, sha256}`, when the person confirmed the map, who did, and the sha256 of the map's bytes then |
+| `map` | yes | `{path, issue, confirmed}`: the map beside the file; `issue`, its root issue (`q1`); and `confirmed: {at, by, sha256}`, when the person confirmed the map, who did (`the person` when no name is given), and the sha256 of the map's bytes then |
 | `library` | from the first estimate | `{path, entity, trials}`: the library beside the file; `entity`, a whole number from 0, the SIPmath entity every stream draws under (0 is free for anyone); `trials`, a whole number from 1, 1,000 when absent |
 | `horizon` | no | `{from: YYYY-MM, months}`: the span the problem is weighed over |
 | `stage` | yes | `map`, `options`, `estimates`, `run`, `decision` or `solved` |
@@ -6007,10 +6009,11 @@ The person gives the numbers. A readvisor (enough's probability-manager) may pro
 
 | Field | Holds |
 |---|---|
-| `baseline` | `true` on the option that changes nothing. A file with options has exactly one; it cannot be dropped, and every chance is read against it |
+| `baseline` | `true` on the option that leaves things as they are, named "as it is". A file with options has exactly one; it cannot be dropped, and every chance is read against it |
 | `takes` | positions of the map, `map#p2`; one at most on any issue: two positions on one issue are two options |
 | `leaves` | issues of the map the option does not answer, and objections it leaves standing, `map#q3`, `map#a4` |
 | `sets` | a formula setting declared quantities under this option (`cost = oven_price / 8 + oven_power`); every name it sets is a quantity's symbol |
+| `short` | optional: a short name for the option, for a screen with little room; with none, a screen cuts the full `name` and ends it with an ellipsis |
 
 **`E:quantity`.**
 
@@ -6042,8 +6045,11 @@ estimated under that option and nowhere else.
 | `percentiles` | `[p, 50, 100 - p]`, `p` between 0 and 50; `[10, 50, 90]` when absent |
 | `floor`, `ceiling` | natural bounds, outside the three figures (a count cannot go below 0) |
 | `data`, `terms` | the data form: at least three observations, and the metalog's terms, a whole number from 2 to 16, 5 when absent |
-| `given` | `{by, on}`: who gave or proposed the figures, and on what day |
+| `given` | `{by, on}`: who gave or proposed the figures, and on what day; `by` is `the person` when no name is given |
 | `question` | *ref* the `D:question` it answers, when it was asked |
+
+An estimate is a range or data, fitted by a metalog; a yes-or-no event and a short table of values are left to a later
+minor edition.
 
 **`E:link`.**
 
@@ -6063,8 +6069,8 @@ run gives each option's chance of passing it.
 | `test` | one condition over declared symbols that reads `of`'s symbol (`turned_away <= 20`) |
 
 A passmark is not scored for the baseline when the baseline fixes its measure: under the baseline, the measure comes
-out the same with every estimate at its low figure as at its high figure. A gain over changing nothing is always
-nothing for changing nothing, and a chance of passing it would say nothing.
+out the same with every estimate at its low figure as at its high figure. A gain over leaving things as they are is
+always nothing for "as it is", and a chance of passing it would say nothing.
 
 **`R:run`.**
 
@@ -6077,6 +6083,7 @@ nothing for changing nothing, and a chance of passing it would say nothing.
 | `read` | what it pinned: `model`, the sha256 of the file's options, quantities, estimates, links and passmarks; `map` and `library`, each `{path, sha256}`; `company`, each company figure's `{value, etag, at}` by quantity; `streams`, each estimate's stream |
 | `assumed` | *refs* the assumed estimates it used |
 | `results` | one per option: `{option, chances, ranges, moved-by}` (section 18.9.4) |
+| `worth-asking` | `{method, passmarks}`: for each passmark two or more options are scored on, the estimates worth asking about next, `{estimate, share}`, at most three, largest first (section 18.9.4) |
 
 **`S:decision`.** The fabula's `N:decision` (section 18.4.2), `chose`, `over` and `because`, with the run it rests on
 and what would change it. Here `chose` is a reference and `over` a list of references, the options not chosen.
@@ -6089,8 +6096,8 @@ and what would change it. Here `chose` is a reference and `over` a list of refer
 | `run` | *ref* the run it rests on |
 | `would-change` | a list of `{quantity, says}`: a quantity that, coming out otherwise, would change the decision, and what to find out |
 | `review` | when to look again: a date or a span |
-| `by`, `on` | who decided, and on what day; `on` is written quoted, `'on'`, for readers that keep YAML 1.1's booleans (section 4.3) |
-| `settled` | `{by, at, proposal}`: who settled it and when; `proposal`, in Comprise, the decision proposal it came from |
+| `by`, `on` | who decided, `the person` when no name is given, and on what day; `on` is written quoted, `'on'`, for readers that keep YAML 1.1's booleans (section 4.3) |
+| `settled` | `{by, at, proposal}`: who settled it, `the person` when no name is given, and when; `proposal`, in Comprise, the decision proposal it came from |
 
 #### 18.9.3 The library and the SIPmath standard
 
@@ -6157,6 +6164,14 @@ what differs between two options is the options, not the dice.
 | `ranges` | for each quantity marked `outcome: true` and each passmark's measure: `p10`, `p50` and `p90`, interpolated between the sorted trials, and `mean`, the plain mean; each to 6 significant digits, as computed (a count is not rounded in the file) |
 | `moved-by` | for each of those measures, a list of `{quantity, pull}`: the estimated quantities whose draws have the strongest rank correlation with it, at most three, none weaker than 0.1 either way, strongest first; `pull` to 2 decimals, negative when they move apart. Empty when the measure does not vary |
 
+**Worth asking next.** A run also records `worth-asking`, worked per estimate by the method it names, `tenths 1`: the
+option with the highest chance of passing leads; the trials, sorted by one estimate's draws, are cut into tenths, and
+an estimate's `share` is the share of the trials lying in tenths where another option passes more often, to 2 decimals.
+
+**An option added after a run.** An option added after the latest run is let in, and shown as "Not run yet". Until
+its estimates are given, a quantity that run would read under it has no value, and the check says so as a warning, not
+an error; a new run is refused until the estimates are given.
+
 **What a run pins.** `read.model` is the sha256 of the file's options, quantities, estimates, links and passmarks, in
 file order, written as JSON with its keys sorted, no spaces, and every character as itself. With it, a change to any of
 them is one comparison. The run also pins the map's and the library's sha256, each company figure's value and etag, and
@@ -6178,7 +6193,7 @@ would change it and when to look again. It may go against the higher chance; its
 run's chances at the decimals written; `n in 10`, `n in 100` or `n in 1,000` (also `n chances in 10`), against the
 chances rounded the same way; and a decimal (`0.71`) or a number with a thousands comma (`17,890`), against any chance
 or range figure of the run, its sign set aside. A whole number without a comma (twenty days, 2027) and a figure in
-words are prose, and are not read. Each `would-change` names a quantity; one that the run shows moving no result is a
+words are prose, and are not read. Only the digits are checked: a decision keeps no list of the figures it cites. Each `would-change` names a quantity; one that the run shows moving no result is a
 warning.
 
 **Settling.** A decision is settled when it carries `settled: {by, at}`. In enough the person settles it by
@@ -6216,7 +6231,7 @@ check foresaw is reported as `load`, never a crash.
 | `symbol-unique` | error | a symbol two quantities hold; one that is not a plain name; one that is a word or a function of the grammar |
 | `formula-names` | error | a formula the grammar refuses; a quantity's formula that sets anything but its own symbol |
 | `sets-declared` | error | an option's `sets` naming what no quantity declares |
-| `one-source` | error | a quantity given a value by two sources under one option; from the `run` stage on, a quantity a run reads under an option that nothing gives a value |
+| `one-source` | error | a quantity given a value by two sources under one option; from the `run` stage on, a quantity a run reads under an option that nothing gives a value. For an option added after the latest run, that second finding is a warning, said as "Not run yet" (section 18.9.4) |
 | `no-cycle` | error | a quantity that depends on itself under an option, the chain named |
 | `derived-shown` | error | a quantity marked `derived` with no formula and no option's `sets` to show how |
 | `count-unrounded` | warning | a `count` whose formula rounds: the file keeps the fraction |
@@ -6258,7 +6273,7 @@ next: a7 n3 p4 q4
 
 q1 ? What should the bakery do about selling out of bread by ten?
 n1 . The one oven bakes 200 loaves a day, all of them before 6am < q1
-p1 ! Change nothing: bake what the oven bakes now < q1
+p1 ! As it is: bake what the oven bakes now < q1
 a1 + No new cost and no new work < p1
 a2 - Everyone who comes after ten goes away without bread < p1
 p2 ! Bake a second batch at 9am, with a baker on a later shift < q1
@@ -6282,14 +6297,14 @@ macrocosm: 0.9.3
 id: stp/bakery
 name: Selling out of bread by ten
 summary: What the bakery should do about the people who come after ten and find no bread, weighed over 2027.
-map: {path: bakery.girraph, issue: q1, confirmed: {at: '2026-12-17T18:00:00Z', by: the baker, sha256: 6f4aa6f88846298b428c89b565fb145cd8bcb493943213f788308bdc430630c1}}
+map: {path: bakery.girraph, issue: q1, confirmed: {at: '2026-12-17T18:00:00Z', by: the baker, sha256: 8d198e9b66a239511dfa35796991d792c7695ee9845e0c614374d32577183175}}
 library: {path: bakery.SIPmath, entity: 1, trials: 1000}
 horizon: {from: 2027-01, months: 12}
 stage: solved
 next-var: 7
 solution: O:option/second-batch
 nodes:
-- {id: O:option/change-nothing, type: option, name: Change nothing, summary: 'Bake what the one oven bakes now, before six.',
+- {id: O:option/as-it-is, type: option, name: As it is, summary: 'Bake what the one oven bakes now, before six.',
    baseline: true, takes: [map#p1], leaves: [map#a2], sets: extra = 0; cost = 0}
 - {id: O:option/second-batch, type: option, name: Bake a second batch at nine, summary: A baker on a later shift bakes a
    second batch while the oven is free., takes: [map#p2], leaves: [map#a4], sets: cost = wages}
@@ -6309,12 +6324,12 @@ nodes:
 - {id: E:quantity/oven-power, type: quantity, symbol: oven_power, name: Extra power the bigger oven uses in a year,
    unit: USD}
 - {id: E:quantity/cost, type: quantity, symbol: cost, name: What the option costs in the year, unit: USD,
-   stance: derived, says: 'Each option sets it; changing nothing sets it to zero.'}
+   stance: derived, says: 'Each option sets it; as it is, it is zero.'}
 - {id: E:quantity/sold, type: quantity, symbol: sold, name: Loaves sold in a day, unit: count, stance: derived,
    formula: 'sold = min(demand, capacity + extra)'}
 - {id: E:quantity/turned-away, type: quantity, symbol: turned_away, name: People turned away without bread in a day,
    unit: count, stance: derived, outcome: true, formula: turned_away = demand - sold}
-- {id: E:quantity/gain, type: quantity, symbol: gain, name: 'Gain over changing nothing, in the year', unit: USD,
+- {id: E:quantity/gain, type: quantity, symbol: gain, name: 'Gain over leaving it as it is, in the year', unit: USD,
    stance: derived, outcome: true, says: The bakery opens 360 days a year.,
    formula: 'gain = (sold - min(demand, capacity)) * price * margin * 360 - cost'}
 - {id: E:estimate/demand, type: estimate, of: E:quantity/demand, var: 1, low: 190, mid: 250, high: 340, floor: 0,
@@ -6342,8 +6357,8 @@ nodes:
   same-trials: true
   engine: enough.stp 1
   read:
-    model: 0670cc1b1cce0265028bc91225180adbefd0971476162a48d10d5a247b252196
-    map: {path: bakery.girraph, sha256: 6f4aa6f88846298b428c89b565fb145cd8bcb493943213f788308bdc430630c1}
+    model: a6e631afd861e321cc37c734a938adf030179f88d8931cb3d75b39636473957d
+    map: {path: bakery.girraph, sha256: 8d198e9b66a239511dfa35796991d792c7695ee9845e0c614374d32577183175}
     library: {path: bakery.SIPmath, sha256: 28aba1404dbf2ef3dcb827b231f2b8af9f99c46a458b460d01bad5565d24ac30}
     company: {}
     streams:
@@ -6355,7 +6370,7 @@ nodes:
       E:estimate/oven-power: 6
   assumed: [E:estimate/wages]
   results:
-  - option: O:option/change-nothing
+  - option: O:option/as-it-is
     chances: {E:passmark/few-away: 0.269}
     ranges:
       E:quantity/turned-away: {p10: 0.0, p50: 52.6323, p90: 133.693, mean: 62.8004}
@@ -6383,11 +6398,16 @@ nodes:
     moved-by:
       E:quantity/turned-away: [{quantity: E:quantity/demand, pull: 0.55}, {quantity: E:quantity/extra, pull: -0.22}]
       E:quantity/gain: [{quantity: E:quantity/demand, pull: 0.98}, {quantity: E:quantity/oven-price, pull: -0.11}]
+  worth-asking:
+    method: tenths 1
+    passmarks:
+      E:passmark/pays: [{estimate: E:estimate/demand, share: 0.1}]
+      E:passmark/few-away: [{estimate: E:estimate/demand, share: 0.3}]
 - id: S:decision/1
   type: decision
   name: Bake a second batch
   chose: O:option/second-batch
-  over: [O:option/change-nothing, O:option/bigger-oven]
+  over: [O:option/as-it-is, O:option/bigger-oven]
   because: >-
     The bigger oven is likelier to pass both marks (81% and 91%), but it is a large sum to find now. A second batch
     keeps the people turned away to twenty or fewer about 8 in 10 days and pays for itself 66% of the time, and it
@@ -6406,13 +6426,14 @@ nodes:
 
 What the run shows, rounded to whole percentages and whole dollars:
 
-| Option | Pays for itself in the year | Twenty or fewer turned away | Gain over changing nothing, low / middle / high (USD) |
+| Option | Pays for itself in the year | Twenty or fewer turned away | Gain over leaving it as it is, low / middle / high (USD) |
 |---|---|---|---|
-| Change nothing | (not scored: it fixes the gain at 0) | 27% | 0 / 0 / 0 |
+| As it is | (not scored: it fixes the gain at 0) | 27% | 0 / 0 / 0 |
 | Bake a second batch at nine | 66% | 77% | -17,828 / 12,186 / 39,483 |
 | Buy a bigger oven | 81% | 91% | -4,092 / 28,446 / 71,256 |
 
-Demand moves every result that varies more than anything else does. The baker chose the second batch over the oven that was likelier to pass both
+Demand moves every result that varies more than anything else does, and the run's `worth-asking` names it as the
+estimate worth asking about next for both passmarks. The baker chose the second batch over the oven that was likelier to pass both
 passmarks, and said why; every figure the `because` writes in digits (81%, 91%, 8 in 10, 66%) is one the run shows.
 The decision is settled, so the header's `solution` is the second batch and its `stage` reads `solved`. Its
 `would-change` says what to find out first: what a later shift really pays, and how many people leave without bread.
@@ -6723,9 +6744,13 @@ disagreed and one was corrected, the entry says which.
    same trials; a run pins the model's, the map's and the library's sha256 and each company figure's value and etag,
    and is out of date when any of them moves. The estimates are kept in a library beside the file in the SIPmath 3.x
    Standard's 3.0 shape; 3.0 and 3.1 are read, and `Metalog_2_0` and `Lookup_Table` are refused by name. Thirty-three
-   checks of its own. In Comprise a problem is linked to one company, cites its figures by reference and reads them
-   live, and a steward's acceptance of the decision proposal settles the decision. Section 18.8 says passmark where it
-   said target. The conformance corpus carries a Solution To Problem.
+   checks of its own. The baseline option is "as it is", and an option may carry a `short` name. A run records the
+   estimates worth asking about next, by the method `tenths 1`; an option added after a run is let in as "Not run yet",
+   and a new run waits for its estimates. Figures in a decision's `because` are checked where they are written in
+   digits. Yes-or-no events and short tables are left to a later minor edition. In Comprise a problem is linked to one
+   company, cites its figures by reference and reads them live, and a steward's acceptance of the decision proposal
+   settles the decision. Section 18.8 says passmark where it said target. The conformance corpus carries a Solution To
+   Problem.
 
 **Edition 0.9.3 · 2026-12-13.** A web app is read and an authored service is served on its person's yes, the fabulam is mended after its first long runs, and Comprise's words follow its hub and wheel.
 
