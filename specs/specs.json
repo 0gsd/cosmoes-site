@@ -3,54 +3,54 @@
     "slug": "oes",
     "file": "oes.md",
     "name": "The OES specifications",
-    "edition": "0.9.3",
+    "edition": "0.9.4",
     "describes": {},
     "host": "cosmoes.org",
-    "revised": "2026-12-13"
+    "revised": "2026-12-18"
   },
   {
     "slug": "macrocosm-oes",
     "file": "macrocosm-oes.md",
     "name": "MacroCOSM OES",
-    "edition": "0.9.3",
+    "edition": "0.9.4",
     "describes": {
-      "macrocosm": "0.9.3"
+      "macrocosm": "0.9.4"
     },
     "host": "macro.cosmoes.org",
-    "revised": "2026-12-13",
+    "revised": "2026-12-18",
     "reference": true
   },
   {
     "slug": "thym",
     "file": "thym.md",
     "name": "Thym",
-    "edition": "0.9.3",
+    "edition": "0.9.4",
     "describes": {
       "thym": "1"
     },
     "host": "thym.cosmoes.org",
-    "revised": "2026-12-13"
+    "revised": "2026-12-18"
   },
   {
     "slug": "ascribe",
     "file": "ascribe.md",
     "name": "Ascribe",
-    "edition": "0.9.3",
+    "edition": "0.9.4",
     "describes": {
       "ascribe": "1"
     },
     "host": "ascribe.cosmoes.org",
-    "revised": "2026-12-13"
+    "revised": "2026-12-18"
   },
   {
     "slug": "comprise-oes",
     "file": "comprise-oes.md",
     "name": "Comprise OES",
-    "edition": "0.9.3",
+    "edition": "0.9.4",
     "describes": {
       "comprise": "1"
     },
     "host": "comprise.cosmoes.org",
-    "revised": "2026-12-13"
+    "revised": "2026-12-18"
   }
 ]
