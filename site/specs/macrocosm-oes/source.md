@@ -1356,7 +1356,7 @@ that a reader always has them, and that reading their volumes needs no specifica
 |---|---|---|---|---|---|---|
 | `cosm` | `oes: cosm/0`; in the files, `cosm: 0.2` · `0.3`, `opi:` | one whole's product tree, outside any Holotype | a folder of `.cosm` files | the file holding `brand:` | P | 18.2 |
 | `canon` | `oes: canon/1` | Canon, the home file system: a volume or a project, its folders, files and articles, and what has been derived from them | one file | `canon.cosm` | V | 18.3 |
-| `fabula` | `oes: fabula/1`; old spelling `oes: emf/1` | one input decompiled, a text, a poem, a folder of code, a formal proof or a continuity's canon: everything found in it or derived from it, item by item | one file, beside its input | `<text>.fabulan.cosm`, `<text>.fabulap.cosm`, `<folder>.fabulac.cosm`, `<name>.fabulam.cosm`, `<name>.fabulaw.cosm`; an older twin's `<text>.cosm` | I L E K N C R P T X | 18.4 |
+| `fabula` | `oes: fabula/1`; old spelling `oes: emf/1` | one input decompiled, a text, a poem, code, a formal proof or a continuity's canon: everything found in it or derived from it, item by item | one file, beside its input | `<text>.fabulan.cosm`, `<text>.fabulap.cosm`, `<folder>.fabulac.cosm`, `<name>.fabulam.cosm`, `<name>.fabulaw.cosm`; an older twin's `<text>.cosm` | I L E K N C R P T X | 18.4 |
 | `doc` | `oes: doc/1` | one document: its sections, terms, examples and decisions, joined to the reference | one file per telling, built at runtime | `<doc>.<lang>.doc.cosm` | S T R B | 18.5 |
 | `thym` | `oes: thym/1` | Thym's programs, morphs, contexts, plans, traces and packages, and a run's snapshots of the folders it took | one file, one of seven kinds | `<name>.thym.cosm`, `<name>.morph.cosm` … | P M C R K | 18.7 |
 | `stp` | `oes: stp/1` | one problem carried from its map to its solution: its options, quantities, estimates, links and passmarks, its runs over shared trials, and the decision a person settles | one file, beside its map and its library | `<slug>.stp.cosm` | O E R S | 18.9 |
@@ -4637,7 +4637,7 @@ to the passage it was read from, with a residual law for every party that can ac
 A **continuity** is the bounded world a fabulaw is the law of: a fictional setting, a game, a ruleset, an institution,
 or a real body of rules. Its catalog says in one sentence what is inside it.
 
-<!-- term: canon -->
+<!-- term: canon of a continuity -->
 A continuity's **canon** is the texts its law is read from, each named in the fabulaw's `source` as it was read. The
 word here names a continuity's texts; Canon, the home file system, is another thing (section 18.3).
 
@@ -6730,8 +6730,8 @@ disagreed and one was corrected, the entry says which.
    `C:procedure`, `C:law`, `P:gap` and `P:conflict`; `C:structure`, `T:event` and `P:case` take a fabulaw's fields,
    and `P:case` gains `bears`. `force` on a law is a closed list of nine; an `N:requirement` keeps its three.
    A fabulaw is decompiled in stages, by the words the fabula's manifest declares for them: `survey … as law`,
-   `derive … as law`, and `construe … as cast`, `as rank`, `as closure`, `as collide` and `as supply` (Thym, its
-   section 20.14).
+   `derive … as law`, and `construe … as cast`, `as rank`, `as closure`, `as collide` and `as supply`
+   (Thym, its section 20.14).
 2. **Gaps, supplied laws, rulings and conflicts** (section 18.4.11). What the canon leaves unsaid is a gap, open,
    supplied or ruled; a supplied law is a default made where the canon is silent, marked, sourced to its gap, and made
    only when the person asks; the owner's rulings are held by the dialectic's module D with no new field; a conflict
