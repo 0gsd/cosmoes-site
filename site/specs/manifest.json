@@ -1,10 +1,10 @@
 {
   "format": "docoes-export/1",
-  "exported": "2026-12-18T00:02:32Z",
+  "exported": "2026-12-18T03:24:23Z",
   "by": "enough/0.9.3",
   "source": {
-    "commit": "fe8765e",
-    "dirty": true
+    "commit": "8683865",
+    "dirty": false
   },
   "css": "docs.css",
   "pages": {
@@ -100,8 +100,8 @@
         },
         "fabula": {
           "path": "macrocosm-oes/fabula.html",
-          "sha256": "0342a9f59f19cc69b014815658013c1eba96adf7e2c78b933098bab8f5a6ffb3",
-          "bytes": 1199270
+          "sha256": "1b3ca17d1e5553c323bf5cf9f9293aefe951c35d431de34f659b4785a771b80f",
+          "bytes": 1199308
         },
         "source": {
           "path": "macrocosm-oes/source.md",
